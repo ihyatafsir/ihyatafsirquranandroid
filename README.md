@@ -15,6 +15,7 @@
      - Abdul Basit Warsh ʿan Nāfiʿ (Madani Warsh — 6,214 verses / 326,249 letters)
      - Mohammad Ahmed Hussein (MAH — 35 recorded Surahs / 1,813 verses + V10 fallback)
    - Powered by [scripts/timing/gpu_align_v10_quran_ctc.py](scripts/timing/gpu_align_v10_quran_ctc.py): native Quranic Arabic CTC acoustic alignment + 5 ms Hann-windowed 40-band Log-Mel spectral flux + adaptive RMS VAD + 5-channel *Kitāb al-ʿAyn* Makhraj acoustic filter bank + 2D Viterbi boundary snapping.
+   - Standalone Aligner & 5-Reciter Millisecond Timing Dataset on HuggingFace: **[`enver/quran-letter-timing-v10-ctc-makhraj`](https://huggingface.co/datasets/enver/quran-letter-timing-v10-ctc-makhraj)**
 
 3. **Continuous Hold-to-Recite Pure `1.00×` Finger-Follow Mode & Madani Mushaf**
    - Native Android Kotlin / ExoPlayer audio engine (`FingerFollowAudioModule.kt`) maintaining pure original `1.00×` recitation speed while gliding along continuous under-line luminous **Noor Guide Rails**.
