@@ -75,12 +75,43 @@ size_categories:
 - n<1K
 ---
 
-# Ihya Tafsir v10 — Imam Abū Ḥāmid al-Ghazālī's Qurʾānic Exegesis (Arabic–English)
+# Ihya Tafsir v10 — Imam Abū Ḥāmid al-Ghazālī's Multi-Work Qurʾānic Exegesis (Arabic–English)
 
-A curated, scholarly-audited bilingual **Arabic–English** Qurʾānic exegesis (*tafsīr* & *tafsīr ishārī*) dataset extracted from **Imam Abū Ḥāmid al-Ghazālī's** major spiritual and theological works—including all 40 books of ***Iḥyāʾ ʿUlūm al-Dīn*** (*The Revival of the Religious Sciences*), ***Jawāhir al-Qurʾān***, ***Mishkāt al-Anwār***, ***al-Maqṣad al-Asnā***, ***Minhāj al-ʿĀbidīn***, ***Mīzān al-ʿAmal***, and companion treatises—and translated with **Pure Native-BF16 Rootformer-27B Stage 17.12** grounded in **AynEngine Classical Lexica RAG**.
+A curated, scholarly-audited bilingual **Arabic–English** Qurʾānic exegesis (*tafsīr* & *tafsīr ishārī*) dataset extracted across **26 classical treatises of Imam Abū Ḥāmid al-Ghazālī**—with **21 distinct works** contributing verified exegetical passages (**518** passages across **38 of the 40 books** of ***Iḥyāʾ ʿUlūm al-Dīn*** plus **148** passages across **20 companion works** including *Mīzān al-ʿAmal*, *al-Maqṣad al-Asnā*, *Minhāj al-ʿĀbidīn*, *Maʿārij al-Quds*, *Jawāhir al-Qurʾān*, *Qawāʿid al-ʿAqāʾid*, *al-Iqtiṣād fī al-Iʿtiqād*, *Mishkāt al-Anwār*, *Bidāyat al-Hidāyah*, *al-Mustaṣfā*, and *al-Munqidh min al-Ḍalāl*)—and translated with **Pure Native-BF16 Rootformer-27B Stage 17.12** grounded in **AynEngine Classical Lexica RAG**.
 
 - **Android Companion App (Open Source)**: [`ihyatafsir/ihyatafsirquranandroid`](https://github.com/ihyatafsir/ihyatafsirquranandroid)
 - **Model Backbone**: Official unquantized `BF16` [`Qwen/Qwen3.5-27B`](https://huggingface.co/Qwen/Qwen3.5-27B) merged cleanly in `FP32 → BF16` with Rootformer-27B Stage 17.12 (`Al-Muḥaqqiq al-Muṣaddiq`) rank-48 soup weights (**zero 4-bit dequantization noise, zero FP8 quantization noise**).
+
+---
+
+## Source Works Represented (21 Works of Imam al-Ghazālī)
+
+| Classical Work of Imam al-Ghazālī | Passages | Verses Linked |
+|---|---:|---:|
+| **إحياء علوم الدين (*Iḥyāʾ ʿUlūm al-Dīn* — 38 of 40 Books)** | **518** | **529** |
+| **ميزان العمل (*Mīzān al-ʿAmal*)** | 28 | 33 |
+| **المقصد الأسنى في شرح أسماء الله الحسنى (*al-Maqṣad al-Asnā*)** | 17 | 18 |
+| **منهاج العابدين (*Minhāj al-ʿĀbidīn*)** | 15 | 15 |
+| **معارج القدس (*Maʿārij al-Quds*)** | 15 | 18 |
+| **جواهر القرآن ودرره (*Jawāhir al-Qurʾān*)** | 12 | 20 |
+| **قواعد العقائد (*Qawāʿid al-ʿAqāʾid*)** | 10 | 16 |
+| **الاقتصاد في الاعتقاد (*al-Iqtiṣād fī al-Iʿtiqād*)** | 9 | 10 |
+| **مشكاة الأنوار (*Mishkāt al-Anwār*)** | 7 | 7 |
+| **المستصفى من علم الأصول (*al-Mustaṣfā*)** | 6 | 6 |
+| **بداية الهداية (*Bidāyat al-Hidāyah*)** | 6 | 6 |
+| **التبر المسبوك (*al-Tibr al-Masbūk*)** | 6 | 6 |
+| **الوسيط في المذهب (*al-Wasīṭ*)** | 5 | 5 |
+| **كيمياء السعادة (*Kīmiyā-yi Saʿādat*)** | 3 | 3 |
+| **سر العالمين (*Sirr al-ʿĀlamīn*)** | 2 | 2 |
+| **المنقذ من الضلال (*al-Munqidh min al-Ḍalāl*)** | 2 | 2 |
+| **المنخول (*al-Mankhūl*)** | 1 | 1 |
+| **الرد الجميل (*al-Radd al-Jamīl*)** | 1 | 1 |
+| **أصناف المغرورين (*Aṣnāf al-Maghrūrīn*)** | 1 | 2 |
+| **مقاصد الفلاسفة (*Maqāṣid al-Falāsifah*)** | 1 | 1 |
+| **فضائح الباطنية (*Faḍāʾiḥ al-Bāṭiniyyah*)** | 1 | 1 |
+| **Total (21 Works Represented / 26 Scanned)** | **666** | **651 unique verses** |
+
+*(5 additional works — Tahāfut al-Falāsifah, Miʿyār al-ʿIlm, Miḥakk al-Naẓar, Shifāʾ al-Ghalīl, and Majmūʿat Rasāʾil — were also scanned; their incidental citations were filtered out by the verse-specificity exegesis gate.)*
 
 ---
 

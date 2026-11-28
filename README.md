@@ -2,8 +2,10 @@
 
 **Ihya Tafsir** (`com.ihyatafsir`, v9.3.0) is an open-source React Native (Expo + Native Kotlin/ExoPlayer) Android application uniting:
 
-1. **Imam Abū Ḥāmid al-Ghazālī's *Iḥyāʾ ʿUlūm al-Dīn* & *Jawāhir al-Qurʾān* Tafsir (v10 — Pure Native-BF16 + AynEngine Classical Lexica RAG)**
-   - **666** supervised, zero-defect Arabic–English Quranic commentary passages (**800** verse links covering **651** verses across **94 / 114** Surahs, including **89** continuous multi-ayah passages).
+1. **Imam Abū Ḥāmid al-Ghazālī's Multi-Work Qurʾānic Exegesis (*Ihya Tafsir v10* — Pure Native-BF16 + AynEngine Classical Lexica RAG)**
+   - **666** supervised, zero-defect Arabic–English Quranic commentary passages (**800** verse links covering **651** verses across **94 / 114** Surahs, including **89** continuous multi-ayah passages), drawn from **21 distinct works of Imam al-Ghazālī** (scanned across 26 classical treatises):
+     - **518** passages across **38 of the 40 books** of ***Iḥyāʾ ʿUlūm al-Dīn*** (*Revival of the Religious Sciences*)
+     - **148** passages across **20 companion works**: *Mīzān al-ʿAmal* (28), *al-Maqṣad al-Asnā* (17), *Minhāj al-ʿĀbidīn* (15), *Maʿārij al-Quds* (15), *Jawāhir al-Qurʾān* (12), *Qawāʿid al-ʿAqāʾid* (10), *al-Iqtiṣād fī al-Iʿtiqād* (9), *Mishkāt al-Anwār* (7), *al-Mustaṣfā* (6), *Bidāyat al-Hidāyah* (6), *al-Tibr al-Masbūk* (6), *al-Wasīṭ* (5), *Kīmiyā-yi Saʿādat* (3), *Sirr al-ʿĀlamīn* (2), *al-Munqidh min al-Ḍalāl* (2), *al-Mankhūl* (1), *al-Radd al-Jamīl* (1), *Aṣnāf al-Maghrūrīn* (1), *Maqāṣid al-Falāsifah* (1), and *Faḍāʾiḥ al-Bāṭiniyyah* (1).
    - Translated using **Rootformer-27B Stage 17.12** merged cleanly into **official unquantized `BF16` `Qwen/Qwen3.5-27B`** (zero 4-bit dequantization noise, zero FP8 quantization noise), grounded in **AynEngine Classical Lexica RAG** (*Lisān al-ʿArab*, al-Rāghib's *al-Mufradāt*, Ibn al-Athīr's *al-Nihāyah fī Gharīb al-Ḥadīth*, Ibn Fāris's *Maqāyīs al-Lughah*, and *Murakkabāt & Gharīb*), with exact 40-book *Iḥyāʾ* attribution, scrubbed Shamela/al-ʿIrāqī footnotes, verified honorifics, and 100% canonical 6,236-verse Qurʾān citations.
    - Standalone Bilingual Dataset on HuggingFace: **[`enver/ihya-tafsir-ghazali-quran-ar-en`](https://huggingface.co/datasets/enver/ihya-tafsir-ghazali-quran-ar-en)**
 
