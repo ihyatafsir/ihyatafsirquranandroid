@@ -1,0 +1,44 @@
+[
+  {
+    "ayah": 1,
+    "start_ms": 0,
+    "end_ms": 4960,
+    "word_count": 4
+  },
+  {
+    "ayah": 2,
+    "start_ms": 5619,
+    "end_ms": 10819,
+    "word_count": 4
+  },
+  {
+    "ayah": 3,
+    "start_ms": 10819,
+    "end_ms": 16959,
+    "word_count": 5
+  },
+  {
+    "ayah": 4,
+    "start_ms": 18639,
+    "end_ms": 21440,
+    "word_count": 2
+  },
+  {
+    "ayah": 5,
+    "start_ms": 21639,
+    "end_ms": 27680,
+    "word_count": 5
+  },
+  {
+    "ayah": 6,
+    "start_ms": 27680,
+    "end_ms": 34119,
+    "word_count": 3
+  },
+  {
+    "ayah": 7,
+    "start_ms": 35759,
+    "end_ms": 38560,
+    "word_count": 2
+  }
+]

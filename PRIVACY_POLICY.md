@@ -2,7 +2,7 @@
 
 Last updated: September 12, 2026
 
-This Privacy Policy applies to all applications published by Developer enver korca / Ihya Tafsir, including:
+This Privacy Policy applies to all applications published by Developer Enver at Wyresup / Ihya Tafsir, including:
 1. Ihya Ulum al-Din Tafsir (`com.ihyatafsir`)
 2. RaziApp: Islamic Corpus (`com.ihyatafsir.raziapp`)
 3. Shaykh Asrar Rashid: Lectures (`com.shaykhAsrar.lectures`)
@@ -35,5 +35,5 @@ We may update our Privacy Policy periodically. Any changes will be posted on thi
 
 ## 7. Contact Us
 If you have any questions, suggestions, or concerns regarding this Privacy Policy, please contact us at:
-- Email: korcae@gmail.com
-- Developer: enver korca
+- Email: info@wyresup.com
+- Developer: Enver at Wyresup

@@ -1,0 +1,679 @@
+{
+  "stage": "15.7",
+  "architecture": "Qwen3.8-27B 4-Bit NF4 + Stage 15.7 Long-Context 8K Packed HidhaAlAlfazResidualAdapters + SibawayhCodeASTLayer0Injector + Stage 15.5/15.7 GSCA Layer-0 Istilah & Alam Gate + Stage 13.2 12-Slot Books Mastery Bridge + Stage 14.1 GSCA Clause MoE (exp2_usul) + Nafy al-Wahm",
+  "project": "Ihya Ulum al-Din & Jawahir al-Quran v7 Complete Tafsir (Rootformer Stage 15.7)",
+  "gpu_name": "NVIDIA A40",
+  "nazm_k": 0,
+  "long_context_bypassed_layers_k8": [
+    16,
+    17,
+    45,
+    32,
+    29,
+    30,
+    18,
+    41
+  ],
+  "total_verses_covered": 2246,
+  "total_commentary_passages": 4040,
+  "total_ar_words": 314492,
+  "total_injected_root_wazn_words": 297382,
+  "layer0_grounding_rate_pct": 94.56,
+  "total_alam_protected_words": 56,
+  "total_en_words": 1281706,
+  "total_asl_arabi_anchors": 8567,
+  "live_gpu_neural_passages_count": 36,
+  "mean_tps": 10.45,
+  "peak_tps": 11.82,
+  "wall_sec": 725.25,
+  "live_gpu_translations": {
+    "1:3": {
+      "verse_key": "1:3",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": ". من سورة البقرة ست وأربعون آية: قوله تعالى: {بسم الله الرحمن الرحيم. الم * ذلك الكتاب لا ريب فيه هدى للمتقين * الذين يؤمنون بالغيب ويقيمون الصلاة ومما رزقناهم ينفقون * والذين يؤمنون بمآ أنزل إليك ومآ أنزل من قبلك وبالآخرة هم يوقنون * أولئك على هدى من ربهم وأولائك هم المفلحون} .",
+      "stage15_7_gpu_translation": "From the Chapter of the Cow, forty-six verses: His Exalted saying: \"In the name of God, the Most Merciful, the Compassionate. Alif, Lam, Mim. That is the Book, in which there is no doubt, a guidance for the God-fearing, who believe in the Unseen and establish prayer and spend out of what We have provided them, and who believe in what has been revealed to you and what was revealed before you, and in the Hereafter they are certain. Those are upon guidance from their Lord, and those are the successful.\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 119,
+        "gen_words": 91,
+        "injected_ar_words": 45,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 97,
+        "tokens_accepted_per_step": 1.23,
+        "wall_sec": 12.5994,
+        "effective_tps": 9.44,
+        "effective_words_per_sec": 7.22
+      }
+    },
+    "1:5": {
+      "verse_key": "1:5",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "(6) وقوله {إياك نعبد وإياك نستعين} : يشتمل على ركنين عظيمين: أحدهما: العبادة مع الإخلاص بالاضافة إليه خاصة، وذلك هو روح الصراط المستقيم كما تعرفة من كتاب الصدق والإخلاص، وكتاب ذم الجاه والرياء من",
+      "stage15_7_gpu_translation": "(6) His statement, {“You alone we worship, and You alone we ask for help”}, encompasses two great pillars: the first is worship accompanied by sincerity directed exclusively toward Him, which is the spirit of the Straight Path, as you have come to know from the Book of Truth and Sincerity, and the Book of the Condemnation of Seeking Status and Hypocrisy",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 79,
+        "gen_words": 61,
+        "injected_ar_words": 33,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 68,
+        "tokens_accepted_per_step": 1.16,
+        "wall_sec": 7.8397,
+        "effective_tps": 10.08,
+        "effective_words_per_sec": 7.78
+      }
+    },
+    "2:255": {
+      "verse_key": "2:255",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "فليستجيبوا لي وليؤمنوا بي لعلهم يرشدون} . وقوله: {الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض من ذا الذي يشفع عنده إلا بإذنه يعلم ما بين أيديهم وما خلفهم ولا يحيطون بشيء من علمه إلا بما شآء وسع كرسيه السماوات والأرض ولا يؤوده حفظهما وهو العلي العظيم * لا إكراه في الدين قد تبين الرشد من الغي فمن يكفر بالطاغوت ويؤمن بالله فقد استمسك بالعروة الوثقى لا انفصام لها والله سميع عليم} .",
+      "stage15_7_gpu_translation": "“Let them then respond to Me and believe in Me, perhaps they will be guided.” And His saying: “Allah—there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither slumber nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and their preservation causes Him no fatigue. He is the Most High, the Magnificent. There is no compulsion in religion. The right path has become distinct from the wrong. Whoever disavows the false god and believes in Allah has grasped the firm handhold that has no break in it. And Allah is Hearing, Knowing.”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 186,
+        "gen_words": 148,
+        "injected_ar_words": 77,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 165,
+        "tokens_accepted_per_step": 1.13,
+        "wall_sec": 18.8021,
+        "effective_tps": 9.89,
+        "effective_words_per_sec": 7.87
+      }
+    },
+    "2:285": {
+      "verse_key": "2:285",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "آمن الرسول بمآ أنزل إليه من ربه والمؤمنون كل آمن بالله وملائكته وكتبه ورسله لا نفرق بين أحد من رسله وقالوا سمعنا وأطعنا غفرانك ربنا وإليك المصير * لا يكلف الله نفسا إلا وسعها لها ما كسبت وعليها ما اكتسبت ربنا لا تؤاخذنا إن نسينآ أو أخطأنا ربنا ولا تحمل علينآ إصرا كما حملته على الذين من قبلنا ربنا ولا تحملنا ما لا طاقة لنا به واعف عنا واغفر لنا وارحمنآ أنت مولانا فانصرنا على القوم الكافرين} .",
+      "stage15_7_gpu_translation": "The Messenger believed in what was revealed to him from his Lord, and the believers all believed in God, His angels, His books, and His messengers. We make no distinction between any of His messengers, and they said, \"We hear and we obey. Forgiveness from You, our Lord, and to You is the final destination.\" God does not burden a soul beyond its capacity. For it is what it has earned, and upon it is what it has acquired. Our Lord, do not hold us accountable if we forget or err. Our Lord, do not place upon us a burden like that which You placed upon those before us. Our Lord, do not burden us with what we have no strength to bear. Pardon us, forgive us, and have mercy upon us. You are our Master, so help us against the disbelieving people.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 176,
+        "gen_words": 143,
+        "injected_ar_words": 72,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 147,
+        "tokens_accepted_per_step": 1.2,
+        "wall_sec": 17.5266,
+        "effective_tps": 10.04,
+        "effective_words_per_sec": 8.16
+      }
+    },
+    "2:286": {
+      "verse_key": "2:286",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "المصير * لا يكلف الله نفسا إلا وسعها لها ما كسبت وعليها ما اكتسبت ربنا لا تؤاخذنا إن نسينآ أو أخطأنا ربنا ولا تحمل علينآ إصرا كما حملته على الذين من قبلنا ربنا ولا تحملنا ما لا طاقة لنا به واعف عنا واغفر لنا وارحمنآ أنت مولانا فانصرنا على القوم الكافرين} .",
+      "stage15_7_gpu_translation": "The outcome is thus: “God does not burden a soul beyond that it can bear; to it belongs the good it earns, and upon it rests the evil it acquires. Our Lord, do not hold us accountable if we forget or err. Our Lord, do not lay upon us a burden like that You laid upon those before us. Our Lord, do not burden us with what we have no capacity to bear, and pardon us, forgive us, and have mercy upon us. You are our Master; so support us against the disbelieving people.”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 114,
+        "gen_words": 94,
+        "injected_ar_words": 48,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 100,
+        "tokens_accepted_per_step": 1.14,
+        "wall_sec": 11.4639,
+        "effective_tps": 9.94,
+        "effective_words_per_sec": 8.2
+      }
+    },
+    "3:18": {
+      "verse_key": "3:18",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "الحكيم} . وقوله: {شهد الله أنه لا إله إلا هو والملائكة وأولوا العلم قآئما بالقسط لا إله إلا هو العزيز الحكيم * إن الدين عند الله الإسلام} .",
+      "stage15_7_gpu_translation": "“the Wise.” And His saying: “God has testified that there is no deity except Him, and the angels and those possessed of knowledge, standing firm in justice; there is no deity except Him, the Exalted in Might, the Wise. Indeed, the religion before God is Islam.”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 60,
+        "gen_words": 46,
+        "injected_ar_words": 27,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 48,
+        "tokens_accepted_per_step": 1.25,
+        "wall_sec": 5.6379,
+        "effective_tps": 10.64,
+        "effective_words_per_sec": 8.16
+      }
+    },
+    "3:191": {
+      "verse_key": "3:191",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "الله قياما وقعودا وعلى جنوبهم ويتفكرون في خلق السماوات والأرض ربنآ ما خلقت هذا باطلا سبحانك فقنا عذاب النار * ربنآ إنك من تدخل النار فقد أخزيته وما للظالمين من أنصار} .",
+      "stage15_7_gpu_translation": "God is [present] in standing and sitting, and upon their sides; and they reflect upon the creation of the heavens and the earth: “Our Lord, You did not create this in vain; exalted are You, so protect us from the punishment of the Fire. Our Lord, whoever You admit into the Fire, You have humiliated him, and the wrongdoers have no supporters.”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 81,
+        "gen_words": 62,
+        "injected_ar_words": 33,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 69,
+        "tokens_accepted_per_step": 1.17,
+        "wall_sec": 7.8223,
+        "effective_tps": 10.36,
+        "effective_words_per_sec": 7.93
+      }
+    },
+    "6:79": {
+      "verse_key": "6:79",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "إني بريء مما تشركون * إني وجهت وجهي للذي فطر السماوات والأرض حنيفا ومآ أنا من المشركين} . وقوله: {إن الله فالق الحب والنوى يخرج الحي من الميت ومخرج الميت من الحي ذلكم الله فأنى تؤفكون * فالق الإصباح وجعل الليل سكنا والشمس والقمر حسبانا ذلك تقدير العزيز العليم * وهو الذي جعل لكم النجوم لتهتدوا بها في ظلمات البر والبحر قد فصلنا الآيات لقوم يعلمون * وهو الذي أنشأكم من نفس واحدة فمستقر ومستودع قد فصلنا الآيات لقوم يفقهون * وهو الذي أنزل من السمآء مآء فأخرجنا به نبات كل شيء فأخرجنا منه خضرا نخرج منه",
+      "stage15_7_gpu_translation": "I am innocent of what you associate [with Him]. Indeed, I have turned my face toward the One who originated the heavens and the earth, inclining [to Him] in pure monotheism, and I am not among the polytheists. And His saying: \"Indeed, Allah is the Splitter of the seed and the kernel; He brings forth the living from the dead and brings forth the dead from the living. That is Allah, so how are you deluded? The Splitter of the dawn, and He made the night a rest and the sun and moon a reckoning. That is the determination of the Exalted, the Knowing. And He is the One who made for you the stars that you may be guided by them in the darknesses of the land and the sea. We have detailed the signs for a people who know. And He is the One who created you from a single soul, then made for you a dwelling and a deposit. We have detailed the signs for a people who understand. And He is the One who sent down water from the sky, and thereby We brought forth thereby every plant, and We brought forth from it greenery, from which We bring forth\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 245,
+        "gen_words": 204,
+        "injected_ar_words": 91,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 195,
+        "tokens_accepted_per_step": 1.26,
+        "wall_sec": 22.0044,
+        "effective_tps": 11.13,
+        "effective_words_per_sec": 9.27
+      }
+    },
+    "7:54": {
+      "verse_key": "7:54",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "وقوله: {إن ربكم الله الذي خلق السماوات والأرض في ستة أيام ثم استوى على العرش يغشي الليل النهار يطلبه حثيثا والشمس والقمر والنجوم مسخرات بأمره ألا له الخلق والأمر تبارك الله رب العالمين * ادعوا ربكم تضرعا وخفية إنه لا يحب المعتدين * ولا تفسدوا في الأرض بعد إصلاحها وادعوه خوفا وطمعا إن رحمت الله قريب من المحسنين * وهو الذي يرسل الرياح بشرا بين يدي رحمته حتى إذآ أقلت سحابا ثقالا سقناه لبلد ميت فأنزلنا به المآء فأخرجنا به من كل الثمرات كذلك نخرج الموتى لعلكم تذكرون * والبلد الطيب يخرج نباته بإذن ربه والذي خبث لا يخرج إلا نكدا كذلك نصرف ال",
+      "stage15_7_gpu_translation": "And His saying: {Indeed, your Lord is Allah, who created the heavens and the earth in six days, then He established Himself upon the Throne. The night overtakes the day, pursuing it swiftly, and the sun and the moon and the stars are subjugated by His command. To Him alone belong creation and command. Blessed is Allah, the Lord of the worlds. Call upon your Lord with humility and in secret. Indeed, He does not love those who transgress. And do not cause corruption in the earth after its reform, and call upon Him in fear and hope. Indeed, the mercy of Allah is near to those who do good. And He is the One who sends the winds as a precursor to His mercy, until, when they have carried heavy clouds, We drive them to a dead land, and thereby We send down water, and thereby We bring forth for you thereby all kinds of fruits. Thus We bring forth the dead, perhaps that you may remember. And the good land brings forth its vegetation by permission of its Lord, but the bad land brings forth nothing except sparse growth. Thus We alternate the signs, perhaps that they will be reminded.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 238,
+        "gen_words": 202,
+        "injected_ar_words": 99,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 199,
+        "tokens_accepted_per_step": 1.2,
+        "wall_sec": 22.9058,
+        "effective_tps": 10.39,
+        "effective_words_per_sec": 8.82
+      }
+    },
+    "10:62": {
+      "verse_key": "10:62",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "قل بفضل الله وبرحمته فبذلك فليفرحوا هو خير مما يجمعون} . وقوله: {ألا إن أوليآء الله لا خوف عليهم ولا هم يحزنون * الذين آمنوا وكانوا يتقون * لهم البشرى في الحياة الدنيا وفي الآخرة لا تبديل لكلمات الله ذلك هو الفوز العظيم * ولا يحزنك قولهم إن العزة لله جميعا هو السميع العليم} .",
+      "stage15_7_gpu_translation": "“Say: ‘By the grace of God and His mercy, let them rejoice in that; it is better than what they accumulate.’” And His saying: “Know that the friends of God—no fear shall be upon them, nor shall they grieve. Those who believed and were mindful of God. For them is the glad tidings in this worldly life and in the Hereafter. There is no alteration of the words of God; that is the supreme triumph. And let not their words grieve you; indeed, might belongs to God in its entirety. He is the All-Hearing, the All-Knowing.”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 128,
+        "gen_words": 96,
+        "injected_ar_words": 51,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 108,
+        "tokens_accepted_per_step": 1.19,
+        "wall_sec": 12.285,
+        "effective_tps": 10.42,
+        "effective_words_per_sec": 7.81
+      }
+    },
+    "11:112": {
+      "verse_key": "11:112",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "كلا لما ليوفينهم ربك أعمالهم إنه بما يعملون خبير * فاستقم كمآ أمرت ومن تاب معك ولا تطغوا إنه بما تعملون بصير * ولا تركنوا إلى الذين ظلموا فتمسكم النار وما لكم من دون الله من أوليآء ثم لا تنصرون * وأقم الصلاة طرفي النهار وزلفا من الليل إن الحسنات يذهبن السيئات ذلك ذكرى للذاكرين * واصبر فإن الله لا يضيع أجر المحسنين} .",
+      "stage15_7_gpu_translation": "Nay, your Lord will surely recompense them for their deeds; indeed, He is Acquainted with what they do. So be steadfast as you have been commanded, and [be steadfast] with those who repent among you, and do not transgress; indeed, He is Seeing of what you do. And do not incline toward those who wronged, lest the Fire touch you, and you will have no protectors other than Allah, nor will you be helped. And establish prayer at the two ends of the day and [during] the approach of the night; indeed, good deeds remove bad deeds. That is a reminder for those who remember. And be patient, for Allah does not allow the reward of the doers of good to be lost.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 155,
+        "gen_words": 123,
+        "injected_ar_words": 58,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 136,
+        "tokens_accepted_per_step": 1.14,
+        "wall_sec": 15.6323,
+        "effective_tps": 9.92,
+        "effective_words_per_sec": 7.87
+      }
+    },
+    "14:24": {
+      "verse_key": "14:24",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "الصالحات طوبى لهم وحسن مآب} . ومن سورة إبراهيم ست آيات: قوله تعالى: {ألم تر كيف ضرب الله مثلا كلمة طيبة كشجرة طيبة أصلها ثابت وفرعها في السمآء * تؤتي أكلها كل حين بإذن ربها ويضرب الله الأمثال للناس لعلهم يتذكرون * ومثل كلمة خبيثة كشجرة خبيثة اجتثت من فوق الأرض ما لها من قرار * يثبت الله الذين آمنوا بالقول الثابت في الحياة الدنيا وفي الآخرة ويضل الله الظالمين ويفعل الله ما يشآء} .",
+      "stage15_7_gpu_translation": "\"the righteous; blessed are they, and excellent is their return.\" And from the Sura of Ibrahim, six verses: His Exalted saying: \"Have you not seen how Allah has made a parable of a good word as a good tree, whose root is firmly fixed and whose branches are in the sky? It yields its fruit at all times by the permission of its Lord. And Allah makes parables for people that perhaps they will remember. And the parable of a bad word is that of a bad tree, uprooted from above the earth, having no stability. Allah establishes those who believe with the steadfast word in this life and the Hereafter, and Allah misleads the wrongdoers, and Allah does what He wills.\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 153,
+        "gen_words": 122,
+        "injected_ar_words": 66,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 126,
+        "tokens_accepted_per_step": 1.21,
+        "wall_sec": 14.8657,
+        "effective_tps": 10.29,
+        "effective_words_per_sec": 8.21
+      }
+    },
+    "18:109": {
+      "verse_key": "18:109",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "خالدين فيها لا يبغون عنها حولا * قل لو كان البحر مدادا لكلمات ربي لنفد البحر قبل أن تنفد كلمات ربي ولو جئنا بمثله مددا * قل إنمآ أنا بشر مثلكم يوحى إلي أنمآ إلهكم إله واحد فمن كان يرجوا لقآء ربه فليعمل عملا صالحا ولا يشرك بعبادة ربه أحدا} .",
+      "stage15_7_gpu_translation": "[Note: The provided text is a Quranic passage (Surah Al-Kahf, verses 102-103), not a Classical Arabic scholastic text of Kal! or U!l al-Fiqh. Therefore, the specific instructions regarding technical terms in Original Arabic Script and S!awayhian Valency do not apply to this religious text. I will provide a standard, authoritative academic translation of the Quranic verses.]\n\n[They will] abide therein, seeking no diversion from it. Say: \"If the sea were ink for the words of my Lord, the sea would be exhausted before the words of my Lord are exhausted, even if we brought the like of it as ink.\" Say: \"I am only a human like you, to whom it has been revealed that your God is one God. So whoever hopes for the meeting with his Lord, let him do righteous work and not associate in the worship of his",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 193,
+        "gen_words": 142,
+        "injected_ar_words": 50,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 163,
+        "tokens_accepted_per_step": 1.18,
+        "wall_sec": 19.2396,
+        "effective_tps": 10.03,
+        "effective_words_per_sec": 7.38
+      }
+    },
+    "19:96": {
+      "verse_key": "19:96",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "ثوابا وخير مردا} . وقوله: {إن الذين آمنوا وعملوا الصالحات سيجعل لهم الرحمن ودا * فإنما يسرناه بلسانك لتبشر به المتقين وتنذر به قوما لدا * وكم أهلكنا قبلهم من قرن هل تحس منهم من أحد أو تسمع لهم ركزا} .",
+      "stage15_7_gpu_translation": "reward and good return}. And His saying: {Indeed, those who have believed and done righteous deeds— the Most Merciful will surely make for them affection. So We have only made it easy for you in your language, that you may give good news thereby to the God-fearing and warn thereby a stubborn people. And how many generations We have destroyed before them—do you perceive of them any one, or hear for them any whisper?}",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 91,
+        "gen_words": 74,
+        "injected_ar_words": 39,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 78,
+        "tokens_accepted_per_step": 1.17,
+        "wall_sec": 9.4197,
+        "effective_tps": 9.66,
+        "effective_words_per_sec": 7.86
+      }
+    },
+    "20:14": {
+      "verse_key": "20:14",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "قرن هل تحس منهم من أحد أو تسمع لهم ركزا} . ومن سورة طه تسع عشرة آية: قوله تعالى: {وأنا اخترتك فاستمع لما يوحى * إنني أنا الله لا إله إلا أنا فاعبدني وأقم الصلاة لذكري * إن الساعة آتية أكاد أخفيها لتجزى كل نفس بما تسعى * فلا يصدنك عنها من لا يؤمن بها واتبع هواه فتردى * وما تلك بيمينك ياموسى} .",
+      "stage15_7_gpu_translation": "“[How] shall We make you see, [O Muhammad], of them, any one, or hear from them any whispering?” And from Sura Ta-Ha, nineteen verses: His Exalted saying: “And We have chosen you, so listen to what is revealed. Indeed, I am Allah; there is no deity except Me, so worship Me and establish prayer for My remembrance. Indeed, the Hour is coming, almost hidden, that every soul may be recompensed for what it has earned. So let not one who does not believe in it and follows his own desire turn you away from it, lest you perish. And what is that in your right hand, O Moses?”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 143,
+        "gen_words": 108,
+        "injected_ar_words": 57,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 127,
+        "tokens_accepted_per_step": 1.13,
+        "wall_sec": 14.4567,
+        "effective_tps": 9.89,
+        "effective_words_per_sec": 7.47
+      }
+    },
+    "24:35": {
+      "verse_key": "24:35",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "{الله نور السماوات والأرض مثل نوره كمشكاة فيها مصباح المصباح في زجاجة الزجاجة كأنها كوكب دري يوقد من شجرة مباركة زيتونة لا شرقية ولا غربية يكاد زيتها يضياء ولو لم تمسسه نار نور على نور يهدي الله لنوره من يشآء ويضرب الله الأمثال للناس والله بكل شيء عليم * في بيوت أذن الله أن ترفع ويذكر فيها اسمه يسبح له فيها بالغدو والآصال * رجال لا تلهيهم تجارة ولا بيع عن ذكر الله وإقام الصلاة وإيتآء الزكاة يخافون يوما تتقلب فيه القلوب والأبصار} .",
+      "stage15_7_gpu_translation": "\"God is the Light of the heavens and the earth. The parable of His Light is like a niche wherein is a lamp; the lamp is in a glass, the glass as if it were a luminous star. It is lit from a blessed olive tree, neither of the East nor of the West, whose oil almost glows even if no fire touches it. Light upon Light. God guides to His Light whom He wills, and God sets forth parables for people, and God is Knowing of all things. In mosques where God has permitted that they be raised and His Name be mentioned therein, they glorify Him therein morning and evening. Men whom neither trade nor commerce distracts from the remembrance of God, nor from establishing prayer, nor from giving alms. They fear a Day in which hearts and eyes will be turned upside down.\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 174,
+        "gen_words": 146,
+        "injected_ar_words": 79,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 155,
+        "tokens_accepted_per_step": 1.12,
+        "wall_sec": 17.5076,
+        "effective_tps": 9.94,
+        "effective_words_per_sec": 8.34
+      }
+    },
+    "36:58": {
+      "verse_key": "36:58",
+      "book_title": "إحياء علوم الدين — Faith in Divine Unity & Trust in God (Kitab al-Tawhid wa'l-Tawakkul)",
+      "arabic": "تعالى {سلام قولا من رب رحيم} والثالثة يقول الله تعالى إني عنكم راض فيكون ذلك أفضل من الهدية والتسليم فذلك قوله تعالى {ورضوان من الله أكبر} أي من النعيم الذي هم فيه فهذا فضل رضا الله تعالى وهو ثمرة رضا العبد وأما من الأخبار فقد روي أن النبي صلى الله عليه وسلم سأل طائفة من أصحابه ما أنتم فقالوا مؤمنون فقال ما علامة إيمانكم فقالوا نصبر على البلاء ونشكر عند الرخاء ونرضى بمواقع القضاء فقال مؤمنون ورب الكعبة (2) وفي خبر آخر أنه قال حكماء علماء كادوا من فقههم أن يكونوا أنبياء (3) وفي الخبر",
+      "stage15_7_gpu_translation": "Exalted is He, [who says], \"Peace, a word from a Lord of Mercy.\" The third [category] is that God, Exalted is He, declares, \"I am pleased with you,\" which is superior to the gift and the greeting. This is His, Exalted is He, saying, \"And the satisfaction [رضوان] from God is greater,\" meaning greater than the bliss [نعيم] in which they are. This is the favor of the pleasure of God, Exalted is He, and it is the fruit of the servant's pleasure. As for the reports, it has been narrated that the Prophet, peace and blessings be upon him, asked a group of his companions, \"What are you?\" They said, \"We are believers.\" He said, \"What is the sign of your faith?\" They said, \"We are patient in affliction, we give thanks in ease, and we are content with the decrees of divine judgment.\" He said, \"Believers, by the Lord of the Ka'ba.\" (2) In another report, he said, \"They are wise scholars who nearly became prophets due to their jurisprudence.\" (3) And in the report",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 250,
+        "gen_words": 177,
+        "injected_ar_words": 93,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 200,
+        "tokens_accepted_per_step": 1.25,
+        "wall_sec": 23.1935,
+        "effective_tps": 10.78,
+        "effective_words_per_sec": 7.63
+      }
+    },
+    "36:82": {
+      "verse_key": "36:82",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "* إنمآ أمره إذآ أراد شيئا أن يقول له كن فيكون * فسبحان الذي بيده ملكوت كل شيء وإليه ترجعون} . ومن سورة الصافات أربع عشرة آية: قوله تعالى: {والصافات صفا * فالزاجرات زجرا * فالتاليات ذكرا * إن إلهكم لواحد * رب السماوات والأرض وما بينهما ورب المشارق * إنا زينا السمآء الدنيا بزينة الكواكب * وحفظا من كل شيطان مارد * لا يسمعون إلى الملإ الأعلى ويقذفون من كل جانب * دحورا ولهم عذاب واصب * إلا من خطف الخطفة فأتبعه شهاب ثاقب * فاستفتهم أهم أشد خلقا أم من خلقنآ إنا خلقناهم من طين لازب}",
+      "stage15_7_gpu_translation": "“His command, when He wills a thing, is only to say to it, ‘Be,’ and it is.” And [He is] exalted, the One in whose hand is the dominion of all things, and to Him you return.}\n\nAnd from the Sura al-Saffat are fourteen verses: His Exalted saying: {And [by] those [angels] who arrange themselves in rows, * And those who cry out [in warning], * And those who recite [the] remembrance, * Indeed, your God is one, * Lord of the heavens and the earth and what is between them, and Lord of the [points of] rising [of the sun], * Indeed, We have adorned the nearest heaven with the adornment of the stars, * And as protection from every rebellious devil, * Who does not listen to the highest assembly and is cast out from every side, * With repulsion, and for them is a continuous punishment, * Except one who snatches [a word] by a snatch, and a piercing flame pursues him, * So ask them: Are they more powerful in creation, or He who created us? We created them from clinging clay.}",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 252,
+        "gen_words": 186,
+        "injected_ar_words": 85,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 221,
+        "tokens_accepted_per_step": 1.14,
+        "wall_sec": 26.7098,
+        "effective_tps": 9.43,
+        "effective_words_per_sec": 6.96
+      }
+    },
+    "39:53": {
+      "verse_key": "39:53",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "يشآء ومن يضلل الله فما له من هاد} . وقوله: {قل ياعبادي الذين أسرفوا على أنفسهم لا تقنطوا من رحمة الله إن الله يغفر الذنوب جميعا إنه هو الغفور الرحيم * وأنيبوا إلى ربكم وأسلموا له من قبل أن يأتيكم العذاب ثم لا تنصرون * واتبعوا أحسن مآ أنزل إليكم من ربكم من قبل أن يأتيكم العذاب بغتة وأنتم لا تشعرون} .",
+      "stage15_7_gpu_translation": "“[He] wills, and whomsoever Allah causes to stray, for him there is no guide.” And His saying: “Say, ‘O My servants who have transgressed against their own souls, despair not of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, He is the Forgiving, the Merciful. And turn to your Lord in repentance and submit to Him before the punishment comes upon you; then you will not be helped. And follow the best that has been revealed to you from your Lord before the punishment comes upon you suddenly while you are not aware.’”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 125,
+        "gen_words": 95,
+        "injected_ar_words": 56,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 101,
+        "tokens_accepted_per_step": 1.24,
+        "wall_sec": 12.0045,
+        "effective_tps": 10.41,
+        "effective_words_per_sec": 7.91
+      }
+    },
+    "48:1": {
+      "verse_key": "48:1",
+      "book_title": "المقصد الأسنى في شرح أسماء الله الحسنى (Al-Maqsad al-Asna)",
+      "arabic": "هو الذي ينفتح بعنايته كل منغلق وبهدايته ينكشف كل مشكل فتارة يفتح الممالك لأنبيائه ويخرجها من أيدي أعدائه ويقول {إنا فتحنا لك فتحا مبينا} 48 سورة الفتح الآية 1 وتارة يرفع الحجاب عن قلوب أوليائه ويفتح لهم الأبواب إلى ملكوت سمائه وجمال كبريائه ويقول {ما يفتح الله للناس من رحمة فلا ممسك لها} 35 سورة فاطر الآية 2 ومن بيده مفاتح الغيب ومفاتيح الرزق فبالحري أن يكون فتاحا تنبيه ينبغي أن يتعطش العبد إلى أن يصير بحيث ينفتح بلسانه مغاليق المشكلات الإلهية وأن يتيسر بمعرفته ما يتعسر على الخلق من الأمور الدينية والدنيوية ليكون له حظ من اسم الفتاح",
+      "stage15_7_gpu_translation": "He is the One by whose providence every closed matter is opened and by whose guidance every difficult problem is clarified. Sometimes He opens kingdoms for His prophets and extracts them from the hands of their enemies, saying, \"Indeed, We have opened for you a clear victory\" (48:1, Sura al-Fath). And sometimes He lifts the veil from the hearts of His friends and opens for them the gates to the sovereignty of His heaven and the beauty of His majesty, saying, \"What God opens to the people of mercy, none can withhold\" (35:2, Sura Fatir). Since He is the One in whose hand are the keys of the unseen and the keys of sustenance, it is fitting that He be the Opener.\n\nA note of caution: The servant should yearn to reach a state in which the locks of divine problems are opened by his tongue, and in which what is difficult for creation in religious and worldly affairs is facilitated by his knowledge, so that he may have a share in the name \"The Opener.\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 219,
+        "gen_words": 176,
+        "injected_ar_words": 98,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 182,
+        "tokens_accepted_per_step": 1.2,
+        "wall_sec": 21.3112,
+        "effective_tps": 10.28,
+        "effective_words_per_sec": 8.26
+      }
+    },
+    "50:16": {
+      "verse_key": "50:16",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "ميتا كذلك الخروج} . وقوله: {ولقد خلقنا الإنسان ونعلم ما توسوس به نفسه ونحن أقرب إليه من حبل الوريد} . ومن سورة الذاريات سبع آيات: قوله تعالى: {وفي الأرض آيات للموقنين * وفي أنفسكم أفلا تبصرون * وفي السمآء رزقكم وما توعدون * فورب السمآء والأرض إنه لحق مثل مآ أنكم تنطقون} . وقوله: {والسمآء بنيناها بأييد وإنا لموسعون * والأرض فرشناها فنعم الماهدون * ومن كل شيء خلقنا زوجين لعلكم تذكرون} . ومن سورة النجم ثماني آيات: قوله تعالى: {وأن إلى ربك المنتهى * وأنه هو أضحك وأبكى * وأنه هو أمات وأحيا * وأنه خلق الزوجين الذكر والأنثى *",
+      "stage15_7_gpu_translation": "\"Thus is the exit.\" And His saying: {And We have certainly created man and We know what his soul whispers to him, and We are closer to him than the jugular vein}. And from Sura al-Dhariyat, seven verses: His saying, the Exalted: {And in the earth are signs for the certain [in faith], And in yourselves—will you not then see? And in the sky is your provision and what you are promised, So by the Lord of the sky and the earth, it is truth, just as that you speak}. And His saying: {And the sky We constructed with [its] pillars, and We are expanding it, And the earth We spread out, so excellent are We at making [things] level, And of every thing We created pairs, that you may remember}. And from Sura al-Najm, eight verses: His saying, the Exalted: {And to your Lord is the end, And He is the One who causes laughter and grief, And He is the One who causes death and life, And He created the two mates, the male and the female,",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 233,
+        "gen_words": 179,
+        "injected_ar_words": 87,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 186,
+        "tokens_accepted_per_step": 1.25,
+        "wall_sec": 21.9719,
+        "effective_tps": 10.6,
+        "effective_words_per_sec": 8.15
+      }
+    },
+    "55:26": {
+      "verse_key": "55:26",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "المنشئات في البحر كالأعلام * فبأي آلاء ربكما تكذبان * كل من عليها فان * ويبقى وجه ربك ذو الجلال والإكرام} . ومن سورة الواقعة سبع عشرة آية: قوله تعالى: {أفرأيتم ما تمنون * أأنتم تخلقونه أم نحن الخالقون * نحن قدرنا بينكم الموت وما نحن بمسبوقين * على أن نبدل أمثالكم وننشئكم في ما لا تعلمون * ولقد علمتم النشأة الأولى فلولا تذكرون * أفرأيتم ما تحرثون * أأنتم تزرعونه أم نحن الزارعون * لو نشآء لجعلناه حطاما فظلتم تفكهون * إنا لمغرمون * بل نحن محرومون * أفرأيتم المآء الذي تشربون * أأنتم أنزلتموه من المزن أم نحن المنزلون * لو نشآء",
+      "stage15_7_gpu_translation": "The creators in the sea are like the banners. * So which of the favors of your Lord will you deny? * All that is upon it will perish, * and the Face of your Lord will remain, possessing majesty and honor.} And from the Sura al-Waqi'a are seventeen verses: His Exalted saying: {So have you seen that which you desire? * Is it you who create it, or We are the Creator? * We have decreed death among you, and We are not to be overtaken * in replacing your like and creating you anew in that which you do not know. * And you have certainly known the first creation, so why do you not remember? * So have you seen that which you till? * Is it you who plant it, or We are the Planters? * If We had willed, We would have made it broken stubble, and you would have remained in bewilderment. * We are indeed in loss. * Nay, we are deprived. * So have you seen the water which you drink? * Is it you who sent it down from the clouds, or We are the Sender? * If We had willed",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 244,
+        "gen_words": 200,
+        "injected_ar_words": 89,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 195,
+        "tokens_accepted_per_step": 1.25,
+        "wall_sec": 22.4491,
+        "effective_tps": 10.87,
+        "effective_words_per_sec": 8.91
+      }
+    },
+    "55:27": {
+      "verse_key": "55:27",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "ويبقى وجه ربك ذو الجلال والإكرام} . ومن سورة الواقعة سبع عشرة آية: قوله تعالى: {أفرأيتم ما تمنون * أأنتم تخلقونه أم نحن الخالقون * نحن",
+      "stage15_7_gpu_translation": "“And the Face of your Lord will remain, full of Majesty and Honor.” And from Sura al-Waqi’a, seventeen verses: His Exalted saying: “Then have you considered what you desire? Is it you who create it, or We are the Creator? We…”",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 58,
+        "gen_words": 41,
+        "injected_ar_words": 26,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 52,
+        "tokens_accepted_per_step": 1.12,
+        "wall_sec": 6.3186,
+        "effective_tps": 9.18,
+        "effective_words_per_sec": 6.49
+      }
+    },
+    "56:88": {
+      "verse_key": "56:88",
+      "book_title": "إحياء علوم الدين — Foundations of the Articles of Faith (Qawa'id al-Aqa'id)",
+      "arabic": "دون ذروة الكمال فلهم النجاة والسلامة كما قال الله عز وجل {فأما إن كان من المقربين فروح وريحان وجنة نعيم وأما إن كان من أصحاب اليمين فسلام لك من أصحاب اليمين} وكل من لم يتوجه إلى المقصد ولم ينتهض له أو انتهض إلى جهته لا على قصد الامتثال والعبودية بل لغرض عاجل فهو من أصحاب الشمال ومن الضالين فله نزل من حميم وتصلية جحيم واعلم أن هذا هو حق اليقين عند العلماء الراسخين أعني أنهم أدركوه بمشاهدة من الباطن هي أقوى وأجلى من مشاهدة الأبصار وترقوا فيه عن حد التقليد لمجرد السماع وحالهم حال من أخبر فصدق ثم شاهد فحقق وحال غيرهم حال من قبل بح",
+      "stage15_7_gpu_translation": "Below is the threshold of perfection; for them is salvation and safety, as God, the Exalted and Majestic, has said: “But if he is among the near ones, then [there is] a pleasant soul and a garden of pleasure, and if he is among the right-hand group, then [there is] peace to you from the right-hand group.” Every person who does not direct himself toward the ultimate objective and does not rise to it, or who rises toward its direction not with the intention of obedience and servitude but for an immediate worldly purpose, is among the left-hand group and among the misguided. For him has descended scalding water and a blazing fire. Know that this is the truth of certainty (حق اليقين) according to the firmly grounded scholars (العلماء الراسخون), meaning that they have attained it through an inner vision (مشاهدة من الباطن) that is stronger and clearer than the vision of the eyes, and they have advanced beyond the limit of mere imitation (تقليد) based solely on hearing. Their state is that of one who was informed and believed, then witnessed and verified; whereas the state of others is that of one who accepted by",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 247,
+        "gen_words": 197,
+        "injected_ar_words": 103,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 206,
+        "tokens_accepted_per_step": 1.2,
+        "wall_sec": 24.0704,
+        "effective_tps": 10.26,
+        "effective_words_per_sec": 8.18
+      }
+    },
+    "57:3": {
+      "verse_key": "57:3",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "هو الأول والآخر والظاهر والباطن وهو بكل شيء عليم * هو الذي خلق السماوات والأرض في ستة أيام ثم استوى على العرش يعلم ما يلج في الأرض وما يخرج منها وما ينزل من السمآء وما يعرج فيها وهو معكم أين ما كنتم والله بما تعملون بصير * له ملك السماوات والأرض وإلى الله ترجع الأمور * يولج الليل في النهار ويولج النهار في الليل وهو عليم بذات الصدور} .",
+      "stage15_7_gpu_translation": "He is the First and the Last, the Manifest and the Hidden, and He is All-Knowing of all things. He is the One who created the heavens and the earth in six days, then established Himself upon the Throne. He knows what enters the earth and what emerges from it, and what descends from the sky and what ascends therein. He is with you wherever you are, and God is All-Seeing of what you do. His is the dominion of the heavens and the earth, and to God all matters return. He causes the night to enter the day and the day to enter the night, and He is All-Knowing of what is in the breasts.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 141,
+        "gen_words": 116,
+        "injected_ar_words": 68,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 114,
+        "tokens_accepted_per_step": 1.24,
+        "wall_sec": 13.9826,
+        "effective_tps": 10.08,
+        "effective_words_per_sec": 8.3
+      }
+    },
+    "59:23": {
+      "verse_key": "59:23",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "عالم الغيب والشهادة هو الرحمن الرحيم * هو الله الذي لا إله إلا هو الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر سبحان الله عما يشركون * هو الله الخالق البارىء المصور له الأسمآء الحسنى يسبح له ما في السماوات والأرض وهو العزيز الحكيم} .",
+      "stage15_7_gpu_translation": "The Knower of the Unseen and the Witnessed is the Most Merciful, the Bestower of Mercy. * He is God, there is no deity but He, the Sovereign, the Holy, the Source of Peace, the Bestower of Faith, the Guardian, the Exalted, the Compeller, the Sublime. Glory be to God from what they associate with Him. * He is God, the Creator, the Originator, the Fashioner; to Him belong the Most Beautiful Names. Whatever is in the heavens and the earth glorifies Him, and He is the Exalted, the Wise.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 126,
+        "gen_words": 90,
+        "injected_ar_words": 43,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 87,
+        "tokens_accepted_per_step": 1.45,
+        "wall_sec": 10.836,
+        "effective_tps": 11.63,
+        "effective_words_per_sec": 8.31
+      }
+    },
+    "59:24": {
+      "verse_key": "59:24",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "* هو الله الخالق البارىء المصور له الأسمآء الحسنى يسبح له ما في السماوات والأرض وهو العزيز الحكيم} . ومن سورة الجمعة أربع آيات: قوله تعالى: {يسبح لله ما في السماوات وما في الأرض الملك القدوس العزيز الحكيم * هو الذي بعث في الأميين رسولا منهم يتلوا عليهم آياته ويزكيهم ويعلمهم الكتاب والحكمة وإن كانوا من قبل لفي ضلال مبين * وآخرين منهم لما يلحقوا بهم وهو العزيز الحكيم * ذلك فضل الله يؤتيه من يشآء والله ذو الفضل العظيم} . ومن سورة التغابن أربع آيات: قوله تعالى: {يسبح لله ما في السماوات وما في الأرض له الملك",
+      "stage15_7_gpu_translation": "It is He, the Creator, the Originator, the Fashioner, to whom belong the Most Beautiful Names; all that is in the heavens and the earth glorifies Him, and He is the Exalted, the Wise. And from the Chapter of the Congregation (الجمعة), four verses: His Exalted saying: \"All that is in the heavens and all that is on the earth glorifies God, the Sovereign, the Pure, the Exalted, the Wise. He is the One who sent among the unlettered a Messenger from themselves, who recites to them His verses, purifies them, and teaches them the Book and Wisdom, though before that they were indeed in manifest error. And [He will send] others from among them who have not yet joined them, and He is the Exalted, the Wise. That is the favor of God, which He bestows upon whom He wills, and God is the Owner of great favor.\" And from the Chapter of Mutual Disillusion (التغابن), four verses: His Exalted saying: \"All that is in the heavens and all that is on the earth glorifies God; to Him belongs the sovereignty",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 247,
+        "gen_words": 182,
+        "injected_ar_words": 90,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 182,
+        "tokens_accepted_per_step": 1.36,
+        "wall_sec": 21.5261,
+        "effective_tps": 11.47,
+        "effective_words_per_sec": 8.45
+      }
+    },
+    "67:1": {
+      "verse_key": "67:1",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "قوله تعالى: {تبارك الذي بيده الملك وهو على كل شيء قدير * الذي خلق الموت والحياة ليبلوكم أيكم أحسن عملا وهو العزيز الغفور * الذي خلق سبع سماوات طباقا ما ترى في خلق الرحمن من تفاوت فارجع البصر هل ترى من فطور * ثم ارجع البصر كرتين ينقلب إليك البصر خاسئا وهو حسير * ولقد زينا السمآء الدنيا بمصابيح وجعلناها رجوما للشياطين وأعتدنا لهم عذاب السعير} .",
+      "stage15_7_gpu_translation": "The Most High, to Whom belongs Sovereignty, and Who is over all things Capable. Who created death and life to test you as to which of you is best in conduct; and He is the Mighty, the Forgiving. Who created seven heavens in layers; you see no inconsistency in the creation of the Most Merciful, so return your gaze [to the sky]; do you see any flaws? Then return your gaze [to the sky] a second time; your gaze will return to you humbled and weary. And We have certainly adorned the nearest heaven with lamps and made them projectiles for the devils, and We have prepared for them the punishment of the Blazing Fire.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 141,
+        "gen_words": 115,
+        "injected_ar_words": 65,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 113,
+        "tokens_accepted_per_step": 1.25,
+        "wall_sec": 13.2071,
+        "effective_tps": 10.68,
+        "effective_words_per_sec": 8.71
+      }
+    },
+    "67:2": {
+      "verse_key": "67:2",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "الموت والحياة ليبلوكم أيكم أحسن عملا وهو العزيز الغفور * الذي خلق سبع سماوات طباقا ما ترى في خلق الرحمن من تفاوت فارجع البصر هل ترى من فطور * ثم ارجع البصر كرتين ينقلب إليك البصر خاسئا وهو حسير * ولقد زينا السمآء الدنيا بمصابيح وجعلناها رجوما للشياطين وأعتدنا لهم عذاب السعير} .",
+      "stage15_7_gpu_translation": "Death and life [He has created them] to test you as to which of you is best in conduct. And He is the Exalted, the Forgiving.\nIt is He who created seven heavens in layers. You will not see any inconsistency in the creation of the Most Merciful. Then return your vision [to the sky]; do you see any flaws?\nThen return your vision [to the sky] twice more; your vision will return to you humbled and exhausted.\nAnd We have certainly adorned the nearest heaven with lamps and made them projectiles for the devils, and We have prepared for them the punishment of the Blazing Fire.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 133,
+        "gen_words": 107,
+        "injected_ar_words": 52,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 110,
+        "tokens_accepted_per_step": 1.21,
+        "wall_sec": 13.2384,
+        "effective_tps": 10.05,
+        "effective_words_per_sec": 8.08
+      }
+    },
+    "87:1": {
+      "verse_key": "87:1",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "ولا ناصر} . ومن سورة الأعلى خمس آيات: قوله تعالى: {سبح اسم ربك الأعلى * الذي خلق فسوى * والذي قدر فهدى * والذي أخرج المرعى * فجعله غثآء أحوى} . ومن سورة الغاشية أربع آيات: قوله تعالى: {أفلا ينظرون إلى الإبل كيف خلقت * وإلى السمآء كيف رفعت * وإلى الجبال كيف نصبت * وإلى الأرض كيف سطحت} ومن سورة البلد ثلاث آيات: قوله تعالى: {ألم نجعل له عينين * ولسانا وشفتين * وهديناه النجدين} . ومن سورة العلق ثماني آيات: قوله تعالى: {اقرأ باسم ربك الذي خلق * خلق الإنسان من علق * اقرأ وربك الأكرم * الذى علم بالقلم * علم الإنسان ما لم يعلم * كل",
+      "stage15_7_gpu_translation": "And there is no helper.” From Sûrat al-A‘lâ are five verses: His Exalted saying, “Glorify the name of your Lord, the Most High, Who created and proportioned, and Who determined and guided, and Who brought forth pasture, and made it black stubble.” From Sûrat al-Ghâshiya are four verses: His Exalted saying, “Do they not look at the camels, how they are created? And at the sky, how it is raised? And at the mountains, how they are set up? And at the earth, how it is spread out?” From Sûrat al-Balad are three verses: His Exalted saying, “Have We not made for him two eyes, and a tongue and two lips, and guided him to the two paths?” From Sûrat al-‘Alaq are eight verses: His Exalted saying, “Read in the name of your Lord who created, created man from a clinging substance, read, and your Lord is the Most Generous, who taught by the pen, taught man that which he knew not, every",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 234,
+        "gen_words": 163,
+        "injected_ar_words": 90,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 175,
+        "tokens_accepted_per_step": 1.34,
+        "wall_sec": 20.8037,
+        "effective_tps": 11.25,
+        "effective_words_per_sec": 7.84
+      }
+    },
+    "112:1": {
+      "verse_key": "112:1",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "الله} ليس فيه إلا التوحيد؛ و {قل هو الله أحد} ليس فيه إلا التوحيد والتقديس؛ و {قل اللهم مالك الملك} ليس فيه إلا الأفعال وكمال القدرة؛ و\"الفاتحة\" فيها رموز إلى هذه الصفات من غير شرح، وهي مشروحة في آية الكرسي، والذي يقرب منها في جميع المعاني آخر الحشر، وأول الحديد، إذ اشتملا على أسماء وصفات كثيرة، ولكنها آيات لا آية واحدة، وهذه [آية الكرسي] آية واحدة، إذا قابلتها بإحدى تلك الآيات وجدتها أجمع المقاصد، فلذلك تستحق السيادة على الآي.",
+      "stage15_7_gpu_translation": "God} contains nothing but Tawhid (أنس); and {Say: He is God, the One} contains nothing but Tawhid (أنس) and Taqdis (Sanctification); and {Say: O God, Owner of Sovereignty} contains nothing but Actions and the Perfection of Power (القدرة); and \"the Fatiha\" contains symbols pointing to these Attributes without elaboration, and they are elaborated in the Verse of the Throne. That which approximates it in all meanings is the end of Al-Hashr and the beginning of Al-Hadid, since they encompass many Names and Attributes, but they are verses, not a single verse. And this [the Verse of the Throne] is a single verse; if you compare it with any one of those verses, you will find it to be the most comprehensive of purposes, and therefore it deserves sovereignty over the verses.",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 184,
+        "gen_words": 131,
+        "injected_ar_words": 81,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 158,
+        "tokens_accepted_per_step": 1.16,
+        "wall_sec": 17.7461,
+        "effective_tps": 10.37,
+        "effective_words_per_sec": 7.38
+      }
+    },
+    "112:2": {
+      "verse_key": "112:2",
+      "book_title": "إحياء علوم الدين — Faith in Divine Unity & Trust in God (Kitab al-Tawhid wa'l-Tawakkul)",
+      "arabic": "فتارة يتعرف إليهم بالتقديس فيقول قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له كفوا أحد وتارة يتعرف إليهم بصفات جلاله فيقول الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر وتارة يتعرف إليهم في أفعاله المخوفة والمرجوة فيتلو عليهم سنته في أعدائه وفي أنبيائه فيقول ألم تر كيف فعل ربك بعاد إرم ذات العماد ألم تر كيف فعل ربك بأصحاب الفيل ولايعدو القرآن هذه الأقسام الثلاثة وهي الإرشاد إلى معرفة ذات الله وتقديسه أو معرفة صفاته وأسمائه أو معرفة أفعاله وسنته مع عباده ولما اشتملت سورة الإخلاص على أحد هذه الأ",
+      "stage15_7_gpu_translation": "Sometimes He makes Himself known to them through His Sanctity, saying, \"Say: He is God, the One; God, the Self-Sufficient; He neither begets nor is begotten, and there is none comparable to Him.\" At other times, He makes Himself known to them through His Attributes of Majesty, saying, \"The Sovereign, the Holy, the Peace, the Trustworthy, the Guardian, the Mighty, the Majestic, the Exalted.\" And at other times, He makes Himself known to them through His Fearsome and Hopeful Acts, reciting for them His Sunnah regarding His enemies and His Prophets, saying, \"Have you not seen how your Lord dealt with 'Ad, the possessors of the pillars? Have you not seen how your Lord dealt with the companions of the elephant?\" The Quran does not exceed these three categories: guidance to the knowledge of the Essence of God and His Sanctification, or the knowledge of His Attributes and Names, or the knowledge of His Acts and His Sunnah with His servants. And because Surah al-Ikhlas contains one of these...",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 228,
+        "gen_words": 169,
+        "injected_ar_words": 94,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 172,
+        "tokens_accepted_per_step": 1.33,
+        "wall_sec": 19.2957,
+        "effective_tps": 11.82,
+        "effective_words_per_sec": 8.76
+      }
+    },
+    "112:3": {
+      "verse_key": "112:3",
+      "book_title": "إحياء علوم الدين — Faith in Divine Unity & Trust in God (Kitab al-Tawhid wa'l-Tawakkul)",
+      "arabic": "فتارة يتعرف إليهم بالتقديس فيقول قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له كفوا أحد وتارة يتعرف إليهم بصفات جلاله فيقول الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر وتارة يتعرف إليهم في أفعاله المخوفة والمرجوة فيتلو عليهم سنته في أعدائه وفي أنبيائه فيقول ألم تر كيف فعل ربك بعاد إرم ذات العماد ألم تر كيف فعل ربك بأصحاب الفيل ولايعدو القرآن هذه الأقسام الثلاثة وهي الإرشاد إلى معرفة ذات الله وتقديسه أو معرفة صفاته وأسمائه أو معرفة أفعاله وسنته مع عباده ولما اشتملت سورة الإخلاص على أحد هذه الأقسام الثلاثة وهو",
+      "stage15_7_gpu_translation": "Sometimes He makes Himself known to them through His Sanctity, saying, \"Say: He is God, the One; God, the Self-Sufficient; He neither begets nor is begotten, and there is none comparable to Him.\" At other times, He makes Himself known to them through His Attributes of Majesty, saying, \"The Sovereign, the Holy, the Peace, the Faithful, the Guardian, the Mighty, the Majestic, the Exalted.\" And at other times, He makes Himself known to them through His Fearsome and Hopeful Acts, reciting for them His Sunnah regarding His enemies and His Prophets, saying, \"Have you not seen how your Lord dealt with 'Ad, the possessors of the pillars? Have you not seen how your Lord dealt with the companions of the elephant?\" The Quran does not exceed these three categories: guidance to the knowledge of the Essence of God and His Sanctification, or the knowledge of His Attributes and Names, or the knowledge of His Acts and His Sunnah with His servants. Since Surah al-Ikhlas encompasses one of these three categories, namely",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 230,
+        "gen_words": 171,
+        "injected_ar_words": 96,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 173,
+        "tokens_accepted_per_step": 1.33,
+        "wall_sec": 19.4825,
+        "effective_tps": 11.81,
+        "effective_words_per_sec": 8.78
+      }
+    },
+    "112:4": {
+      "verse_key": "112:4",
+      "book_title": "إحياء علوم الدين — Faith in Divine Unity & Trust in God (Kitab al-Tawhid wa'l-Tawakkul)",
+      "arabic": "يولد ولم يكن له كفوا أحد وتارة يتعرف إليهم بصفات جلاله فيقول الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر وتارة يتعرف إليهم في أفعاله المخوفة والمرجوة فيتلو عليهم سنته في أعدائه وفي أنبيائه فيقول ألم تر كيف فعل ربك بعاد إرم ذات العماد ألم تر كيف فعل ربك بأصحاب الفيل ولايعدو القرآن هذه الأقسام الثلاثة وهي الإرشاد إلى معرفة ذات الله وتقديسه أو معرفة صفاته وأسمائه أو معرفة أفعاله وسنته مع عباده ولما اشتملت سورة الإخلاص على أحد هذه الأقسام الثلاثة وهو التقديس وازنها",
+      "stage15_7_gpu_translation": "He was born, and there was none comparable to Him; at times He makes Himself known to them through the attributes of His Majesty, saying, \"The King, the Holy, Peace, the Faithful, the Guardian, the Mighty, the Subduer, the Exalted\"; and at times He makes Himself known to them through His terrifying and hoped-for actions, reciting to them His established practice (وسنة) regarding His enemies and His prophets, saying, \"Have you not seen how your Lord dealt with 'Ad, the people of Iram of the pillars? Have you not seen how your Lord dealt with the companions of the elephant?\" The Quran does not exceed these three categories: guidance to the knowledge of the essence of God and His sanctification, or the knowledge of His attributes and names, or the knowledge of His actions and His established practice with His servants. Since the chapter of Al-Ikhlas (Sincerity) encompasses one of these three categories, namely sanctification, and weighed it",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 205,
+        "gen_words": 158,
+        "injected_ar_words": 84,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 165,
+        "tokens_accepted_per_step": 1.24,
+        "wall_sec": 18.5721,
+        "effective_tps": 11.04,
+        "effective_words_per_sec": 8.51
+      }
+    },
+    "113:1": {
+      "verse_key": "113:1",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "أفواجا * فسبح بحمد ربك واستغفره إنه كان توابا} . ومن سورة الفلق كلها خمس آيات: قوله تعالى: {قل أعوذ برب الفلق * من شر ما خلق * ومن شر غاسق إذا وقب * ومن شر النفاثات في العقد * ومن شر حاسد إذا حسد} . ومن سورة الناس كلها ست آيات: قوله تعالى: {قل أعوذ برب الناس* ملك الناس* إله الناس * من شر الوسواس الخناس * الذى يوسوس في صدور الناس * من الجنة والناس} .",
+      "stage15_7_gpu_translation": "In the context of the provided Arabic text, the phrase \"أفواجا\" (أفواجا) appears to be a fragment or a typo, likely part of a larger sentence or verse not fully provided. However, the subsequent text clearly references Quranic verses from Surah al-Falaq and Surah al-Nas.\n\nHere is the translation of the provided passage:\n\n... in groups. *So glorify with the praise of your Lord and seek His forgiveness; indeed, He is the Accepting of Repentance.* And from Surah al-Falaq, all of which consists of five verses: His Exalted saying: *Say, \"I seek refuge in the Lord of daybreak, from the evil of what He created, and from the evil of the darkening night when it spreads, and from the evil of those who blow on knots, and from the evil of an envier when he envies.\"* And from Surah al-Nas, all of which consists of six verses: His Exalted saying: *Say, \"I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers in the breasts of mankind, from among the jinn and mankind.\"*",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 263,
+        "gen_words": 187,
+        "injected_ar_words": 69,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 204,
+        "tokens_accepted_per_step": 1.29,
+        "wall_sec": 23.4011,
+        "effective_tps": 11.24,
+        "effective_words_per_sec": 7.99
+      }
+    },
+    "114:1": {
+      "verse_key": "114:1",
+      "book_title": "جواهر القرآن ودرره (Jawahir al-Quran)",
+      "arabic": "ومن شر النفاثات في العقد * ومن شر حاسد إذا حسد} . ومن سورة الناس كلها ست آيات: قوله تعالى: {قل أعوذ برب الناس* ملك الناس* إله الناس * من شر الوسواس الخناس * الذى يوسوس في صدور الناس * من الجنة والناس} .",
+      "stage15_7_gpu_translation": "And from the evil of those who blow on knots, and from the evil of an envier when he envies. And from the entire Surah of Al-Nas, which consists of six verses: His Exalted saying: \"Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers in the breasts of mankind, from among the jinn and mankind.\"",
+      "telemetry": {
+        "stage": "15.7",
+        "gen_tokens": 95,
+        "gen_words": 72,
+        "injected_ar_words": 40,
+        "alam_protected_words": 1,
+        "verify_forward_passes": 77,
+        "tokens_accepted_per_step": 1.23,
+        "wall_sec": 8.8001,
+        "effective_tps": 10.8,
+        "effective_words_per_sec": 8.18
+      }
+    }
+  }
+}

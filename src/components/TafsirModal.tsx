@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Modal,
   View,
@@ -7,25 +7,195 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
+  Platform,
+  StatusBar,
 } from 'react-native';
-import { Verse, TafsirEntry } from '../types/quran';
+import { Verse, TafsirEntry, TranslationId } from '../types/quran';
+
+const TRANSLATION_LABELS: Record<TranslationId, string> = {
+  sahih: 'Sahih International',
+  haleem: 'Abdel Haleem',
+  cleary: 'Thomas Cleary',
+  rida: 'Muhammad Rida (DE)',
+  kathir: 'Ibn Kathir',
+  jalalayn: 'Al-Jalalayn',
+};
+
+function resolveVerseTranslation(verse: Verse, activeTranslation: TranslationId): string {
+  switch (activeTranslation) {
+    case 'haleem':
+      return verse.haleemTranslation || verse.translation || '';
+    case 'cleary':
+      return verse.clearyTranslation || verse.translation || '';
+    case 'rida':
+      return verse.ridaGermanTranslation || verse.translation || '';
+    case 'kathir':
+      return verse.ibnKathirTranslation || verse.translation || '';
+    case 'jalalayn':
+      return verse.jalalaynTranslation || verse.translation || '';
+    case 'sahih':
+    default:
+      return verse.translation || '';
+  }
+}
 
 interface TafsirModalProps {
   visible: boolean;
   verse: Verse | null;
+  totalAyahs?: number;
   tafsirEntries: TafsirEntry[];
+  commentedAyahs?: number[];
+  activeTranslation?: TranslationId;
+  isBookmarked?: boolean;
+  onToggleBookmark?: () => void;
+  onNavigateAyah?: (ayahNumber: number) => void;
+  onNavigateSurahStep?: (delta: -1 | 1) => void;
+  onOpenTranslationModal?: () => void;
   onClose: () => void;
 }
 
 export const TafsirModal: React.FC<TafsirModalProps> = ({
   visible,
   verse,
+  totalAyahs = 7,
   tafsirEntries,
+  commentedAyahs = [],
+  activeTranslation = 'sahih',
+  isBookmarked = false,
+  onToggleBookmark,
+  onNavigateAyah,
+  onNavigateSurahStep,
+  onOpenTranslationModal,
   onClose,
 }) => {
   const [expandedAnchors, setExpandedAnchors] = useState<{ [key: number]: boolean }>({});
+  const [swipeDirHint, setSwipeDirHint] = useState<'next' | 'prev' | null>(null);
+  const [scrollLocked, setScrollLocked] = useState(false);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const touchRef = useRef({
+    active: false,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    startTime: 0,
+    lockedHorizontal: false,
+    lockedVertical: false,
+  });
+
+  useEffect(() => {
+    setExpandedAnchors({});
+    scrollViewRef.current?.scrollTo({ y: 0, animated: false });
+  }, [verse?.surah, verse?.ayah]);
+
+  const navStateRef = useRef({ verse, totalAyahs, onNavigateAyah, onNavigateSurahStep });
+  navStateRef.current = { verse, totalAyahs, onNavigateAyah, onNavigateSurahStep };
+
+  const resetTouchDrag = () => {
+    touchRef.current.active = false;
+    touchRef.current.lockedHorizontal = false;
+    touchRef.current.lockedVertical = false;
+    setSwipeDirHint(null);
+    setScrollLocked(false);
+  };
+
+  const handleDirectTouchStart = (e: any) => {
+    const t = e.nativeEvent;
+    if (!t || (t.touches && t.touches.length > 1)) return;
+    touchRef.current = {
+      active: true,
+      startX: t.pageX,
+      startY: t.pageY,
+      lastX: t.pageX,
+      lastY: t.pageY,
+      startTime: Date.now(),
+      lockedHorizontal: false,
+      lockedVertical: false,
+    };
+  };
+
+  const handleDirectTouchMove = (e: any) => {
+    const st = touchRef.current;
+    if (!st.active) return;
+    const t = e.nativeEvent;
+    if (!t) return;
+    st.lastX = t.pageX;
+    st.lastY = t.pageY;
+    const dx = t.pageX - st.startX;
+    const dy = t.pageY - st.startY;
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+
+    if (!st.lockedHorizontal && !st.lockedVertical) {
+      if (absX > 12 && absX > absY * 1.15) {
+        st.lockedHorizontal = true;
+        setScrollLocked(true);
+      } else if (absY > 22 && absY > absX * 1.4) {
+        st.lockedVertical = true;
+        return;
+      }
+    }
+
+    if (st.lockedHorizontal) {
+      if (dx > 22) {
+        setSwipeDirHint('next');
+      } else if (dx < -22) {
+        setSwipeDirHint('prev');
+      } else {
+        setSwipeDirHint(null);
+      }
+    }
+  };
+
+  const handleDirectTouchEnd = (e: any) => {
+    const st = touchRef.current;
+    if (!st.active) return;
+    const t = e.nativeEvent;
+    const endX = t && typeof t.pageX === 'number' ? t.pageX : st.lastX;
+    const endY = t && typeof t.pageY === 'number' ? t.pageY : st.lastY;
+    const dx = endX - st.startX;
+    const dy = endY - st.startY;
+    const dt = Math.max(1, Date.now() - st.startTime);
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+    const wasLockedH = st.lockedHorizontal;
+
+    resetTouchDrag();
+
+    const isIntentionalSwipe =
+      (wasLockedH && absX > 36) ||
+      (absX > 48 && absX > absY * 1.15) ||
+      (absX > 28 && dt < 280 && absX > absY * 1.1);
+
+    if (!isIntentionalSwipe) return;
+
+    const { verse: curVerse, totalAyahs: maxAyahs, onNavigateAyah: navigate, onNavigateSurahStep: stepSurah } =
+      navStateRef.current;
+    if (!curVerse) return;
+
+    // Unified Arabic RTL swipe: Right (dx > 0) -> Next Ayah/Page, Left (dx < 0) -> Previous Ayah/Page
+    if (dx > 0) {
+      if (navigate && curVerse.ayah < maxAyahs) {
+        navigate(curVerse.ayah + 1);
+      } else if (stepSurah) {
+        stepSurah(1);
+      }
+    } else if (dx < 0) {
+      if (navigate && curVerse.ayah > 1) {
+        navigate(curVerse.ayah - 1);
+      } else if (stepSurah) {
+        stepSurah(-1);
+      }
+    }
+  };
 
   if (!verse) return null;
+
+  const activeTranslationText = resolveVerseTranslation(verse, activeTranslation);
+  const activeTranslationLabel = TRANSLATION_LABELS[activeTranslation] || TRANSLATION_LABELS.sahih;
+  const sortedCommented = commentedAyahs.length > 0 ? [...commentedAyahs].sort((a, b) => a - b) : [];
+  const prevCommentedAyah = sortedCommented.filter(a => a < verse.ayah).pop();
+  const nextCommentedAyah = sortedCommented.find(a => a > verse.ayah);
 
   const toggleAnchor = (idx: number) => {
     setExpandedAnchors(prev => ({ ...prev, [idx]: !prev[idx] }));
@@ -40,36 +210,109 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
             <Text style={styles.closeButtonText}>إغلاق ✕</Text>
           </TouchableOpacity>
           <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>تفسير إحياء علوم الدين</Text>
-            <Text style={styles.headerSubtitle}>طبعة عين إنجن المعرفية المحققة</Text>
+            <Text style={styles.headerTitle}>تفسير إحياء علوم الدين وجواهر القرآن</Text>
+            <Text style={styles.headerSubtitle}>طبعة روت فورمر 17.12 النقية — معجم العين ولسان العرب</Text>
           </View>
-          <View style={{ width: 60 }} />
+          <View style={{ width: 4 }} />
         </View>
 
-        <ScrollView style={styles.contentScroll} showsVerticalScrollIndicator={false}>
-          {/* Verse Card */}
-          <View style={styles.verseCard}>
-            <View style={styles.refBadge}>
-              <Text style={styles.refBadgeText}>
-                سورة {verse.surah} : آية {verse.ayah}
+        <View style={{ flex: 1 }}>
+          {swipeDirHint ? (
+            <View style={styles.swipeOverlayPill} pointerEvents="none">
+              <Text style={styles.swipeOverlayPillText}>
+                {swipeDirHint === 'next' ? 'الآية التالية ◀' : '▶ الآية السابقة'}
               </Text>
             </View>
-            <Text style={styles.arabicVerseText}>{verse.text}</Text>
-            {verse.translation ? (
-              <Text style={styles.englishVerseText}>{verse.translation}</Text>
+          ) : null}
+          <ScrollView
+            ref={scrollViewRef}
+            style={styles.contentScroll}
+            contentContainerStyle={{ flexGrow: 1 }}
+            scrollEnabled={!scrollLocked}
+            showsVerticalScrollIndicator={false}
+            onTouchStart={handleDirectTouchStart}
+            onTouchMove={handleDirectTouchMove}
+            onTouchEnd={handleDirectTouchEnd}
+            onTouchCancel={resetTouchDrag}
+          >
+          {/* Verse Card */}
+          <View style={styles.verseCard}>
+            <View style={styles.verseNavRow}>
+              <TouchableOpacity
+                disabled={!onNavigateAyah || verse.ayah <= 1}
+                onPress={() => onNavigateAyah && verse.ayah > 1 && onNavigateAyah(verse.ayah - 1)}
+                style={[styles.navAyahBtn, (!onNavigateAyah || verse.ayah <= 1) && styles.navAyahBtnDisabled]}
+              >
+                <Text style={styles.navAyahBtnText}>◀ الآية السابقة</Text>
+              </TouchableOpacity>
+
+              <View style={styles.refBadge}>
+                <Text style={styles.refBadgeText}>
+                  سورة {verse.surah} : آية {verse.ayah}
+                </Text>
+              </View>
+
+              {onToggleBookmark ? (
+                <TouchableOpacity
+                  onPress={onToggleBookmark}
+                  style={[styles.bookmarkBtn, isBookmarked && styles.bookmarkBtnActive]}
+                  activeOpacity={0.75}
+                >
+                  <Text style={[styles.bookmarkBtnText, isBookmarked && styles.bookmarkBtnTextActive]}>
+                    {isBookmarked ? '★' : '☆'}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+
+              <TouchableOpacity
+                disabled={!onNavigateAyah || verse.ayah >= totalAyahs}
+                onPress={() => onNavigateAyah && verse.ayah < totalAyahs && onNavigateAyah(verse.ayah + 1)}
+                style={[styles.navAyahBtn, (!onNavigateAyah || verse.ayah >= totalAyahs) && styles.navAyahBtnDisabled]}
+              >
+                <Text style={styles.navAyahBtnText}>الآية التالية ▶</Text>
+              </TouchableOpacity>
+            </View>
+            {onNavigateAyah ? (
+              <Text style={styles.swipeHintText}>اسحب يميناً للآية التالية • يساراً للآية السابقة</Text>
+            ) : null}
+            <Text style={styles.arabicVerseText}>{verse.text.replace(/\u065E/g, '\u064C').replace(/\u06D2/g, '\u0649')}</Text>
+            {activeTranslationText ? (
+              <View style={styles.translationBlock}>
+                <TouchableOpacity
+                  style={styles.translationBadge}
+                  onPress={() => onOpenTranslationModal && onOpenTranslationModal()}
+                  disabled={!onOpenTranslationModal}
+                  activeOpacity={0.75}
+                >
+                  <Text style={styles.translationBadgeText}>
+                    {activeTranslationLabel}{onOpenTranslationModal ? ' ▾' : ''}
+                  </Text>
+                </TouchableOpacity>
+                <Text style={styles.englishVerseText}>{activeTranslationText}</Text>
+              </View>
             ) : null}
           </View>
 
           {/* Commentary Heading */}
           <View style={styles.commentaryHeadingRow}>
             <Text style={styles.sectionTitle}>✦ درر وحِكَم الإمام أبي حامد الغزالي</Text>
-            <Text style={styles.editionTag}>v4 Master Edition</Text>
+            <Text style={styles.editionTag}>v10 BF16 • Lexica RAG</Text>
           </View>
 
           {/* Commentary Items */}
           {tafsirEntries && tafsirEntries.length > 0 ? (
             tafsirEntries.map((t, idx) => (
               <View key={idx} style={styles.tafsirCard}>
+                {/* Consecutive Multi-Ayah Range Banner */}
+                {t.is_consecutive_range && t.range_label_ar ? (
+                  <View style={styles.rangeBanner}>
+                    <Text style={styles.rangeBannerText}>
+                      ✦ {t.range_label_ar}
+                      {t.range_label_en ? `  •  ${t.range_label_en}` : ''}
+                    </Text>
+                  </View>
+                ) : null}
+
                 {/* Meta Badges */}
                 <View style={styles.badgesRow}>
                   {t.badge && (
@@ -79,7 +322,7 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                   )}
                   <View style={styles.bookBadge}>
                     <Text style={styles.bookBadgeText}>
-                      كتاب {t.book_title || "إحياء علوم الدين"}
+                      {(t.book_title && t.book_title.startsWith('كتاب')) ? t.book_title : `كتاب ${t.book_title || "إحياء علوم الدين"}`}
                     </Text>
                   </View>
                   {t.section_index && (
@@ -142,11 +385,38 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
               <Text style={styles.emptyText}>
                 لم يرد نص مباشر لهذه الآية في كتاب إحياء علوم الدين.
               </Text>
+              {onNavigateAyah && (prevCommentedAyah || nextCommentedAyah) ? (
+                <View style={styles.jumpCommentedRow}>
+                  {prevCommentedAyah ? (
+                    <TouchableOpacity
+                      style={styles.jumpCommentedBtn}
+                      onPress={() => onNavigateAyah(prevCommentedAyah)}
+                      activeOpacity={0.75}
+                    >
+                      <Text style={styles.jumpCommentedText}>
+                        ⏮ السابقة بتفسير (آية {prevCommentedAyah})
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                  {nextCommentedAyah ? (
+                    <TouchableOpacity
+                      style={styles.jumpCommentedBtn}
+                      onPress={() => onNavigateAyah(nextCommentedAyah)}
+                      activeOpacity={0.75}
+                    >
+                      <Text style={styles.jumpCommentedText}>
+                        التالية بتفسير الإحياء (آية {nextCommentedAyah}) ⏭
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
+              ) : null}
             </View>
           )}
 
           <View style={{ height: 60 }} />
         </ScrollView>
+        </View>
       </SafeAreaView>
     </Modal>
   );
@@ -156,6 +426,7 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#030712',
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0,
   },
   header: {
     flexDirection: 'row',
@@ -167,7 +438,9 @@ const styles = StyleSheet.create({
     borderBottomColor: 'rgba(255, 255, 255, 0.1)',
   },
   headerTitleContainer: {
+    flex: 1,
     alignItems: 'center',
+    paddingHorizontal: 8,
   },
   closeButton: {
     padding: 8,
@@ -181,8 +454,9 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#f8fafc',
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   headerSubtitle: {
     color: '#00ffaa',
@@ -204,20 +478,60 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0, 255, 170, 0.2)',
     marginBottom: 16,
   },
+  verseNavRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  navAyahBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+  },
+  navAyahBtnDisabled: {
+    opacity: 0.35,
+  },
+  navAyahBtnText: {
+    color: '#cbd5e1',
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
   refBadge: {
-    alignSelf: 'flex-start',
     backgroundColor: 'rgba(0, 255, 170, 0.15)',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#00ffaa',
-    marginBottom: 10,
   },
   refBadgeText: {
     color: '#00ffaa',
     fontSize: 11,
     fontWeight: 'bold',
+  },
+  bookmarkBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+  },
+  bookmarkBtnActive: {
+    backgroundColor: 'rgba(251, 191, 36, 0.2)',
+    borderColor: '#fbbf24',
+  },
+  bookmarkBtnText: {
+    color: '#94a3b8',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  bookmarkBtnTextActive: {
+    color: '#fbbf24',
   },
   arabicVerseText: {
     color: '#f8fafc',
@@ -227,8 +541,36 @@ const styles = StyleSheet.create({
     fontFamily: 'Amiri',
     marginBottom: 8,
   },
+  swipeHintText: {
+    color: '#64748b',
+    fontSize: 10,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  translationBlock: {
+    marginTop: 6,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  translationBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(56, 189, 248, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(56, 189, 248, 0.35)',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginBottom: 6,
+  },
+  translationBadgeText: {
+    color: '#38bdf8',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+  },
   englishVerseText: {
-    color: '#94a3b8',
+    color: '#cbd5e1',
     fontSize: 14,
     lineHeight: 22,
   },
@@ -386,5 +728,57 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontStyle: 'italic',
     textAlign: 'center',
+  },
+  rangeBanner: {
+    backgroundColor: 'rgba(0, 255, 170, 0.12)',
+    borderColor: 'rgba(0, 255, 170, 0.4)',
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginBottom: 10,
+  },
+  rangeBannerText: {
+    color: '#34d399',
+    fontSize: 12,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  jumpCommentedRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 10,
+    marginTop: 18,
+  },
+  jumpCommentedBtn: {
+    backgroundColor: 'rgba(0, 255, 170, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.45)',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  jumpCommentedText: {
+    color: '#00ffaa',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  swipeOverlayPill: {
+    position: 'absolute',
+    top: 16,
+    alignSelf: 'center',
+    zIndex: 50,
+    backgroundColor: 'rgba(7, 13, 26, 0.92)',
+    borderWidth: 1,
+    borderColor: '#00ffaa',
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  swipeOverlayPillText: {
+    color: '#00ffaa',
+    fontSize: 12,
+    fontWeight: 'bold',
   },
 });

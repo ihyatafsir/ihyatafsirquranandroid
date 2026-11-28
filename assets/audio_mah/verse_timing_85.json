@@ -100,5 +100,35 @@
     "start_ms": 246934,
     "end_ms": 251050,
     "word_count": 4
+  },
+  {
+    "ayah": 18,
+    "start_ms": 251200,
+    "end_ms": 251008,
+    "word_count": 2
+  },
+  {
+    "ayah": 19,
+    "start_ms": 251158,
+    "end_ms": 251008,
+    "word_count": 5
+  },
+  {
+    "ayah": 20,
+    "start_ms": 251158,
+    "end_ms": 251008,
+    "word_count": 4
+  },
+  {
+    "ayah": 21,
+    "start_ms": 251158,
+    "end_ms": 251008,
+    "word_count": 4
+  },
+  {
+    "ayah": 22,
+    "start_ms": 251158,
+    "end_ms": 251008,
+    "word_count": 3
   }
 ]

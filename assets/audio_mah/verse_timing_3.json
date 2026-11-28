@@ -1,0 +1,1202 @@
+[
+  {
+    "ayah": 1,
+    "start_ms": 11939,
+    "end_ms": 14739,
+    "word_count": 1
+  },
+  {
+    "ayah": 2,
+    "start_ms": 14739,
+    "end_ms": 20139,
+    "word_count": 7
+  },
+  {
+    "ayah": 3,
+    "start_ms": 20139,
+    "end_ms": 30879,
+    "word_count": 11
+  },
+  {
+    "ayah": 4,
+    "start_ms": 30879,
+    "end_ms": 51080,
+    "word_count": 18
+  },
+  {
+    "ayah": 5,
+    "start_ms": 51860,
+    "end_ms": 60580,
+    "word_count": 11
+  },
+  {
+    "ayah": 6,
+    "start_ms": 60580,
+    "end_ms": 71480,
+    "word_count": 13
+  },
+  {
+    "ayah": 7,
+    "start_ms": 71480,
+    "end_ms": 119099,
+    "word_count": 46
+  },
+  {
+    "ayah": 8,
+    "start_ms": 119459,
+    "end_ms": 133020,
+    "word_count": 15
+  },
+  {
+    "ayah": 9,
+    "start_ms": 133139,
+    "end_ms": 144539,
+    "word_count": 13
+  },
+  {
+    "ayah": 10,
+    "start_ms": 144759,
+    "end_ms": 162259,
+    "word_count": 16
+  },
+  {
+    "ayah": 11,
+    "start_ms": 162259,
+    "end_ms": 176940,
+    "word_count": 14
+  },
+  {
+    "ayah": 12,
+    "start_ms": 176940,
+    "end_ms": 186820,
+    "word_count": 9
+  },
+  {
+    "ayah": 13,
+    "start_ms": 186820,
+    "end_ms": 221020,
+    "word_count": 29
+  },
+  {
+    "ayah": 14,
+    "start_ms": 221020,
+    "end_ms": 247820,
+    "word_count": 24
+  },
+  {
+    "ayah": 15,
+    "start_ms": 247820,
+    "end_ms": 279779,
+    "word_count": 24
+  },
+  {
+    "ayah": 16,
+    "start_ms": 279779,
+    "end_ms": 296779,
+    "word_count": 11
+  },
+  {
+    "ayah": 17,
+    "start_ms": 296779,
+    "end_ms": 313779,
+    "word_count": 6
+  },
+  {
+    "ayah": 18,
+    "start_ms": 314779,
+    "end_ms": 335260,
+    "word_count": 18
+  },
+  {
+    "ayah": 19,
+    "start_ms": 335640,
+    "end_ms": 360739,
+    "word_count": 26
+  },
+  {
+    "ayah": 20,
+    "start_ms": 362260,
+    "end_ms": 389140,
+    "word_count": 26
+  },
+  {
+    "ayah": 21,
+    "start_ms": 389140,
+    "end_ms": 412179,
+    "word_count": 18
+  },
+  {
+    "ayah": 22,
+    "start_ms": 412179,
+    "end_ms": 424920,
+    "word_count": 11
+  },
+  {
+    "ayah": 23,
+    "start_ms": 424920,
+    "end_ms": 440579,
+    "word_count": 20
+  },
+  {
+    "ayah": 24,
+    "start_ms": 440579,
+    "end_ms": 456040,
+    "word_count": 15
+  },
+  {
+    "ayah": 25,
+    "start_ms": 456339,
+    "end_ms": 471920,
+    "word_count": 15
+  },
+  {
+    "ayah": 26,
+    "start_ms": 471920,
+    "end_ms": 521099,
+    "word_count": 25
+  },
+  {
+    "ayah": 27,
+    "start_ms": 521099,
+    "end_ms": 542359,
+    "word_count": 21
+  },
+  {
+    "ayah": 28,
+    "start_ms": 542880,
+    "end_ms": 567099,
+    "word_count": 27
+  },
+  {
+    "ayah": 29,
+    "start_ms": 567099,
+    "end_ms": 583900,
+    "word_count": 22
+  },
+  {
+    "ayah": 30,
+    "start_ms": 583900,
+    "end_ms": 611640,
+    "word_count": 26
+  },
+  {
+    "ayah": 31,
+    "start_ms": 622399,
+    "end_ms": 641520,
+    "word_count": 14
+  },
+  {
+    "ayah": 32,
+    "start_ms": 641939,
+    "end_ms": 654700,
+    "word_count": 11
+  },
+  {
+    "ayah": 33,
+    "start_ms": 655180,
+    "end_ms": 666580,
+    "word_count": 11
+  },
+  {
+    "ayah": 34,
+    "start_ms": 666580,
+    "end_ms": 674279,
+    "word_count": 7
+  },
+  {
+    "ayah": 35,
+    "start_ms": 674279,
+    "end_ms": 690239,
+    "word_count": 18
+  },
+  {
+    "ayah": 36,
+    "start_ms": 690239,
+    "end_ms": 718680,
+    "word_count": 24
+  },
+  {
+    "ayah": 37,
+    "start_ms": 719400,
+    "end_ms": 760639,
+    "word_count": 34
+  },
+  {
+    "ayah": 38,
+    "start_ms": 761639,
+    "end_ms": 776419,
+    "word_count": 15
+  },
+  {
+    "ayah": 39,
+    "start_ms": 777419,
+    "end_ms": 802139,
+    "word_count": 20
+  },
+  {
+    "ayah": 40,
+    "start_ms": 802479,
+    "end_ms": 817660,
+    "word_count": 17
+  },
+  {
+    "ayah": 41,
+    "start_ms": 817660,
+    "end_ms": 840740,
+    "word_count": 20
+  },
+  {
+    "ayah": 42,
+    "start_ms": 841199,
+    "end_ms": 855635,
+    "word_count": 12
+  },
+  {
+    "ayah": 43,
+    "start_ms": 855635,
+    "end_ms": 863220,
+    "word_count": 7
+  },
+  {
+    "ayah": 44,
+    "start_ms": 863220,
+    "end_ms": 883980,
+    "word_count": 20
+  },
+  {
+    "ayah": 45,
+    "start_ms": 884500,
+    "end_ms": 902720,
+    "word_count": 20
+  },
+  {
+    "ayah": 46,
+    "start_ms": 902720,
+    "end_ms": 909459,
+    "word_count": 7
+  },
+  {
+    "ayah": 47,
+    "start_ms": 910179,
+    "end_ms": 929486,
+    "word_count": 23
+  },
+  {
+    "ayah": 48,
+    "start_ms": 929486,
+    "end_ms": 937540,
+    "word_count": 5
+  },
+  {
+    "ayah": 49,
+    "start_ms": 937540,
+    "end_ms": 983739,
+    "word_count": 45
+  },
+  {
+    "ayah": 50,
+    "start_ms": 984459,
+    "end_ms": 1007179,
+    "word_count": 19
+  },
+  {
+    "ayah": 51,
+    "start_ms": 1007179,
+    "end_ms": 1018160,
+    "word_count": 8
+  },
+  {
+    "ayah": 52,
+    "start_ms": 1018760,
+    "end_ms": 1040160,
+    "word_count": 20
+  },
+  {
+    "ayah": 53,
+    "start_ms": 1040160,
+    "end_ms": 1050640,
+    "word_count": 9
+  },
+  {
+    "ayah": 54,
+    "start_ms": 1050640,
+    "end_ms": 1056040,
+    "word_count": 6
+  },
+  {
+    "ayah": 55,
+    "start_ms": 1056040,
+    "end_ms": 1090299,
+    "word_count": 30
+  },
+  {
+    "ayah": 56,
+    "start_ms": 1090299,
+    "end_ms": 1104339,
+    "word_count": 13
+  },
+  {
+    "ayah": 57,
+    "start_ms": 1105140,
+    "end_ms": 1117119,
+    "word_count": 11
+  },
+  {
+    "ayah": 58,
+    "start_ms": 1117119,
+    "end_ms": 1124599,
+    "word_count": 7
+  },
+  {
+    "ayah": 59,
+    "start_ms": 1125400,
+    "end_ms": 1143900,
+    "word_count": 15
+  },
+  {
+    "ayah": 60,
+    "start_ms": 1144179,
+    "end_ms": 1151559,
+    "word_count": 7
+  },
+  {
+    "ayah": 61,
+    "start_ms": 1151960,
+    "end_ms": 1183400,
+    "word_count": 25
+  },
+  {
+    "ayah": 62,
+    "start_ms": 1183760,
+    "end_ms": 1196580,
+    "word_count": 15
+  },
+  {
+    "ayah": 63,
+    "start_ms": 1196580,
+    "end_ms": 1203000,
+    "word_count": 6
+  },
+  {
+    "ayah": 64,
+    "start_ms": 1203559,
+    "end_ms": 1240060,
+    "word_count": 31
+  },
+  {
+    "ayah": 65,
+    "start_ms": 1240060,
+    "end_ms": 1257060,
+    "word_count": 15
+  },
+  {
+    "ayah": 66,
+    "start_ms": 1258060,
+    "end_ms": 1278900,
+    "word_count": 19
+  },
+  {
+    "ayah": 67,
+    "start_ms": 1278900,
+    "end_ms": 1306760,
+    "word_count": 14
+  },
+  {
+    "ayah": 68,
+    "start_ms": 1306760,
+    "end_ms": 1321760,
+    "word_count": 13
+  },
+  {
+    "ayah": 69,
+    "start_ms": 1323279,
+    "end_ms": 1334863,
+    "word_count": 13
+  },
+  {
+    "ayah": 70,
+    "start_ms": 1334863,
+    "end_ms": 1343000,
+    "word_count": 8
+  },
+  {
+    "ayah": 71,
+    "start_ms": 1343000,
+    "end_ms": 1353800,
+    "word_count": 10
+  },
+  {
+    "ayah": 72,
+    "start_ms": 1353800,
+    "end_ms": 1370059,
+    "word_count": 17
+  },
+  {
+    "ayah": 73,
+    "start_ms": 1370539,
+    "end_ms": 1399300,
+    "word_count": 32
+  },
+  {
+    "ayah": 74,
+    "start_ms": 1400059,
+    "end_ms": 1407740,
+    "word_count": 8
+  },
+  {
+    "ayah": 75,
+    "start_ms": 1407740,
+    "end_ms": 1440000,
+    "word_count": 36
+  },
+  {
+    "ayah": 76,
+    "start_ms": 1440679,
+    "end_ms": 1448000,
+    "word_count": 9
+  },
+  {
+    "ayah": 77,
+    "start_ms": 1448000,
+    "end_ms": 1475299,
+    "word_count": 27
+  },
+  {
+    "ayah": 78,
+    "start_ms": 1475299,
+    "end_ms": 1499540,
+    "word_count": 29
+  },
+  {
+    "ayah": 79,
+    "start_ms": 1499540,
+    "end_ms": 1528579,
+    "word_count": 28
+  },
+  {
+    "ayah": 80,
+    "start_ms": 1529540,
+    "end_ms": 1545700,
+    "word_count": 13
+  },
+  {
+    "ayah": 81,
+    "start_ms": 1545700,
+    "end_ms": 1587040,
+    "word_count": 33
+  },
+  {
+    "ayah": 82,
+    "start_ms": 1587040,
+    "end_ms": 1594700,
+    "word_count": 7
+  },
+  {
+    "ayah": 83,
+    "start_ms": 1595700,
+    "end_ms": 1608179,
+    "word_count": 14
+  },
+  {
+    "ayah": 84,
+    "start_ms": 1608179,
+    "end_ms": 1639899,
+    "word_count": 29
+  },
+  {
+    "ayah": 85,
+    "start_ms": 1639899,
+    "end_ms": 1653040,
+    "word_count": 13
+  },
+  {
+    "ayah": 86,
+    "start_ms": 1654040,
+    "end_ms": 1673619,
+    "word_count": 18
+  },
+  {
+    "ayah": 87,
+    "start_ms": 1674619,
+    "end_ms": 1686899,
+    "word_count": 9
+  },
+  {
+    "ayah": 88,
+    "start_ms": 1687160,
+    "end_ms": 1694739,
+    "word_count": 9
+  },
+  {
+    "ayah": 89,
+    "start_ms": 1694739,
+    "end_ms": 1703940,
+    "word_count": 11
+  },
+  {
+    "ayah": 90,
+    "start_ms": 1704739,
+    "end_ms": 1719840,
+    "word_count": 14
+  },
+  {
+    "ayah": 91,
+    "start_ms": 1719840,
+    "end_ms": 1750219,
+    "word_count": 24
+  },
+  {
+    "ayah": 92,
+    "start_ms": 1751320,
+    "end_ms": 1769219,
+    "word_count": 15
+  },
+  {
+    "ayah": 93,
+    "start_ms": 1770219,
+    "end_ms": 1794340,
+    "word_count": 24
+  },
+  {
+    "ayah": 94,
+    "start_ms": 1794340,
+    "end_ms": 1804280,
+    "word_count": 11
+  },
+  {
+    "ayah": 95,
+    "start_ms": 1804280,
+    "end_ms": 1814760,
+    "word_count": 11
+  },
+  {
+    "ayah": 96,
+    "start_ms": 1815119,
+    "end_ms": 1828280,
+    "word_count": 10
+  },
+  {
+    "ayah": 97,
+    "start_ms": 1828280,
+    "end_ms": 1859439,
+    "word_count": 25
+  },
+  {
+    "ayah": 98,
+    "start_ms": 1860020,
+    "end_ms": 1870519,
+    "word_count": 12
+  },
+  {
+    "ayah": 99,
+    "start_ms": 1870519,
+    "end_ms": 1891239,
+    "word_count": 19
+  },
+  {
+    "ayah": 100,
+    "start_ms": 1891239,
+    "end_ms": 1906319,
+    "word_count": 14
+  },
+  {
+    "ayah": 101,
+    "start_ms": 1906660,
+    "end_ms": 1924540,
+    "word_count": 17
+  },
+  {
+    "ayah": 102,
+    "start_ms": 1925080,
+    "end_ms": 1937600,
+    "word_count": 12
+  },
+  {
+    "ayah": 103,
+    "start_ms": 1939119,
+    "end_ms": 1984020,
+    "word_count": 34
+  },
+  {
+    "ayah": 104,
+    "start_ms": 1985759,
+    "end_ms": 2002820,
+    "word_count": 14
+  },
+  {
+    "ayah": 105,
+    "start_ms": 2002820,
+    "end_ms": 2019160,
+    "word_count": 14
+  },
+  {
+    "ayah": 106,
+    "start_ms": 2020039,
+    "end_ms": 2038279,
+    "word_count": 17
+  },
+  {
+    "ayah": 107,
+    "start_ms": 2038279,
+    "end_ms": 2051199,
+    "word_count": 10
+  },
+  {
+    "ayah": 108,
+    "start_ms": 2051199,
+    "end_ms": 2061500,
+    "word_count": 11
+  },
+  {
+    "ayah": 109,
+    "start_ms": 2061500,
+    "end_ms": 2070239,
+    "word_count": 11
+  },
+  {
+    "ayah": 110,
+    "start_ms": 2071040,
+    "end_ms": 2096220,
+    "word_count": 23
+  },
+  {
+    "ayah": 111,
+    "start_ms": 2096959,
+    "end_ms": 2108220,
+    "word_count": 11
+  },
+  {
+    "ayah": 112,
+    "start_ms": 2108220,
+    "end_ms": 2150600,
+    "word_count": 35
+  },
+  {
+    "ayah": 113,
+    "start_ms": 2151600,
+    "end_ms": 2169519,
+    "word_count": 14
+  },
+  {
+    "ayah": 114,
+    "start_ms": 2169519,
+    "end_ms": 2185600,
+    "word_count": 15
+  },
+  {
+    "ayah": 115,
+    "start_ms": 2185600,
+    "end_ms": 2195519,
+    "word_count": 9
+  },
+  {
+    "ayah": 116,
+    "start_ms": 2195519,
+    "end_ms": 2213519,
+    "word_count": 18
+  },
+  {
+    "ayah": 117,
+    "start_ms": 2214480,
+    "end_ms": 2237920,
+    "word_count": 23
+  },
+  {
+    "ayah": 118,
+    "start_ms": 2238679,
+    "end_ms": 2276679,
+    "word_count": 30
+  },
+  {
+    "ayah": 119,
+    "start_ms": 2276679,
+    "end_ms": 2311359,
+    "word_count": 27
+  },
+  {
+    "ayah": 120,
+    "start_ms": 2311739,
+    "end_ms": 2335000,
+    "word_count": 21
+  },
+  {
+    "ayah": 121,
+    "start_ms": 2335479,
+    "end_ms": 2344619,
+    "word_count": 11
+  },
+  {
+    "ayah": 122,
+    "start_ms": 2346640,
+    "end_ms": 2359500,
+    "word_count": 12
+  },
+  {
+    "ayah": 123,
+    "start_ms": 2360960,
+    "end_ms": 2371280,
+    "word_count": 10
+  },
+  {
+    "ayah": 124,
+    "start_ms": 2371280,
+    "end_ms": 2386280,
+    "word_count": 13
+  },
+  {
+    "ayah": 125,
+    "start_ms": 2386280,
+    "end_ms": 2408600,
+    "word_count": 15
+  },
+  {
+    "ayah": 126,
+    "start_ms": 2408600,
+    "end_ms": 2428360,
+    "word_count": 17
+  },
+  {
+    "ayah": 127,
+    "start_ms": 2428360,
+    "end_ms": 2438360,
+    "word_count": 9
+  },
+  {
+    "ayah": 128,
+    "start_ms": 2439020,
+    "end_ms": 2448360,
+    "word_count": 12
+  },
+  {
+    "ayah": 129,
+    "start_ms": 2448360,
+    "end_ms": 2463680,
+    "word_count": 16
+  },
+  {
+    "ayah": 130,
+    "start_ms": 2464440,
+    "end_ms": 2476819,
+    "word_count": 12
+  },
+  {
+    "ayah": 131,
+    "start_ms": 2476819,
+    "end_ms": 2483160,
+    "word_count": 5
+  },
+  {
+    "ayah": 132,
+    "start_ms": 2483419,
+    "end_ms": 2488239,
+    "word_count": 5
+  },
+  {
+    "ayah": 133,
+    "start_ms": 2488860,
+    "end_ms": 2502959,
+    "word_count": 11
+  },
+  {
+    "ayah": 134,
+    "start_ms": 2503959,
+    "end_ms": 2520139,
+    "word_count": 13
+  },
+  {
+    "ayah": 135,
+    "start_ms": 2520139,
+    "end_ms": 2543160,
+    "word_count": 23
+  },
+  {
+    "ayah": 136,
+    "start_ms": 2545779,
+    "end_ms": 2564240,
+    "word_count": 15
+  },
+  {
+    "ayah": 137,
+    "start_ms": 2564240,
+    "end_ms": 2575520,
+    "word_count": 13
+  },
+  {
+    "ayah": 138,
+    "start_ms": 2575720,
+    "end_ms": 2583240,
+    "word_count": 6
+  },
+  {
+    "ayah": 139,
+    "start_ms": 2584240,
+    "end_ms": 2593660,
+    "word_count": 9
+  },
+  {
+    "ayah": 140,
+    "start_ms": 2594660,
+    "end_ms": 2619899,
+    "word_count": 24
+  },
+  {
+    "ayah": 141,
+    "start_ms": 2619899,
+    "end_ms": 2625899,
+    "word_count": 6
+  },
+  {
+    "ayah": 142,
+    "start_ms": 2626619,
+    "end_ms": 2637380,
+    "word_count": 13
+  },
+  {
+    "ayah": 143,
+    "start_ms": 2637380,
+    "end_ms": 2651720,
+    "word_count": 12
+  },
+  {
+    "ayah": 144,
+    "start_ms": 2652720,
+    "end_ms": 2678880,
+    "word_count": 27
+  },
+  {
+    "ayah": 145,
+    "start_ms": 2678880,
+    "end_ms": 2703150,
+    "word_count": 24
+  },
+  {
+    "ayah": 146,
+    "start_ms": 2703150,
+    "end_ms": 2725399,
+    "word_count": 21
+  },
+  {
+    "ayah": 147,
+    "start_ms": 2726239,
+    "end_ms": 2747356,
+    "word_count": 19
+  },
+  {
+    "ayah": 148,
+    "start_ms": 2747356,
+    "end_ms": 2759399,
+    "word_count": 10
+  },
+  {
+    "ayah": 149,
+    "start_ms": 2760420,
+    "end_ms": 2771820,
+    "word_count": 12
+  },
+  {
+    "ayah": 150,
+    "start_ms": 2771820,
+    "end_ms": 2776820,
+    "word_count": 6
+  },
+  {
+    "ayah": 151,
+    "start_ms": 2777640,
+    "end_ms": 2792019,
+    "word_count": 19
+  },
+  {
+    "ayah": 152,
+    "start_ms": 2792019,
+    "end_ms": 2828019,
+    "word_count": 40
+  },
+  {
+    "ayah": 153,
+    "start_ms": 2828019,
+    "end_ms": 2853519,
+    "word_count": 25
+  },
+  {
+    "ayah": 154,
+    "start_ms": 2853519,
+    "end_ms": 2925880,
+    "word_count": 75
+  },
+  {
+    "ayah": 155,
+    "start_ms": 2925880,
+    "end_ms": 2950500,
+    "word_count": 21
+  },
+  {
+    "ayah": 156,
+    "start_ms": 2951369,
+    "end_ms": 2984340,
+    "word_count": 36
+  },
+  {
+    "ayah": 157,
+    "start_ms": 2984340,
+    "end_ms": 2997200,
+    "word_count": 14
+  },
+  {
+    "ayah": 158,
+    "start_ms": 2997200,
+    "end_ms": 3003900,
+    "word_count": 7
+  },
+  {
+    "ayah": 159,
+    "start_ms": 3004400,
+    "end_ms": 3033819,
+    "word_count": 30
+  },
+  {
+    "ayah": 160,
+    "start_ms": 3033819,
+    "end_ms": 3052520,
+    "word_count": 18
+  },
+  {
+    "ayah": 161,
+    "start_ms": 3052520,
+    "end_ms": 3068860,
+    "word_count": 21
+  },
+  {
+    "ayah": 162,
+    "start_ms": 3069480,
+    "end_ms": 3081379,
+    "word_count": 13
+  },
+  {
+    "ayah": 163,
+    "start_ms": 3081379,
+    "end_ms": 3090139,
+    "word_count": 8
+  },
+  {
+    "ayah": 164,
+    "start_ms": 3090139,
+    "end_ms": 3115440,
+    "word_count": 25
+  },
+  {
+    "ayah": 165,
+    "start_ms": 3116900,
+    "end_ms": 3137639,
+    "word_count": 20
+  },
+  {
+    "ayah": 166,
+    "start_ms": 3138460,
+    "end_ms": 3148199,
+    "word_count": 9
+  },
+  {
+    "ayah": 167,
+    "start_ms": 3148240,
+    "end_ms": 3178720,
+    "word_count": 33
+  },
+  {
+    "ayah": 168,
+    "start_ms": 3178720,
+    "end_ms": 3194380,
+    "word_count": 16
+  },
+  {
+    "ayah": 169,
+    "start_ms": 3194619,
+    "end_ms": 3209660,
+    "word_count": 13
+  },
+  {
+    "ayah": 170,
+    "start_ms": 3209660,
+    "end_ms": 3229500,
+    "word_count": 19
+  },
+  {
+    "ayah": 171,
+    "start_ms": 3229500,
+    "end_ms": 3240399,
+    "word_count": 11
+  },
+  {
+    "ayah": 172,
+    "start_ms": 3240399,
+    "end_ms": 3254059,
+    "word_count": 15
+  },
+  {
+    "ayah": 173,
+    "start_ms": 3254779,
+    "end_ms": 3273220,
+    "word_count": 17
+  },
+  {
+    "ayah": 174,
+    "start_ms": 3273940,
+    "end_ms": 3289160,
+    "word_count": 15
+  },
+  {
+    "ayah": 175,
+    "start_ms": 3290279,
+    "end_ms": 3307820,
+    "word_count": 11
+  },
+  {
+    "ayah": 176,
+    "start_ms": 3308500,
+    "end_ms": 3326040,
+    "word_count": 22
+  },
+  {
+    "ayah": 177,
+    "start_ms": 3326760,
+    "end_ms": 3337059,
+    "word_count": 12
+  },
+  {
+    "ayah": 178,
+    "start_ms": 3337279,
+    "end_ms": 3356700,
+    "word_count": 17
+  },
+  {
+    "ayah": 179,
+    "start_ms": 3357320,
+    "end_ms": 3388160,
+    "word_count": 36
+  },
+  {
+    "ayah": 180,
+    "start_ms": 3388559,
+    "end_ms": 3415239,
+    "word_count": 30
+  },
+  {
+    "ayah": 181,
+    "start_ms": 3415959,
+    "end_ms": 3437359,
+    "word_count": 22
+  },
+  {
+    "ayah": 182,
+    "start_ms": 3438160,
+    "end_ms": 3446380,
+    "word_count": 9
+  },
+  {
+    "ayah": 183,
+    "start_ms": 3446380,
+    "end_ms": 3477000,
+    "word_count": 28
+  },
+  {
+    "ayah": 184,
+    "start_ms": 3477519,
+    "end_ms": 3489899,
+    "word_count": 12
+  },
+  {
+    "ayah": 185,
+    "start_ms": 3490519,
+    "end_ms": 3514820,
+    "word_count": 23
+  },
+  {
+    "ayah": 186,
+    "start_ms": 3514820,
+    "end_ms": 3537239,
+    "word_count": 24
+  },
+  {
+    "ayah": 187,
+    "start_ms": 3537619,
+    "end_ms": 3556780,
+    "word_count": 21
+  },
+  {
+    "ayah": 188,
+    "start_ms": 3557419,
+    "end_ms": 3580520,
+    "word_count": 20
+  },
+  {
+    "ayah": 189,
+    "start_ms": 3581080,
+    "end_ms": 3589960,
+    "word_count": 9
+  },
+  {
+    "ayah": 190,
+    "start_ms": 3590280,
+    "end_ms": 3599979,
+    "word_count": 11
+  },
+  {
+    "ayah": 191,
+    "start_ms": 3601899,
+    "end_ms": 3625040,
+    "word_count": 21
+  },
+  {
+    "ayah": 192,
+    "start_ms": 3626040,
+    "end_ms": 3638200,
+    "word_count": 11
+  },
+  {
+    "ayah": 193,
+    "start_ms": 3638200,
+    "end_ms": 3658860,
+    "word_count": 20
+  },
+  {
+    "ayah": 194,
+    "start_ms": 3658860,
+    "end_ms": 3671459,
+    "word_count": 14
+  },
+  {
+    "ayah": 195,
+    "start_ms": 3671459,
+    "end_ms": 3713980,
+    "word_count": 43
+  },
+  {
+    "ayah": 196,
+    "start_ms": 3713980,
+    "end_ms": 3721469,
+    "word_count": 7
+  },
+  {
+    "ayah": 197,
+    "start_ms": 3721469,
+    "end_ms": 3729279,
+    "word_count": 7
+  },
+  {
+    "ayah": 198,
+    "start_ms": 3729279,
+    "end_ms": 3750279,
+    "word_count": 21
+  },
+  {
+    "ayah": 199,
+    "start_ms": 3751699,
+    "end_ms": 3781979,
+    "word_count": 30
+  },
+  {
+    "ayah": 200,
+    "start_ms": 3781979,
+    "end_ms": 3796919,
+    "word_count": 10
+  }
+]

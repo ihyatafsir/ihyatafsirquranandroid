@@ -1,0 +1,20 @@
+[
+  {
+    "reciter": "abdulbasit",
+    "verses": 6216,
+    "letters": 324622,
+    "fallbacks": 0,
+    "mean_ctc_score": 0.0,
+    "tail_bleed_p95_ms": 0.0,
+    "elapsed_sec": 3.9
+  },
+  {
+    "reciter": "abdulbasit_warsh",
+    "verses": 6205,
+    "letters": 325864,
+    "fallbacks": 0,
+    "mean_ctc_score": 0.0,
+    "tail_bleed_p95_ms": 0.0,
+    "elapsed_sec": 2.8
+  }
+]

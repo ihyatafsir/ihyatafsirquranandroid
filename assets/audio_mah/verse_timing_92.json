@@ -25,7 +25,7 @@
   },
   {
     "ayah": 5,
-    "start_ms": 17648,
+    "start_ms": 17668,
     "end_ms": 22816,
     "word_count": 4
   },
@@ -67,7 +67,7 @@
   },
   {
     "ayah": 12,
-    "start_ms": 47112,
+    "start_ms": 47132,
     "end_ms": 51362,
     "word_count": 3
   },
@@ -85,7 +85,7 @@
   },
   {
     "ayah": 15,
-    "start_ms": 62468,
+    "start_ms": 62488,
     "end_ms": 68115,
     "word_count": 4
   },
@@ -104,25 +104,25 @@
   {
     "ayah": 18,
     "start_ms": 75945,
-    "end_ms": 78128,
+    "end_ms": 80050,
     "word_count": 4
   },
   {
     "ayah": 19,
-    "start_ms": 78248,
-    "end_ms": 85717,
+    "start_ms": 80150,
+    "end_ms": 87860,
     "word_count": 6
   },
   {
     "ayah": 20,
-    "start_ms": 85737,
-    "end_ms": 92489,
+    "start_ms": 87880,
+    "end_ms": 94367,
     "word_count": 5
   },
   {
     "ayah": 21,
-    "start_ms": 92510,
-    "end_ms": 95759,
+    "start_ms": 94467,
+    "end_ms": 96627,
     "word_count": 2
   }
 ]

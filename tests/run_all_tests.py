@@ -24,6 +24,7 @@ import test_playback_simulation
 import test_warsh_integrity
 import test_word_mode_and_mah
 import test_translation_transliteration_and_offline
+import test_finger_follow_neural_engine
 
 def run_suite():
     loader = unittest.TestLoader()
@@ -35,6 +36,7 @@ def run_suite():
     suite.addTests(loader.loadTestsFromModule(test_warsh_integrity))
     suite.addTests(loader.loadTestsFromModule(test_word_mode_and_mah))
     suite.addTests(loader.loadTestsFromModule(test_translation_transliteration_and_offline))
+    suite.addTests(loader.loadTestsFromModule(test_finger_follow_neural_engine))
 
     print("=" * 70)
     print("  QURAN HIGH-PRECISION LETTER HIGHLIGHTING & TRANSLATION TEST SUITE")

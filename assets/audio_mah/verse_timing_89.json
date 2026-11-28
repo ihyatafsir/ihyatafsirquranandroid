@@ -43,7 +43,7 @@
   },
   {
     "ayah": 8,
-    "start_ms": 26795,
+    "start_ms": 26815,
     "end_ms": 32782,
     "word_count": 6
   },
@@ -62,12 +62,12 @@
   {
     "ayah": 11,
     "start_ms": 42795,
-    "end_ms": 47100,
+    "end_ms": 46468,
     "word_count": 4
   },
   {
     "ayah": 12,
-    "start_ms": 47160,
+    "start_ms": 46468,
     "end_ms": 51245,
     "word_count": 3
   },
@@ -79,7 +79,7 @@
   },
   {
     "ayah": 14,
-    "start_ms": 56512,
+    "start_ms": 56532,
     "end_ms": 65143,
     "word_count": 3
   },
@@ -91,55 +91,55 @@
   },
   {
     "ayah": 16,
-    "start_ms": 79040,
-    "end_ms": 93589,
+    "start_ms": 79060,
+    "end_ms": 92046,
     "word_count": 10
   },
   {
     "ayah": 17,
-    "start_ms": 93856,
-    "end_ms": 97881,
+    "start_ms": 92066,
+    "end_ms": 97340,
     "word_count": 5
   },
   {
     "ayah": 18,
-    "start_ms": 98081,
-    "end_ms": 106351,
+    "start_ms": 97440,
+    "end_ms": 105290,
     "word_count": 5
   },
   {
     "ayah": 19,
-    "start_ms": 106391,
-    "end_ms": 111317,
+    "start_ms": 105370,
+    "end_ms": 110055,
     "word_count": 4
   },
   {
     "ayah": 20,
-    "start_ms": 111357,
-    "end_ms": 117684,
+    "start_ms": 110115,
+    "end_ms": 115662,
     "word_count": 4
   },
   {
     "ayah": 21,
-    "start_ms": 117824,
-    "end_ms": 125212,
+    "start_ms": 115662,
+    "end_ms": 123330,
     "word_count": 6
   },
   {
     "ayah": 22,
-    "start_ms": 125372,
-    "end_ms": 132019,
+    "start_ms": 123410,
+    "end_ms": 130437,
     "word_count": 5
   },
   {
     "ayah": 23,
-    "start_ms": 132099,
-    "end_ms": 145914,
+    "start_ms": 130457,
+    "end_ms": 145092,
     "word_count": 9
   },
   {
     "ayah": 24,
-    "start_ms": 145994,
+    "start_ms": 145092,
     "end_ms": 150527,
     "word_count": 4
   },
@@ -158,25 +158,25 @@
   {
     "ayah": 27,
     "start_ms": 162732,
-    "end_ms": 166798,
+    "end_ms": 170122,
     "word_count": 3
   },
   {
     "ayah": 28,
-    "start_ms": 166898,
-    "end_ms": 176170,
+    "start_ms": 170142,
+    "end_ms": 178072,
     "word_count": 5
   },
   {
     "ayah": 29,
-    "start_ms": 176190,
-    "end_ms": 180035,
+    "start_ms": 178212,
+    "end_ms": 181857,
     "word_count": 3
   },
   {
     "ayah": 30,
-    "start_ms": 180055,
-    "end_ms": 183239,
+    "start_ms": 181997,
+    "end_ms": 185001,
     "word_count": 2
   }
 ]

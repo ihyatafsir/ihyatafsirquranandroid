@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, PanResponder, Animated } from 'react-native';
 
 interface AudioPlayerControlsProps {
   isPlaying: boolean;
@@ -7,9 +7,11 @@ interface AudioPlayerControlsProps {
   currentTimeMs: number;
   durationMs: number;
   isAyahLooping: boolean;
+  ayahRepeatTarget?: 0 | 3 | 5;
   playbackSpeed: number;
   onPlayPause: () => void;
   onSeekRelative: (deltaMs: number) => void;
+  onSeekToMs?: (targetMs: number) => void;
   onNextAyah: () => void;
   onPrevAyah: () => void;
   onToggleLoop: () => void;
@@ -22,14 +24,54 @@ export const AudioPlayerControls: React.FC<AudioPlayerControlsProps> = ({
   currentTimeMs,
   durationMs,
   isAyahLooping,
+  ayahRepeatTarget = 0,
   playbackSpeed,
   onPlayPause,
   onSeekRelative,
+  onSeekToMs,
   onNextAyah,
   onPrevAyah,
   onToggleLoop,
   onChangeSpeed,
 }) => {
+  const [barWidth, setBarWidth] = React.useState<number>(0);
+
+  const ayahHandlersRef = useRef({ onNextAyah, onPrevAyah });
+  ayahHandlersRef.current = { onNextAyah, onPrevAyah };
+  const dragX = useRef(new Animated.Value(0)).current;
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_, gestureState) => {
+        const { dx, dy } = gestureState;
+        return Math.abs(dx) > 22 && Math.abs(dx) > Math.abs(dy) * 1.5;
+      },
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        const { dx, dy } = gestureState;
+        return Math.abs(dx) > 22 && Math.abs(dx) > Math.abs(dy) * 1.5;
+      },
+      onPanResponderMove: (_, gestureState) => {
+        dragX.setValue(Math.max(-44, Math.min(44, gestureState.dx * 0.4)));
+      },
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderRelease: (_, gestureState) => {
+        const { dx, dy } = gestureState;
+        Animated.spring(dragX, { toValue: 0, useNativeDriver: true, bounciness: 6, speed: 20 }).start();
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          // Unified Arabic RTL swipe: Right (dx > 0) -> Next Ayah, Left (dx < 0) -> Previous Ayah
+          if (dx > 0) {
+            ayahHandlersRef.current.onNextAyah();
+          } else {
+            ayahHandlersRef.current.onPrevAyah();
+          }
+        }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(dragX, { toValue: 0, useNativeDriver: true }).start();
+      },
+    })
+  ).current;
+
   const formatTime = (ms: number) => {
     const totalSecs = Math.floor(Math.max(0, ms) / 1000);
     const mins = Math.floor(totalSecs / 60);
@@ -40,11 +82,24 @@ export const AudioPlayerControls: React.FC<AudioPlayerControlsProps> = ({
   const progressPercent = durationMs > 0 ? Math.min(100, (currentTimeMs / durationMs) * 100) : 0;
 
   return (
-    <View style={styles.container}>
-      {/* Progress Line */}
-      <View style={styles.progressBarContainer}>
-        <View style={[styles.progressBarFill, { width: `${progressPercent}%` }]} />
-      </View>
+    <Animated.View style={[styles.container, { transform: [{ translateX: dragX }] }]} {...panResponder.panHandlers}>
+      {/* Interactive Progress Line */}
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}
+        onPress={(e) => {
+          if (onSeekToMs && durationMs > 0 && barWidth > 0) {
+            const tapX = e.nativeEvent.locationX;
+            const ratio = Math.max(0, Math.min(1, tapX / barWidth));
+            onSeekToMs(Math.round(ratio * durationMs));
+          }
+        }}
+        style={styles.progressBarTouchArea}
+      >
+        <View style={styles.progressBarContainer}>
+          <View style={[styles.progressBarFill, { width: `${progressPercent}%` }]} />
+        </View>
+      </TouchableOpacity>
 
       {/* Primary Control Ribbon */}
       <View style={styles.controlsRow}>
@@ -84,7 +139,11 @@ export const AudioPlayerControls: React.FC<AudioPlayerControlsProps> = ({
           ]}
         >
           <Text style={[styles.loopText, { color: isAyahLooping ? '#00ffaa' : '#94a3b8' }]}>
-            🔁 {isAyahLooping ? 'تكرار الآية ✓' : 'تكرار'}
+            {isAyahLooping
+              ? ayahRepeatTarget === 0
+                ? '🔁 ∞'
+                : `🔁 ${ayahRepeatTarget}×`
+              : '🔁 تكرار'}
           </Text>
         </TouchableOpacity>
 
@@ -102,7 +161,7 @@ export const AudioPlayerControls: React.FC<AudioPlayerControlsProps> = ({
         )}
         <Text style={styles.timeText}>{formatTime(durationMs)}</Text>
       </View>
-    </View>
+    </Animated.View>
   );
 };
 
@@ -124,12 +183,15 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 12,
   },
+  progressBarTouchArea: {
+    paddingVertical: 5,
+    marginBottom: 4,
+  },
   progressBarContainer: {
-    height: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    height: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
     borderRadius: 2,
     overflow: 'hidden',
-    marginBottom: 8,
   },
   progressBarFill: {
     height: '100%',

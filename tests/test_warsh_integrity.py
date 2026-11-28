@@ -17,7 +17,7 @@ WARSH_FILE = ASSETS_DIR / "warsh_verses.json"
 class TestWarshIntegrity(unittest.TestCase):
 
     def test_warsh_text_corpus(self):
-        """Verify that warsh_verses.json contains all 114 Surahs and 6,236 verses."""
+        """Verify that warsh_verses.json contains all 114 Surahs and 6,214 Madani Warsh verses."""
         self.assertTrue(WARSH_FILE.exists(), "warsh_verses.json does not exist")
         with open(WARSH_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -25,7 +25,7 @@ class TestWarshIntegrity(unittest.TestCase):
         self.assertEqual(len(data), 114, f"Expected 114 Surahs, found {len(data)}")
         
         total_verses = sum(len(verses) for verses in data.values())
-        self.assertEqual(total_verses, 6236, f"Expected 6,236 verses, found {total_verses}")
+        self.assertEqual(total_verses, 6214, f"Expected 6,214 Madani Warsh verses, found {total_verses}")
         
         # Verify authentic Madani Warsh numbering (Ayah 1:1 is Al-Hamd, Ayah 1:3 is Maliki)
         surah1 = data.get("1", [])

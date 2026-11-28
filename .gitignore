@@ -89,9 +89,27 @@ __pycache__/
 *.db
 *.bak*
 
+# Release bundles, signing material, local secrets & private orchestration scripts
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+*google-play-key*
+*credentials*
+scripts/publish_playstore_*.py
+scripts/runpod_*.py
+scripts/timing/run_full_gpu_pipeline.py
+scripts/timing/gpu_align_all_reciters.py
+data/
+
 # Scratch scripts
 batch_generate_mah.py
 extract_*.py
+!scripts/extract_ihya_v10_candidates.py
 format_chunk.py
 generate_*.py
 assets/audio_mah/*.py

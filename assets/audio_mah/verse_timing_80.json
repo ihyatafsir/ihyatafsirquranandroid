@@ -238,5 +238,17 @@
     "start_ms": 173602,
     "end_ms": 180073,
     "word_count": 4
+  },
+  {
+    "ayah": 41,
+    "start_ms": 180223,
+    "end_ms": 180025,
+    "word_count": 2
+  },
+  {
+    "ayah": 42,
+    "start_ms": 180175,
+    "end_ms": 180025,
+    "word_count": 4
   }
 ]

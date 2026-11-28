@@ -100,11 +100,18 @@ PHONETIC_PROFILES: Dict[str, Dict[str, Any]] = {
     "و": {"makhraj": MakhrajOrigin.SHAFAWI, "acoustic": TajweedAcousticClass.MADD, "weight": 1.3},
     # Jawfi / Madd
     "ا": {"makhraj": MakhrajOrigin.JAWFI, "acoustic": TajweedAcousticClass.MADD, "weight": 1.4},
+    "ٱ": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.SHIDDAH, "weight": 0.65},
     "ى": {"makhraj": MakhrajOrigin.JAWFI, "acoustic": TajweedAcousticClass.MADD, "weight": 1.4},
     "آ": {"makhraj": MakhrajOrigin.JAWFI, "acoustic": TajweedAcousticClass.MADD, "weight": 1.8},
+    "أ": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.SHIDDAH, "weight": 0.85},
+    "إ": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.SHIDDAH, "weight": 0.85},
+    "ؤ": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.SHIDDAH, "weight": 0.85},
+    "ئ": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.SHIDDAH, "weight": 0.85},
+    "ة": {"makhraj": MakhrajOrigin.HALQ, "acoustic": TajweedAcousticClass.RAKHAWAH, "weight": 0.85},
 }
 
-DIACRITICS_PATTERN = re.compile(r'[ً-ٰٟۖ-ۭ]')
+SOLAR_LETTERS = set("تثدذرزسشصضطظلن")
+DIACRITICS_PATTERN = re.compile(r'[\u064B-\u065F\u0670\u06D6-\u06ED]')
 
 @dataclass
 class ArabicGraphemeCluster:
@@ -119,6 +126,8 @@ class ArabicGraphemeCluster:
     has_shaddah: bool = False
     has_maddah: bool = False
     has_sukun: bool = False
+    has_dagger_alif: bool = False
+    is_silent_uthmani: bool = False
 
 @dataclass
 class WordAcousticSpan:
@@ -190,6 +199,9 @@ class AynAcousticMakhrajEngine:
             "acoustic": TajweedAcousticClass.TAVASSUT,
             "weight": 1.0
         })
+        has_dagger_alif = '\u0670' in diacritics
+        # Uthmani silent circle (sukun sifr mustadir \u06DF or mustatil \u06E0) or unvoweled mid-word Hamzat al-Wasl
+        is_silent_uthmani = ('\u06DF' in diacritics) or ('\u06E0' in diacritics) or (base == 'ٱ' and index > 0)
         return ArabicGraphemeCluster(
             cluster_index=index,
             base_character=base,
@@ -200,7 +212,9 @@ class AynAcousticMakhrajEngine:
             base_weight=profile["weight"],
             has_shaddah='ّ' in diacritics,
             has_maddah='ٓ' in diacritics or base == 'آ',
-            has_sukun='ْ' in diacritics
+            has_sukun='ْ' in diacritics or 'ۡ' in diacritics,
+            has_dagger_alif=has_dagger_alif,
+            is_silent_uthmani=is_silent_uthmani
         )
 
     @classmethod
@@ -226,21 +240,37 @@ class AynAcousticMakhrajEngine:
         if cur_base:
             clusters.append(cls.create_cluster_entry(cur_base, cur_diacritics, cur_raw, counter))
 
+        # Post-process Uthmani orthographic co-articulation (Lam Shamsiyyah, Alif al-Wiqayah)
+        for idx, cl in enumerate(clusters):
+            # Silent Lam Shamsiyyah before solar letter with Shaddah
+            if cl.base_character == 'ل' and not cl.diacritics and idx + 1 < len(clusters):
+                nxt = clusters[idx + 1]
+                if nxt.base_character in SOLAR_LETTERS or nxt.has_shaddah:
+                    cl.is_silent_uthmani = True
+            # Word-initial Hamzat al-Wasl before Lam (al-ta'rif) is short transition
+            if idx == 0 and cl.base_character == 'ٱ' and len(clusters) > 1 and clusters[1].base_character == 'ل':
+                cl.base_weight = 0.45
+
         return clusters
 
     @classmethod
     def compute_cluster_weight(cls, cluster: ArabicGraphemeCluster) -> float:
         """Apply Tajweed dynamic duration multiplier to base character weight."""
+        if cluster.is_silent_uthmani:
+            return 0.15
         multiplier = cluster.base_weight
         if cluster.has_maddah:
-            multiplier *= 2.8
+            multiplier *= 3.2
+        elif cluster.has_dagger_alif:
+            multiplier *= 2.1
+        if cluster.acoustic_class == TajweedAcousticClass.GHUNNAH and cluster.has_shaddah:
+            multiplier *= 2.5
         elif cluster.has_shaddah:
-            multiplier *= 1.8
-        elif cluster.acoustic_class == TajweedAcousticClass.GHUNNAH and cluster.has_shaddah:
-            multiplier *= 2.4
-        elif cluster.has_sukun and cluster.makhraj == MakhrajOrigin.NIT_I:
-            multiplier *= 1.3
-        return max(0.5, multiplier)
+            multiplier *= 1.85
+        elif cluster.has_sukun and cluster.makhraj in (MakhrajOrigin.NIT_I, MakhrajOrigin.LIHWI, MakhrajOrigin.SHAJRI, MakhrajOrigin.SHAFAWI):
+            # Qalqalah sukun resonance
+            multiplier *= 1.35
+        return max(0.15, multiplier)
 
     @classmethod
     def load_audio_waveform(
@@ -375,27 +405,41 @@ class AynAcousticMakhrajEngine:
         frame_len: int,
         hop_len: int
     ) -> np.ndarray:
-        """Measures normalized autocorrelation periodicity in pitch band 80-400Hz."""
+        """Measures normalized autocorrelation periodicity in pitch band 80-400Hz (vectorized via rFFT)."""
         total_frames = (len(waveform) - frame_len) // hop_len
         if total_frames <= 0:
             return np.zeros(1, dtype=np.float32)
 
         harmonicity = np.zeros(total_frames, dtype=np.float32)
         min_lag = int((1.0 / 400.0) * self.config.sample_rate_hz)
-        max_lag = int((1.0 / 70.0) * self.config.sample_rate_hz)
+        max_lag = min(frame_len - 1, int((1.0 / 70.0) * self.config.sample_rate_hz))
+        if min_lag >= max_lag:
+            return harmonicity
 
-        for frame_idx in range(total_frames):
-            frame_start = frame_idx * hop_len
-            frame_slice = waveform[frame_start:frame_start + frame_len]
-            norm_power = np.dot(frame_slice, frame_slice)
-            if norm_power <= 1e-5:
+        from numpy.lib.stride_tricks import sliding_window_view
+        frames = sliding_window_view(waveform, frame_len)[::hop_len][:total_frames]
+        norm_powers = np.einsum('ij,ij->i', frames, frames)
+        active_mask = norm_powers > 1e-5
+        if not np.any(active_mask):
+            return harmonicity
+
+        n_fft = 1 << (2 * frame_len - 1).bit_length()
+        chunk_size = 16384
+        for start_idx in range(0, total_frames, chunk_size):
+            end_idx = min(total_frames, start_idx + chunk_size)
+            chunk_mask = active_mask[start_idx:end_idx]
+            if not np.any(chunk_mask):
                 continue
-            autocorr_seq = np.correlate(frame_slice, frame_slice, mode='full')
-            center_offset = len(frame_slice) - 1
-            lag_window = autocorr_seq[center_offset + min_lag : center_offset + max_lag]
-            if len(lag_window) > 0:
-                max_corr = np.max(lag_window)
-                harmonicity[frame_idx] = float(np.clip(max_corr / norm_power, 0.0, 1.0))
+            chunk_frames = frames[start_idx:end_idx][chunk_mask]
+            fft_spec = np.fft.rfft(chunk_frames, n=n_fft, axis=1)
+            autocorr = np.fft.irfft(fft_spec * np.conj(fft_spec), n=n_fft, axis=1)
+            lag_window = autocorr[:, min_lag:max_lag]
+            if lag_window.shape[1] > 0:
+                max_corr = np.max(lag_window, axis=1)
+                ratios = np.clip(max_corr / norm_powers[start_idx:end_idx][chunk_mask], 0.0, 1.0)
+                chunk_harm = np.zeros(end_idx - start_idx, dtype=np.float32)
+                chunk_harm[chunk_mask] = ratios.astype(np.float32)
+                harmonicity[start_idx:end_idx] = chunk_harm
 
         return harmonicity
 
@@ -567,9 +611,11 @@ class AynAcousticMakhrajEngine:
     ) -> int:
         """Finds the optimal acoustic boundary frame maximizing the transition score within elastic corridor."""
         hop_ms = energy_streams.frame_step_ms
-        search_radius_ms = min(60.0, max(15.0, (window.next_bound - window.prev_bound) * self.config.elastic_tolerance_ratio))
-        lower_bound_ms = max(float(window.prev_bound + window.min_duration_ms), window.theoretical_prior - search_radius_ms)
-        upper_bound_ms = min(float(window.next_bound - window.min_duration_ms), window.theoretical_prior + search_radius_ms)
+        search_radius_ms = min(180.0, max(20.0, (window.next_bound - window.prev_bound) * self.config.elastic_tolerance_ratio))
+        eff_min_prev = 8 if window.cluster_prev.is_silent_uthmani else window.min_duration_ms
+        eff_min_next = 8 if window.cluster_next.is_silent_uthmani else window.min_duration_ms
+        lower_bound_ms = max(float(window.prev_bound + eff_min_prev), window.theoretical_prior - search_radius_ms)
+        upper_bound_ms = min(float(window.next_bound - eff_min_next), window.theoretical_prior + search_radius_ms)
 
         if lower_bound_ms >= upper_bound_ms:
             return int(round(window.theoretical_prior))

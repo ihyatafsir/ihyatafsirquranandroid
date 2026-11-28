@@ -1,6 +1,32 @@
 import { Audio } from 'expo-av';
 
 let wordSoundInstance: Audio.Sound | null = null;
+let isolatedWordSound: Audio.Sound | null = null;
+let phoneticPlaySeq: number = 0;
+
+export async function stopIsolatedWordAudio(): Promise<void> {
+  phoneticPlaySeq++;
+  const s1 = isolatedWordSound;
+  const s2 = wordSoundInstance;
+  isolatedWordSound = null;
+  wordSoundInstance = null;
+  if (s1) {
+    try {
+      await s1.stopAsync();
+    } catch {}
+    try {
+      await s1.unloadAsync();
+    } catch {}
+  }
+  if (s2) {
+    try {
+      await s2.stopAsync();
+    } catch {}
+    try {
+      await s2.unloadAsync();
+    } catch {}
+  }
+}
 
 export async function playLetterPhoneticAudio(
   letterGrapheme: string,
@@ -8,15 +34,8 @@ export async function playLetterPhoneticAudio(
   mode: 'smart' | 'name' | 'vowel' = 'smart'
 ): Promise<void> {
   try {
-    if (wordSoundInstance) {
-      try {
-        await wordSoundInstance.stopAsync();
-        await wordSoundInstance.unloadAsync();
-      } catch (unloadErr) {
-        console.warn("Error unloading wordSoundInstance:", unloadErr);
-      }
-      wordSoundInstance = null;
-    }
+    await stopIsolatedWordAudio();
+    const mySeq = ++phoneticPlaySeq;
 
     let textToSpeak = '';
 
@@ -69,24 +88,14 @@ export async function playLetterPhoneticAudio(
       { uri: url },
       { shouldPlay: true, progressUpdateIntervalMillis: 50 }
     );
+    if (mySeq !== phoneticPlaySeq) {
+      await sound.stopAsync().catch(() => {});
+      await sound.unloadAsync().catch(() => {});
+      return;
+    }
     wordSoundInstance = sound;
   } catch (netAudioErr) {
     console.warn("Network audio playback error for isolated word:", netAudioErr);
-  }
-}
-
-
-let isolatedWordSound: Audio.Sound | null = null;
-
-export async function stopIsolatedWordAudio(): Promise<void> {
-  if (isolatedWordSound) {
-    try {
-      await isolatedWordSound.stopAsync();
-      await isolatedWordSound.unloadAsync();
-    } catch (unloadIsolatedErr) {
-      console.warn("Error unloading isolatedWordSound:", unloadIsolatedErr);
-    }
-    isolatedWordSound = null;
   }
 }
 
@@ -98,6 +107,7 @@ export async function playIsolatedWordAudio(
 ): Promise<void> {
   try {
     await stopIsolatedWordAudio();
+    const mySeq = ++phoneticPlaySeq;
 
     const surahPadded = String(surah).padStart(3, '0');
     const ayahPadded = String(ayah).padStart(3, '0');
@@ -109,6 +119,11 @@ export async function playIsolatedWordAudio(
         { uri: wbwAudioUrl },
         { shouldPlay: true, progressUpdateIntervalMillis: 50 }
       );
+      if (mySeq !== phoneticPlaySeq) {
+        await sound.stopAsync().catch(() => {});
+        await sound.unloadAsync().catch(() => {});
+        return;
+      }
       isolatedWordSound = sound;
     } catch (netErr) {
       // Fallback: If QuranCDN WBW fails or offline, use Google TTS with authentic Arabic word text
@@ -119,6 +134,11 @@ export async function playIsolatedWordAudio(
           { uri: ttsUrl },
           { shouldPlay: true, progressUpdateIntervalMillis: 50 }
         );
+        if (mySeq !== phoneticPlaySeq) {
+          await sound.stopAsync().catch(() => {});
+          await sound.unloadAsync().catch(() => {});
+          return;
+        }
         isolatedWordSound = sound;
       }
     }

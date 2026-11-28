@@ -1,0 +1,41 @@
+{
+  "model_name": "AynFingerPaceNet-v1",
+  "params": 1219,
+  "weights_size_bytes": 25160,
+  "train_samples": 160000,
+  "val_samples": 40000,
+  "reciters_trained_on": [
+    "abdulbasit",
+    "abdulbasit_mujawwad",
+    "abdulbasit_warsh",
+    "minshawi",
+    "mah"
+  ],
+  "val_rate_mae": 0.039,
+  "val_play_acc_pct": 99.92,
+  "val_seek_acc_pct": 99.98,
+  "closed_loop_benchmark": {
+    "naive_velocity": {
+      "mean_phase_error_ms": 105.57,
+      "mean_rate_jerk": 0.6093,
+      "wrap_false_seek_pct": 9.58,
+      "dwell_pause_accuracy_pct": 99.08,
+      "true_jump_recall_pct": 99.44
+    },
+    "classical_pid": {
+      "mean_phase_error_ms": 84.9,
+      "mean_rate_jerk": 0.0735,
+      "wrap_false_seek_pct": 7.36,
+      "dwell_pause_accuracy_pct": 99.31,
+      "true_jump_recall_pct": 98.89
+    },
+    "ayn_finger_pace_net_v1": {
+      "mean_phase_error_ms": 99.92,
+      "mean_rate_jerk": 0.0383,
+      "wrap_false_seek_pct": 0.0,
+      "dwell_pause_accuracy_pct": 99.48,
+      "true_jump_recall_pct": 97.78
+    }
+  },
+  "train_wall_sec": 133.39
+}

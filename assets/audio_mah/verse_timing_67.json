@@ -7,7 +7,7 @@
   },
   {
     "ayah": 2,
-    "start_ms": 16274,
+    "start_ms": 16275,
     "end_ms": 29029,
     "word_count": 11
   },
@@ -19,7 +19,7 @@
   },
   {
     "ayah": 4,
-    "start_ms": 47618,
+    "start_ms": 47638,
     "end_ms": 59680,
     "word_count": 10
   },
@@ -55,7 +55,7 @@
   },
   {
     "ayah": 10,
-    "start_ms": 133512,
+    "start_ms": 133532,
     "end_ms": 145117,
     "word_count": 11
   },
@@ -103,7 +103,7 @@
   },
   {
     "ayah": 18,
-    "start_ms": 232298,
+    "start_ms": 232318,
     "end_ms": 241223,
     "word_count": 8
   },
@@ -115,68 +115,68 @@
   },
   {
     "ayah": 20,
-    "start_ms": 263348,
-    "end_ms": 281087,
+    "start_ms": 263368,
+    "end_ms": 283009,
     "word_count": 15
   },
   {
     "ayah": 21,
-    "start_ms": 281107,
-    "end_ms": 292653,
+    "start_ms": 283029,
+    "end_ms": 296241,
     "word_count": 12
   },
   {
     "ayah": 22,
-    "start_ms": 292674,
-    "end_ms": 307616,
+    "start_ms": 296558,
+    "end_ms": 311842,
     "word_count": 12
   },
   {
     "ayah": 23,
-    "start_ms": 307796,
-    "end_ms": 324084,
+    "start_ms": 311963,
+    "end_ms": 327151,
     "word_count": 12
   },
   {
     "ayah": 24,
-    "start_ms": 324104,
-    "end_ms": 330500,
+    "start_ms": 327231,
+    "end_ms": 333467,
     "word_count": 8
   },
   {
     "ayah": 25,
-    "start_ms": 330580,
-    "end_ms": 338216,
+    "start_ms": 333768,
+    "end_ms": 342183,
     "word_count": 7
   },
   {
     "ayah": 26,
-    "start_ms": 338416,
-    "end_ms": 349335,
+    "start_ms": 342303,
+    "end_ms": 353042,
     "word_count": 9
   },
   {
     "ayah": 27,
-    "start_ms": 349356,
-    "end_ms": 372262,
+    "start_ms": 353042,
+    "end_ms": 375565,
     "word_count": 13
   },
   {
     "ayah": 28,
-    "start_ms": 372402,
-    "end_ms": 392070,
+    "start_ms": 375685,
+    "end_ms": 391689,
     "word_count": 15
   },
   {
     "ayah": 29,
-    "start_ms": 392150,
-    "end_ms": 406572,
+    "start_ms": 391810,
+    "end_ms": 406172,
     "word_count": 13
   },
   {
     "ayah": 30,
-    "start_ms": 406692,
-    "end_ms": 422272,
+    "start_ms": 406292,
+    "end_ms": 421290,
     "word_count": 10
   }
 ]

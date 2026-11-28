@@ -10,12 +10,13 @@ interface WordLearnHUDProps {
     wordIdx: number;
     wordText: string;
     translit?: string;
+    latinTranslit?: string;
     root?: string;
     translation?: string;
   } | null;
   onClose: () => void;
   onShowLisan?: (wordText: string, root: string) => void;
-  onPlayLetterAudio?: (letterText: string) => void;
+  onPlayLetterAudio?: (letterText: string, letterNameAr?: string) => void;
   onPlayWordAudio?: (surah: number, ayah: number, wordIdx: number, wordText: string) => void;
 }
 
@@ -42,14 +43,15 @@ export const WordLearnHUD: React.FC<WordLearnHUDProps> = ({
                 آية {hudData.ayah} • كلمة {hudData.wordIdx + 1}
               </Text>
             </View>
-            {hudData.root && onShowLisan && (
+            {hudData.root ? (
               <TouchableOpacity
-                onPress={() => onShowLisan(hudData.wordText, hudData.root!)}
+                activeOpacity={onShowLisan ? 0.7 : 1}
+                onPress={() => onShowLisan && onShowLisan(hudData.wordText, hudData.root!)}
                 style={styles.rootBadge}
               >
-                <Text style={styles.rootBadgeText}>جذر: {hudData.root} 🔍</Text>
+                <Text style={styles.rootBadgeText}>جذر: {hudData.root}</Text>
               </TouchableOpacity>
-            )}
+            ) : null}
           </View>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
             <Text style={styles.closeButtonText}>✕</Text>
@@ -61,6 +63,9 @@ export const WordLearnHUD: React.FC<WordLearnHUDProps> = ({
           <Text style={styles.arabicWordText}>{hudData.wordText}</Text>
           {hudData.translit ? (
             <Text style={styles.translitText}>{hudData.translit}</Text>
+          ) : null}
+          {hudData.latinTranslit && hudData.latinTranslit !== hudData.translit ? (
+            <Text style={styles.latinTranslitText}>{hudData.latinTranslit}</Text>
           ) : null}
           {hudData.translation ? (
             <Text style={styles.translationText}>{hudData.translation}</Text>
@@ -76,22 +81,49 @@ export const WordLearnHUD: React.FC<WordLearnHUDProps> = ({
           )}
         </View>
 
-        {/* Letter Chain Breakdown */}
+        {/* Letter Chain & Syllables Breakdown */}
         {chain && chain.letters && chain.letters.length > 0 && (
           <View style={styles.sectionBlock}>
-            <Text style={styles.sectionHeader}>✦ تحليل الحروف والأصوات (Phonetics):</Text>
+            <Text style={styles.sectionHeader}>✦ تركيب الكلمة وتحليل الحروف والمخارج (Phonetics & Makhraj):</Text>
+            {chain.chainFlow ? (
+              <View style={styles.chainFlowBox}>
+                <Text style={styles.chainFlowText}>{chain.chainFlow}</Text>
+              </View>
+            ) : null}
             <View style={styles.lettersRow}>
               {chain.letters.map((letItem, i) => (
                 <TouchableOpacity
                   key={i}
-                  onPress={() => onPlayLetterAudio && onPlayLetterAudio(letItem.rawGrapheme || letItem.baseChar)}
+                  onPress={() =>
+                    onPlayLetterAudio &&
+                    onPlayLetterAudio(letItem.rawGrapheme || letItem.baseChar, letItem.letterMeta?.arabicName)
+                  }
                   style={styles.letterChip}
                 >
-                  <Text style={styles.letterArabic}>{letItem.rawGrapheme || letItem.baseChar}</Text>
+                  <Text style={styles.letterArabic}>{letItem.positionShape || letItem.rawGrapheme || letItem.baseChar}</Text>
                   <Text style={styles.letterPhonetic}>{letItem.letterMeta?.arabicName || letItem.baseChar}</Text>
+                  {letItem.harakah?.nameAr ? (
+                    <Text style={styles.letterHarakah}>{letItem.harakah.nameAr}</Text>
+                  ) : null}
+                  {letItem.letterMeta?.makhraj ? (
+                    <Text style={styles.letterMakhraj}>{letItem.letterMeta.makhraj}</Text>
+                  ) : null}
                 </TouchableOpacity>
               ))}
             </View>
+            {chain.syllables && chain.syllables.length > 0 && (
+              <View style={styles.syllablesRow}>
+                <Text style={styles.syllablesLabel}>المقاطع الصوتية:</Text>
+                {chain.syllables.map((syl, sIdx) => (
+                  <View key={sIdx} style={styles.syllableBadge}>
+                    <Text style={styles.syllableText}>{syl.arabic}</Text>
+                    {syl.phonetic ? (
+                      <Text style={styles.syllablePhoneticText}>{syl.phonetic}</Text>
+                    ) : null}
+                  </View>
+                ))}
+              </View>
+            )}
           </View>
         )}
 
@@ -102,10 +134,18 @@ export const WordLearnHUD: React.FC<WordLearnHUDProps> = ({
             <View style={styles.rulesContainer}>
               {rules.map((rule, idx) => (
                 <View key={idx} style={[styles.ruleCard, { borderLeftColor: rule.color || '#00ffaa' }]}>
-                  <Text style={[styles.ruleName, { color: rule.color || '#00ffaa' }]}>
-                    {rule.nameAr || rule.id}
-                  </Text>
+                  <View style={styles.ruleHeaderRow}>
+                    <Text style={[styles.ruleName, { color: rule.color || '#00ffaa' }]}>
+                      {rule.nameAr || rule.id} ({rule.nameEn})
+                    </Text>
+                    {rule.count ? (
+                      <Text style={styles.ruleCountBadge}>{rule.count}</Text>
+                    ) : null}
+                  </View>
                   <Text style={styles.ruleDesc}>{rule.description}</Text>
+                  {rule.studentTip ? (
+                    <Text style={styles.ruleTip}>💡 {rule.studentTip}</Text>
+                  ) : null}
                 </View>
               ))}
             </View>
@@ -206,6 +246,12 @@ const styles = StyleSheet.create({
     marginTop: 4,
     letterSpacing: 0.5,
   },
+  latinTranslitText: {
+    color: '#94a3b8',
+    fontSize: 12,
+    marginTop: 2,
+    fontStyle: 'italic',
+  },
   translationText: {
     color: '#fbbf24',
     fontSize: 15,
@@ -224,6 +270,22 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 8,
   },
+  chainFlowBox: {
+    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    borderRadius: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(56, 189, 248, 0.2)',
+    alignItems: 'center',
+  },
+  chainFlowText: {
+    color: '#e2e8f0',
+    fontSize: 13,
+    fontFamily: 'Amiri',
+    textAlign: 'center',
+  },
   lettersRow: {
     flexDirection: 'row-reverse',
     flexWrap: 'wrap',
@@ -238,7 +300,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     alignItems: 'center',
-    minWidth: 46,
+    minWidth: 52,
   },
   letterArabic: {
     color: '#ffffff',
@@ -250,6 +312,48 @@ const styles = StyleSheet.create({
     color: '#38bdf8',
     fontSize: 10,
     marginTop: 2,
+    fontWeight: '600',
+  },
+  letterHarakah: {
+    color: '#fbbf24',
+    fontSize: 9,
+    marginTop: 1,
+  },
+  letterMakhraj: {
+    color: '#94a3b8',
+    fontSize: 8,
+    marginTop: 1,
+  },
+  syllablesRow: {
+    flexDirection: 'row-reverse',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: 8,
+  },
+  syllablesLabel: {
+    color: '#94a3b8',
+    fontSize: 11,
+  },
+  syllableBadge: {
+    backgroundColor: 'rgba(0, 255, 170, 0.12)',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.3)',
+    alignItems: 'center',
+  },
+  syllableText: {
+    color: '#00ffaa',
+    fontSize: 13,
+    fontFamily: 'Amiri',
+    fontWeight: 'bold',
+  },
+  syllablePhoneticText: {
+    color: '#38bdf8',
+    fontSize: 9,
   },
   rulesContainer: {
     gap: 6,
@@ -260,15 +364,35 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 8,
   },
+  ruleHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 2,
+  },
   ruleName: {
     fontSize: 12,
     fontWeight: 'bold',
-    marginBottom: 2,
+  },
+  ruleCountBadge: {
+    color: '#fbbf24',
+    fontSize: 10,
+    fontWeight: 'bold',
+    backgroundColor: 'rgba(251, 191, 36, 0.15)',
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: 6,
   },
   ruleDesc: {
     color: '#cbd5e1',
     fontSize: 11,
     lineHeight: 16,
+  },
+  ruleTip: {
+    color: '#6ee7b7',
+    fontSize: 10,
+    marginTop: 3,
+    lineHeight: 15,
   },
   listenWordBtn: {
     flexDirection: 'row',

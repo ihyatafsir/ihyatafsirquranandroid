@@ -37,7 +37,7 @@
   },
   {
     "ayah": 7,
-    "start_ms": 25529,
+    "start_ms": 25549,
     "end_ms": 29433,
     "word_count": 3
   },
@@ -56,18 +56,18 @@
   {
     "ayah": 10,
     "start_ms": 39424,
-    "end_ms": 43669,
+    "end_ms": 43364,
     "word_count": 4
   },
   {
     "ayah": 11,
-    "start_ms": 43789,
+    "start_ms": 43364,
     "end_ms": 48094,
     "word_count": 3
   },
   {
     "ayah": 12,
-    "start_ms": 48074,
+    "start_ms": 48094,
     "end_ms": 52301,
     "word_count": 3
   },

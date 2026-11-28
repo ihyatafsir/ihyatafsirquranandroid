@@ -1,0 +1,20 @@
+{
+  "edition": "v10",
+  "model": "Rootformer-27B Stage 17.12 Clean Native-BF16 (Zero 4-bit / Zero FP8) + AynEngine Classical Lexica RAG",
+  "base_model": "Qwen/Qwen3.5-27B (Official Unquantized BF16)",
+  "unique_verses": 651,
+  "surahs_covered": 94,
+  "unique_translated_passages": 666,
+  "consecutive_range_passages": 89,
+  "total_verse_links": 800,
+  "dropped_or_rejected": {
+    "rejected_not_verse_commentary": 374
+  },
+  "mean_quality_score": 100.0,
+  "asl_arabi_anchored_passages": 612,
+  "broken_opening_entries": 0,
+  "verse_list_entries": 0,
+  "foreign_script_leaks": 0,
+  "mustard_for_dharrah_leaks": 0,
+  "corrupt_q_ref_leaks": 0
+}

@@ -237,7 +237,7 @@ def calibrate_verse_timing(
             entry[2] = entry[1] + 250
         compiled_timing_list.append(entry)
         
-    if compiled_timing_list and compiled_timing_list[0][1] < 50:
+    if compiled_timing_list and compiled_timing_list[0][1] == 0 and compiled_timing_list[0][2] <= 50:
         actual_onset_floor = default_onset_ms
         compiled_timing_list[0][1] = actual_onset_floor
         if compiled_timing_list[0][2] <= actual_onset_floor:

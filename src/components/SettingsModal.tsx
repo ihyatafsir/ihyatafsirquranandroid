@@ -8,6 +8,8 @@ import {
   StyleSheet,
   Switch,
   SafeAreaView,
+  Platform,
+  StatusBar,
 } from 'react-native';
 import { AppSettings, ReciterConfig, HighlightingMode, TransliterationMode, TranslationId } from '../types/quran';
 import { RECITERS } from '../hooks/useQuranAudio';
@@ -245,11 +247,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 trackColor={{ false: '#334155', true: '#00ffaa' }}
               />
             </View>
+
+            {/* Auto-Scroll Switch */}
+            <View style={styles.settingRow}>
+              <Text style={styles.settingLabel}>التمرير التلقائي مع التلاوة (Auto-Scroll)</Text>
+              <Switch
+                value={settings.autoScroll}
+                onValueChange={v => onUpdateSettings({ ...settings, autoScroll: v })}
+                trackColor={{ false: '#334155', true: '#00ffaa' }}
+              />
+            </View>
           </View>
 
           {/* Font Size Adjustments */}
           <View style={styles.sectionCard}>
-            <Text style={styles.sectionHeader}>✦ حجم الخط العربي:</Text>
+            <Text style={styles.sectionHeader}>✦ حجم الخط العربي (Arabic Font Size):</Text>
             <View style={styles.fontSizeRow}>
               <TouchableOpacity
                 onPress={() => onUpdateSettings({ ...settings, fontSize: Math.max(18, settings.fontSize - 2) })}
@@ -260,6 +272,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Text style={styles.fontSizeValue}>{settings.fontSize} px</Text>
               <TouchableOpacity
                 onPress={() => onUpdateSettings({ ...settings, fontSize: Math.min(36, settings.fontSize + 2) })}
+                style={styles.stepButton}
+              >
+                <Text style={styles.stepButtonText}>+</Text>
+              </TouchableOpacity>
+            </View>
+
+            <Text style={[styles.sectionHeader, { marginTop: 12 }]}>✦ حجم خط الرسم الصوتي (Transliteration Size):</Text>
+            <View style={styles.fontSizeRow}>
+              <TouchableOpacity
+                onPress={() => onUpdateSettings({ ...settings, translitFontSize: Math.max(10, (settings.translitFontSize || 13) - 1) })}
+                style={styles.stepButton}
+              >
+                <Text style={styles.stepButtonText}>−</Text>
+              </TouchableOpacity>
+              <Text style={styles.fontSizeValue}>{settings.translitFontSize || 13} px</Text>
+              <TouchableOpacity
+                onPress={() => onUpdateSettings({ ...settings, translitFontSize: Math.min(20, (settings.translitFontSize || 13) + 1) })}
                 style={styles.stepButton}
               >
                 <Text style={styles.stepButtonText}>+</Text>
@@ -278,6 +307,7 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#030712',
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0,
   },
   header: {
     flexDirection: 'row',

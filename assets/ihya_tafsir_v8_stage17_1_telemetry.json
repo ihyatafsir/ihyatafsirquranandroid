@@ -1,0 +1,10 @@
+{
+  "edition": "v8",
+  "model": "Rootformer Stage 17.1 (Al-Muḥaqqiq al-Mudaqqiq)",
+  "unique_verses": 579,
+  "total_passages": 711,
+  "rejected_non_commentary": 89,
+  "mean_quality_score": 99.02,
+  "asl_arabi_anchored_passages": 415,
+  "verse_list_entries": 0
+}

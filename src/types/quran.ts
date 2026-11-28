@@ -74,6 +74,12 @@ export interface TafsirEntry {
   content_type?: string;
   topic?: string;
   badge?: string;
+  ayah_range?: [number, number];
+  is_consecutive_range?: boolean;
+  range_label_ar?: string | null;
+  range_label_en?: string | null;
+  edition?: string;
+  quality_score?: number;
 }
 
 export interface ReciterConfig {
@@ -107,4 +113,13 @@ export interface DownloadProgress {
   percent: number;
   status: 'idle' | 'downloading' | 'completed' | 'error';
   errorMessage?: string;
+}
+
+export interface BookmarkEntry {
+  surah: number;
+  ayah: number;
+  surahNameArabic?: string;
+  surahNameEnglish?: string;
+  snippet?: string;
+  createdAt: number;
 }

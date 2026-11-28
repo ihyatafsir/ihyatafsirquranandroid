@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
-  ProgressBarAndroid,
 } from 'react-native';
 import { OfflineAudioService } from '../services/offlineAudioService';
 import { ReciterConfig, SurahMetadata, DownloadProgress } from '../types/quran';
@@ -28,6 +27,7 @@ export const AudioDownloadModal: React.FC<AudioDownloadModalProps> = ({
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState<DownloadProgress | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>('');
+  const [storageFormatted, setStorageFormatted] = useState<string>('0 MB');
 
   useEffect(() => {
     if (visible && reciter && currentSurah) {
@@ -36,44 +36,77 @@ export const AudioDownloadModal: React.FC<AudioDownloadModalProps> = ({
   }, [visible, reciter, currentSurah]);
 
   const checkDownloadStatus = async () => {
-    const downloaded = await OfflineAudioService.isSurahDownloaded(
-      reciter.id,
-      currentSurah.number,
-      currentSurah.numberOfAyahs || currentSurah.verses || 7
-    );
+    const [downloaded, storage] = await Promise.all([
+      OfflineAudioService.isSurahDownloaded(
+        reciter.id,
+        currentSurah.number,
+        currentSurah.numberOfAyahs || currentSurah.verses || 7
+      ),
+      OfflineAudioService.getStorageUsage(),
+    ]);
     setIsSurahDownloaded(downloaded);
+    setStorageFormatted(storage.formatted);
     setStatusMessage(downloaded ? 'Downloaded locally (Offline Ready)' : 'Not downloaded');
   };
 
   const handleDownloadSurah = async () => {
     setIsDownloading(true);
+    setDownloadProgress({
+      surahNumber: currentSurah.number,
+      reciterId: reciter.id,
+      totalFiles: currentSurah.numberOfAyahs || currentSurah.verses || 7,
+      downloadedFiles: 0,
+      percent: 0,
+      status: 'downloading',
+    });
     setStatusMessage('Downloading Surah audio...');
 
+    let lastError = '';
     const success = await OfflineAudioService.downloadSurah(
       reciter,
       currentSurah.number,
       currentSurah.numberOfAyahs || currentSurah.verses || 7,
       (prog) => {
         setDownloadProgress(prog);
-        setStatusMessage(`Downloading Ayah ${prog.downloadedFiles}/${prog.totalFiles} (${prog.percent}%)`);
+        if (prog.status === 'error' && prog.errorMessage) {
+          lastError = prog.errorMessage;
+          setStatusMessage(`Error: ${prog.errorMessage}`);
+        } else if (prog.totalFiles === 1) {
+          setStatusMessage(`Downloading Full Surah Audio (${prog.percent}%)`);
+        } else {
+          setStatusMessage(`Downloading Ayah ${prog.downloadedFiles}/${prog.totalFiles} (${prog.percent}%)`);
+        }
       }
     );
 
     setIsDownloading(false);
+    const storage = await OfflineAudioService.getStorageUsage();
+    setStorageFormatted(storage.formatted);
+
     if (success) {
       setIsSurahDownloaded(true);
       setStatusMessage('Surah downloaded successfully! 100% offline.');
-    } else {
-      setStatusMessage('Download stopped or failed.');
+    } else if (!lastError) {
+      setStatusMessage('Download cancelled or interrupted.');
     }
+  };
+
+  const handleCancelDownload = () => {
+    OfflineAudioService.cancelDownload(reciter.id, currentSurah.number);
+    setIsDownloading(false);
+    setStatusMessage('Download cancelled.');
   };
 
   const handleDeleteSurah = async () => {
     await OfflineAudioService.deleteSurahAudio(reciter.id, currentSurah.number);
+    const storage = await OfflineAudioService.getStorageUsage();
+    setStorageFormatted(storage.formatted);
     setIsSurahDownloaded(false);
     setDownloadProgress(null);
     setStatusMessage('Surah audio deleted from local storage.');
   };
+
+  const isMahFallback = reciter.id === 'mah' && !OfflineAudioService.isMahSurahAvailable(currentSurah.number);
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -91,6 +124,12 @@ export const AudioDownloadModal: React.FC<AudioDownloadModalProps> = ({
           <View style={styles.body}>
             <Text style={styles.label}>Reciter: <Text style={styles.val}>{reciter.name}</Text></Text>
             <Text style={styles.label}>Surah: <Text style={styles.val}>{currentSurah.number}. {currentSurah.englishName || currentSurah.name} ({currentSurah.numberOfAyahs || currentSurah.verses} Ayahs)</Text></Text>
+            <Text style={styles.label}>Offline Storage Used: <Text style={styles.val}>{storageFormatted}</Text></Text>
+            {isMahFallback ? (
+              <Text style={styles.fallbackNotice}>
+                Note: Reciter MAH full-surah studio recording for Surah {currentSurah.number} uses Murattal fallback until the MAH recording is added.
+              </Text>
+            ) : null}
             <Text style={styles.statusLabel}>Status: <Text style={[styles.statusVal, isSurahDownloaded && styles.statusReady]}>{statusMessage}</Text></Text>
 
             {/* Progress Bar */}
@@ -106,17 +145,27 @@ export const AudioDownloadModal: React.FC<AudioDownloadModalProps> = ({
             {/* Action Buttons */}
             <View style={styles.btnRow}>
               {!isSurahDownloaded ? (
-                <TouchableOpacity
-                  style={[styles.primaryBtn, isDownloading && styles.btnDisabled]}
-                  disabled={isDownloading}
-                  onPress={handleDownloadSurah}
-                >
+                <>
+                  <TouchableOpacity
+                    style={[styles.primaryBtn, isDownloading && styles.btnDisabled]}
+                    disabled={isDownloading}
+                    onPress={handleDownloadSurah}
+                  >
+                    {isDownloading ? (
+                      <ActivityIndicator size="small" color="#030712" />
+                    ) : (
+                      <Text style={styles.primaryBtnText}>Download This Surah</Text>
+                    )}
+                  </TouchableOpacity>
                   {isDownloading ? (
-                    <ActivityIndicator size="small" color="#030712" />
-                  ) : (
-                    <Text style={styles.primaryBtnText}>Download This Surah</Text>
-                  )}
-                </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.cancelBtn}
+                      onPress={handleCancelDownload}
+                    >
+                      <Text style={styles.deleteBtnText}>Cancel</Text>
+                    </TouchableOpacity>
+                  ) : null}
+                </>
               ) : (
                 <TouchableOpacity
                   style={styles.deleteBtn}
@@ -187,6 +236,16 @@ const styles = StyleSheet.create({
     color: '#f8fafc',
     fontWeight: '600',
   },
+  fallbackNotice: {
+    color: '#38bdf8',
+    fontSize: 11,
+    lineHeight: 16,
+    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+    padding: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(56, 189, 248, 0.25)',
+  },
   statusLabel: {
     color: '#94a3b8',
     fontSize: 13,
@@ -242,6 +301,16 @@ const styles = StyleSheet.create({
   },
   btnDisabled: {
     opacity: 0.6,
+  },
+  cancelBtn: {
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    borderWidth: 1,
+    borderColor: '#ef4444',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   deleteBtn: {
     backgroundColor: 'rgba(239, 68, 68, 0.15)',

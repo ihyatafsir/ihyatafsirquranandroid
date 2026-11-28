@@ -1,44 +1,44 @@
 [
   {
     "ayah": 1,
+    "start_ms": 3879,
+    "end_ms": 7247,
+    "word_count": 4
+  },
+  {
+    "ayah": 2,
     "start_ms": 7387,
     "end_ms": 11376,
     "word_count": 4
   },
   {
-    "ayah": 2,
-    "start_ms": 11596,
-    "end_ms": 16146,
-    "word_count": 4
-  },
-  {
     "ayah": 3,
-    "start_ms": 16206,
-    "end_ms": 19372,
+    "start_ms": 11596,
+    "end_ms": 14683,
     "word_count": 2
   },
   {
     "ayah": 4,
-    "start_ms": 19432,
-    "end_ms": 23616,
+    "start_ms": 14803,
+    "end_ms": 18411,
     "word_count": 3
   },
   {
     "ayah": 5,
-    "start_ms": 23716,
-    "end_ms": 28360,
+    "start_ms": 18411,
+    "end_ms": 23616,
     "word_count": 4
   },
   {
     "ayah": 6,
-    "start_ms": 28400,
-    "end_ms": 31002,
+    "start_ms": 23716,
+    "end_ms": 27499,
     "word_count": 3
   },
   {
     "ayah": 7,
-    "start_ms": 31103,
-    "end_ms": 46997,
+    "start_ms": 27619,
+    "end_ms": 39931,
     "word_count": 9
   }
 ]

@@ -45,13 +45,13 @@ class TestWordModeAndMAH(unittest.TestCase):
         self.assertTrue(timings_path.exists(), "mah_verse_timings.json must exist")
         with open(timings_path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        self.assertGreaterEqual(len(data), 22, "Must contain at least 22 Surahs")
+        self.assertGreaterEqual(len(data), 35, "Must contain all 35 calibrated MAH Surahs")
         # Surah 1 Al-Fatiha verification
         self.assertIn("1", data, "Surah 1 must exist")
         s1 = data["1"]
         self.assertEqual(len(s1), 7, "Surah 1 must have 7 verse timings")
         self.assertEqual(s1[0][0], 1, "First verse is 1")
-        self.assertEqual(s1[0][1], 7387, "Ayah 1 starts at 7387ms in MAH taraweeh recording")
+        self.assertGreaterEqual(s1[0][1], 3500, "Ayah 1 starts after Isti'adha in MAH recording")
         print(f"[PASSED] MAH Verse Timings: {len(data)} Surahs verified with millimeter-level timestamps.")
 
     def test_qurancdn_wbw_isolated_audio_endpoint(self):

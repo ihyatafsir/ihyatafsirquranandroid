@@ -1,6 +1,6 @@
 import { Platform, NativeModules } from 'react-native';
 import { Asset } from 'expo-asset';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { SurahMetadata, Verse, LetterTimingEntry } from '../types/quran';
 import surahsMetadata from '../../assets/surahs.json';
 
@@ -222,10 +222,50 @@ export class QuranDataProvider {
 
   public static async getVerses(surahNumber: number, narration?: 'hafs' | 'warsh'): Promise<Verse[]> {
     const surahPayload = await this.loadSurah(surahNumber);
+    const hafsVerses = (surahPayload.verses || []).map(v => ({
+      ...v,
+      surah: v.surah ?? surahNumber,
+    }));
+
     if (narration === 'warsh' && surahPayload.warshVerses && surahPayload.warshVerses.length > 0) {
-      return surahPayload.warshVerses;
+      const hafsByAyah = new Map<number, Verse>();
+      for (const hv of hafsVerses) {
+        hafsByAyah.set(hv.ayah, hv);
+      }
+
+      const joinField = (matched: Verse[], key: keyof Verse): string | undefined => {
+        const parts = matched
+          .map(m => m[key])
+          .filter((val): val is string => typeof val === 'string' && val.trim().length > 0);
+        return parts.length > 0 ? parts.join(' ') : undefined;
+      };
+
+      return surahPayload.warshVerses.map(wv => {
+        if (wv.translation) {
+          return { ...wv, surah: wv.surah ?? surahNumber };
+        }
+        const hafsAyahs: number[] = Array.isArray((wv as any).hafs_ayahs) && (wv as any).hafs_ayahs.length > 0
+          ? (wv as any).hafs_ayahs
+          : [wv.ayah];
+        const matched = hafsAyahs
+          .map(a => hafsByAyah.get(a))
+          .filter((v): v is Verse => Boolean(v));
+
+        return {
+          ...wv,
+          surah: wv.surah ?? surahNumber,
+          hasIhya: wv.hasIhya ?? matched.some(m => Boolean(m.hasIhya)),
+          translation: joinField(matched, 'translation') || '',
+          haleemTranslation: joinField(matched, 'haleemTranslation'),
+          clearyTranslation: joinField(matched, 'clearyTranslation'),
+          ridaGermanTranslation: joinField(matched, 'ridaGermanTranslation'),
+          ibnKathirTranslation: joinField(matched, 'ibnKathirTranslation'),
+          jalalaynTranslation: joinField(matched, 'jalalaynTranslation'),
+        };
+      });
     }
-    return surahPayload.verses;
+
+    return hafsVerses;
   }
 
   public static async getWordTiming(reciter: string, surahNumber: number): Promise<{ [key: string]: any[] }> {

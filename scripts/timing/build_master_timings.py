@@ -12,7 +12,7 @@ Generates exact letter-level timing maps (TDM Phonetic Model) and injects
 all verified timing maps directly into assets/surahs_chunks/surah_{1..114}.dat.
 """
 
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Optional
 import json
 import os
 import re
@@ -279,9 +279,10 @@ def build_calibrated_mah_timing(
 def update_chunk_file(
     surah_num: int,
     word_maps: MasterWordTiming,
-    letter_maps: MasterLetterTiming
+    letter_maps: MasterLetterTiming,
+    warsh_verses_list: Optional[List[Dict[str, Any]]] = None,
 ) -> None:
-    """Inject timing maps into both asset chunk targets (assets/surahs_chunks and android native assets)."""
+    """Inject timing maps and warshVerses into both asset chunk targets (assets/surahs_chunks and android native assets)."""
     chunk_filename = f"surah_{surah_num}.dat"
     chunk_path = CHUNKS_DIR / chunk_filename
     android_chunk_path = ANDROID_ASSETS_DIR / chunk_filename
@@ -291,6 +292,9 @@ def update_chunk_file(
         
     with open(chunk_path, "r", encoding="utf-8") as f:
         chunk_data: Dict[str, Any] = json.load(f)
+        
+    if warsh_verses_list is not None:
+        chunk_data["warshVerses"] = warsh_verses_list
         
     chunk_data["wordTiming"] = {}
     chunk_data["letterTiming"] = {}
@@ -338,10 +342,51 @@ def main() -> None:
     with open(ASSETS_DIR / "timing_abdulbasit_mujawwad.json", "r", encoding="utf-8") as f:
         timing_abdulbasit_mujawwad: VerseTimingMap = json.load(f)
         
-    warsh_durations = fetch_warsh_durations()
-    timing_warsh = build_calibrated_warsh_timing(warsh_verses, warsh_durations)
-    timing_mah = build_calibrated_mah_timing(hafs_verses, timing_abdulbasit)
-    
+    warsh_word_file = ASSETS_DIR / "timing_abdulbasit_warsh.json"
+    if warsh_word_file.exists():
+        print("[*] Loading GPU-detected Warsh word timings (timing_abdulbasit_warsh.json)...")
+        with open(warsh_word_file, "r", encoding="utf-8") as f:
+            timing_warsh: VerseTimingMap = json.load(f)
+    else:
+        warsh_durations = fetch_warsh_durations()
+        timing_warsh = build_calibrated_warsh_timing(warsh_verses, warsh_durations)
+
+    warsh_letter_file = ASSETS_DIR / "letter_timing_abdulbasit_warsh.json"
+    precomputed_lt_warsh: VerseLetterMap = {}
+    if warsh_letter_file.exists():
+        with open(warsh_letter_file, "r", encoding="utf-8") as f:
+            precomputed_lt_warsh = json.load(f)
+
+    ab_letter_file = ASSETS_DIR / "letter_timing_abdulbasit.json"
+    precomputed_lt_ab: VerseLetterMap = {}
+    if ab_letter_file.exists():
+        with open(ab_letter_file, "r", encoding="utf-8") as f:
+            precomputed_lt_ab = json.load(f)
+
+    ab_muj_letter_file = ASSETS_DIR / "letter_timing_abdulbasit_mujawwad.json"
+    precomputed_lt_ab_muj: VerseLetterMap = {}
+    if ab_muj_letter_file.exists():
+        with open(ab_muj_letter_file, "r", encoding="utf-8") as f:
+            precomputed_lt_ab_muj = json.load(f)
+
+    minshawi_letter_file = ASSETS_DIR / "letter_timing_minshawi.json"
+    precomputed_lt_minshawi: VerseLetterMap = {}
+    if minshawi_letter_file.exists():
+        with open(minshawi_letter_file, "r", encoding="utf-8") as f:
+            precomputed_lt_minshawi = json.load(f)
+
+    mah_word_file = ASSETS_DIR / "timing_mah.json"
+    mah_letter_file = ASSETS_DIR / "letter_timing_mah.json"
+    if mah_word_file.exists() and mah_letter_file.exists():
+        print("[*] Loading acoustically snapped MAH word & letter timings (35 full Surahs + fallback)...")
+        with open(mah_word_file, "r", encoding="utf-8") as f:
+            timing_mah: VerseTimingMap = json.load(f)
+        with open(mah_letter_file, "r", encoding="utf-8") as f:
+            precomputed_lt_mah: VerseLetterMap = json.load(f)
+    else:
+        timing_mah = build_calibrated_mah_timing(hafs_verses, timing_abdulbasit)
+        precomputed_lt_mah = {}
+
     word_maps: MasterWordTiming = {
         "minshawi": timing_minshawi,
         "abdulbasit": timing_abdulbasit,
@@ -349,34 +394,56 @@ def main() -> None:
         "abdulbasit_warsh": timing_warsh,
         "mah": timing_mah,
     }
-    
+
     print("[*] Generating letter-level timings for all reciters...")
     letter_maps: MasterLetterTiming = {
-        "minshawi": {},
-        "abdulbasit": {},
-        "abdulbasit_mujawwad": {},
-        "abdulbasit_warsh": {},
-        "mah": {},
+        "minshawi": dict(precomputed_lt_minshawi),
+        "abdulbasit": dict(precomputed_lt_ab),
+        "abdulbasit_mujawwad": dict(precomputed_lt_ab_muj),
+        "abdulbasit_warsh": dict(precomputed_lt_warsh),
+        "mah": dict(precomputed_lt_mah),
     }
-    
+
     hafs_text_map: Dict[str, str] = {}
     for s_str, v_list in hafs_verses.items():
         for v in v_list:
             hafs_text_map[f"{s_str}:{v['ayah']}"] = v.get("text", "")
-            
+
     warsh_text_map: Dict[str, str] = {}
     for s_str, v_list in warsh_verses.items():
         for v in v_list:
             warsh_text_map[f"{s_str}:{v['ayah']}"] = v.get("text", "")
-            
-    for rec_id in ["minshawi", "abdulbasit", "abdulbasit_mujawwad", "mah"]:
+
+    for rec_id in ["minshawi", "abdulbasit", "abdulbasit_mujawwad"]:
         w_map = word_maps[rec_id]
         for v_key, w_timing in w_map.items():
+            existing_lt = letter_maps[rec_id].get(v_key, [])
+            if existing_lt and any(item.get("isAcousticSnapped") for item in existing_lt):
+                continue
             txt = hafs_text_map.get(v_key, "")
             if txt and w_timing:
                 letter_maps[rec_id][v_key] = generate_verse_letter_timings(txt, w_timing)
+
+    # For MAH, keep acoustically snapped Surahs intact and upgrade any non-snapped fallback verses from GPU abdulbasit!
+    for v_key, ab_w_timing in word_maps["abdulbasit"].items():
+        w_timing = timing_mah.get(v_key, ab_w_timing)
+        existing_lt = letter_maps["mah"].get(v_key, [])
+        if existing_lt and any(item.get("isAcousticSnapped") for item in existing_lt):
+            continue
+        ab_lt = letter_maps["abdulbasit"].get(v_key, [])
+        if ab_lt and any(item.get("isAcousticSnapped") for item in ab_lt):
+            letter_maps["mah"][v_key] = ab_lt
+            word_maps["mah"][v_key] = ab_w_timing
+            continue
+        txt = hafs_text_map.get(v_key, "")
+        if txt and w_timing:
+            letter_maps["mah"][v_key] = generate_verse_letter_timings(txt, w_timing)
+            word_maps["mah"][v_key] = w_timing
                 
     for v_key, w_timing in timing_warsh.items():
+        existing_lt = letter_maps["abdulbasit_warsh"].get(v_key, [])
+        if existing_lt and any(item.get("isAcousticSnapped") for item in existing_lt):
+            continue
         txt = warsh_text_map.get(v_key, "")
         if txt and w_timing:
             letter_maps["abdulbasit_warsh"][v_key] = generate_verse_letter_timings(txt, w_timing)
@@ -397,7 +464,7 @@ def main() -> None:
     
     print("[*] Injecting verified word & letter timings into 114 surah chunk files...")
     for s_num in range(1, 115):
-        update_chunk_file(s_num, word_maps, letter_maps)
+        update_chunk_file(s_num, word_maps, letter_maps, warsh_verses.get(str(s_num)))
     print("[✓] All 114 Surah chunk files successfully updated with enriched timings.")
 
 
