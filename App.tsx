@@ -133,6 +133,7 @@ export default function App() {
   // Active Tafsir Data
   const [tafsirVerse, setTafsirVerse] = useState<Verse | null>(null);
   const [tafsirEntries, setTafsirEntries] = useState<TafsirEntry[]>([]);
+  const [tafsirCoveredByRanges, setTafsirCoveredByRanges] = useState<Array<{ startAyah: number; endAyah: number; bookTitle?: string }>>([]);
 
   // Letter/Word Decomposition HUD State
   const [activeWordHUD, setActiveWordHUD] = useState<{
@@ -360,6 +361,8 @@ export default function App() {
     const hafsAyahs: number[] = (currentVerseObj as any)?.hafs_ayahs || [currentAyah];
     const mergedEntries: TafsirEntry[] = [];
     const seenAr = new Set<string>();
+    const coveredRanges: Array<{ startAyah: number; endAyah: number; bookTitle?: string }> = [];
+    const seenRangeSig = new Set<string>();
     for (const hAyah of hafsAyahs) {
       const subEntries = await QuranDataProvider.getTafsir(selectedSurah, hAyah);
       if (subEntries && subEntries.length > 0) {
@@ -371,10 +374,19 @@ export default function App() {
           }
         }
       }
+      const subCovered = await QuranDataProvider.getCoveringRanges(selectedSurah, hAyah);
+      for (const cr of subCovered) {
+        const rSig = `${cr.startAyah}-${cr.endAyah}`;
+        if (!seenRangeSig.has(rSig)) {
+          seenRangeSig.add(rSig);
+          coveredRanges.push(cr);
+        }
+      }
     }
 
     setTafsirVerse(currentVerseObj);
     setTafsirEntries(mergedEntries);
+    setTafsirCoveredByRanges(coveredRanges);
     setTafsirVisible(true);
   };
 
@@ -874,6 +886,7 @@ export default function App() {
         verse={tafsirVerse}
         totalAyahs={surahMeta?.numberOfAyahs || verses.length || 7}
         tafsirEntries={tafsirEntries}
+        coveredByRanges={tafsirCoveredByRanges}
         commentedAyahs={verses.filter(v => v.hasIhya).map(v => v.ayah)}
         activeTranslation={settings.activeTranslation}
         isBookmarked={tafsirVerse ? isAyahBookmarked(tafsirVerse.surah, tafsirVerse.ayah) : false}

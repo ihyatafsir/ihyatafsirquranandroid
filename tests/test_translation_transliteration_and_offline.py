@@ -76,7 +76,7 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
 
         self.assertEqual(chunks_checked, 114, "All 114 chunks verified")
         self.assertGreater(total_words_checked, 75000, "All words enriched across 114 Surahs")
-        self.assertGreaterEqual(total_tafsir_entries, 650, "Curated v9 verse-specific Ihya Tafsir entries populated")
+        self.assertGreaterEqual(total_tafsir_entries, 640, "Curated v10 non-repeating verse-specific Ihya Tafsir entries populated")
         print(f"[PASSED] Chunk Data: 114 Surahs, {total_words_checked} words with dual translit, {total_tafsir_entries} Ihya v9 tafsir entries.")
 
     def test_offline_audio_service_module(self):
@@ -160,20 +160,40 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         with open(v9_path, "r", encoding="utf-8") as f:
             v9 = json.load(f)
 
-        self.assertGreaterEqual(len(v9), 550, f"Expected >= 550 verses in v9 Tafsir, got {len(v9)}")
+        self.assertGreaterEqual(len(v9), 530, f"Expected >= 530 primary opening verses in v10 Tafsir, got {len(v9)}")
         total_entries = sum(len(v) for v in v9.values())
-        self.assertGreaterEqual(total_entries, 650, f"Expected >= 650 verse-linked entries in v9 Tafsir, got {total_entries}")
+        self.assertGreaterEqual(total_entries, 640, f"Expected >= 640 unique non-repeating entries in v10 Tafsir, got {total_entries}")
 
-        # Verify iconic Surahs/verses recovered in v9
-        for required_vk in ("1:1", "1:2", "1:4", "1:5", "2:255", "24:35", "112:1", "112:4"):
-            self.assertIn(required_vk, v9, f"Expected iconic verse {required_vk} in v9 Tafsir")
+        # Verify ZERO repeated multi-ayah commentaries on subsequent ayahs & full range coverage
+        covered_vks = set()
+        consec_links = 0
+        for vk, entries in v9.items():
+            s_num, a_num = map(int, vk.split(":"))
+            for e in entries:
+                rng = e.get("ayah_range")
+                if e.get("is_consecutive_range") and isinstance(rng, list) and len(rng) == 2:
+                    st_a, en_a = int(rng[0]), int(rng[1])
+                    self.assertEqual(
+                        a_num, st_a,
+                        f"Multi-ayah passage [{st_a}-{en_a}] must NOT repeat on subsequent ayah {vk}!",
+                    )
+                    self.assertTrue(e.get("range_label_ar"), f"Missing range_label_ar on {vk}")
+                    consec_links += 1
+                    for a_i in range(st_a, en_a + 1):
+                        covered_vks.add(f"{s_num}:{a_i}")
+                else:
+                    covered_vks.add(vk)
 
-        # Verify consecutive-ayah range tagging
-        consec_links = sum(
-            1 for entries in v9.values() for e in entries
-            if e.get("is_consecutive_range") and e.get("range_label_ar") and isinstance(e.get("ayah_range"), list)
-        )
+        self.assertGreaterEqual(len(covered_vks), 640, f"Expected >= 640 total covered verses, got {len(covered_vks)}")
         self.assertGreaterEqual(consec_links, 50, f"Expected >= 50 consecutive-ayah range links, got {consec_links}")
+
+        # Verify iconic Surahs/verses are covered cleanly without repeating commentary across Al-Fatihah 1:3-7
+        for required_vk in ("1:1", "1:2", "1:4", "1:5", "2:255", "24:35", "112:1", "112:4"):
+            self.assertIn(required_vk, covered_vks, f"Expected iconic verse {required_vk} covered in v10 Tafsir")
+        self.assertNotIn("1:3", v9, "Al-Fatihah 1:3 must not repeat 1:1-3 / 1:1-7 commentary")
+        self.assertNotIn("1:4", v9, "Al-Fatihah 1:4 must not repeat 1:1-7 commentary")
+        self.assertNotIn("1:5", v9, "Al-Fatihah 1:5 must not repeat 1:1-7 commentary")
+        self.assertNotIn("1:7", v9, "Al-Fatihah 1:7 must not repeat 1:1-7 commentary")
 
         telem_path = os.path.join(ASSETS_DIR, "ihya_tafsir_v9_stage17_12_telemetry.json")
         self.assertTrue(os.path.exists(telem_path), "ihya_tafsir_v9_stage17_12_telemetry.json missing")
@@ -185,6 +205,7 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         self.assertEqual(telem.get("foreign_script_leaks", 0), 0)
         self.assertEqual(telem.get("mustard_for_dharrah_leaks", 0), 0)
         self.assertEqual(telem.get("corrupt_q_ref_leaks", 0), 0)
+        self.assertEqual(telem.get("repeated_multi_ayah_entries", 0), 0)
         self.assertGreaterEqual(telem.get("mean_quality_score", 0), 99.0)
 
         # Verify v10 supervised fix on Q. 36:9 (Riyadat al-Nafs, clean Companion honorific, no mustard seed)
@@ -194,7 +215,7 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         self.assertNotIn("mustard", riyadah_36_9[0]["english"].lower())
         self.assertNotIn("For this reason he said, may God, exalted be He, be pleased with him", riyadah_36_9[0]["english"])
 
-        # Verify TafsirModal direct touch swipe (right -> next ayah / next surah) and consecutive range UI
+        # Verify TafsirModal direct touch swipe (right -> next ayah / next surah) and non-repeating range pointer UI
         modal_path = os.path.join(BASE_DIR, "src", "components", "TafsirModal.tsx")
         with open(modal_path, "r", encoding="utf-8") as f:
             modal_src = f.read()
@@ -202,10 +223,11 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         self.assertIn("if (dx > 0)", modal_src)
         self.assertIn("navigate(curVerse.ayah + 1)", modal_src)
         self.assertIn("is_consecutive_range", modal_src)
+        self.assertIn("coveredByRanges", modal_src)
         self.assertIn("commentedAyahs", modal_src)
         print(
-            f"[PASSED] v9 Rootformer Stage 17.12 Tafsir ({len(v9)} verses, {total_entries} links, "
-            f"{consec_links} consecutive-ayah links, q={telem.get('mean_quality_score')}, 0 broken openings) verified."
+            f"[PASSED] v10 Rootformer Stage 17.12 Clean BF16 Tafsir ({len(v9)} primary verses / {len(covered_vks)} covered, "
+            f"{total_entries} non-repeating entries, {consec_links} multi-ayah ranges, 0 repeats, q={telem.get('mean_quality_score')}) verified."
         )
 
 if __name__ == "__main__":

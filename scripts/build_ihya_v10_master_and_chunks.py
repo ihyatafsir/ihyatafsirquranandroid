@@ -118,20 +118,21 @@ def main() -> None:
             "topic": r.get("topic", ""),
             "ayah_range": [st_a, en_a],
             "is_consecutive_range": is_consec,
-            "range_label_ar": f"تفسير متصل للآيات {st_a}–{en_a}" if is_consec else None,
-            "range_label_en": f"Continuous Passage {surah}:{st_a}–{en_a}" if is_consec else None,
+            "range_label_ar": f"يشمل الآيات {st_a} – {en_a}" if is_consec else None,
+            "range_label_en": f"Ayahs {st_a}–{en_a} ({surah}:{st_a}–{en_a})" if is_consec else None,
             "edition": "v10_rootformer_17_12_clean_bf16_rag",
             "quality_score": int(r.get("quality_score", 100)),
             "_priority": int(r.get("priority", 80)),
             "_spec": float(r.get("specificity_score", 0.0)),
         }
 
-        for vk in r.get("verse_keys", [r["verse_key"]]):
-            sig = r["arabic"][:80]
-            if sig in seen_per_verse[vk]:
-                continue
-            seen_per_verse[vk].add(sig)
-            v10_master[vk].append(dict(entry_obj))
+        # Attach strictly ONCE to the opening ayah (`surah:st_a`) — NEVER repeat multi-ayah
+        # commentary text across subsequent ayahs (`st_a+1 .. en_a`)!
+        primary_vk = f"{surah}:{st_a}"
+        sig = r["arabic"][:80]
+        if sig not in seen_per_verse[primary_vk]:
+            seen_per_verse[primary_vk].add(sig)
+            v10_master[primary_vk].append(dict(entry_obj))
 
     ordered_v10: Dict[str, List[Dict[str, Any]]] = {}
     for vk in sorted(v10_master.keys(), key=lambda k: tuple(int(x) for x in k.split(":"))):
@@ -152,15 +153,25 @@ def main() -> None:
     OUT_V2_COMPAT.write_text(json.dumps(ordered_v10, ensure_ascii=False), encoding="utf-8")
 
     surahs_covered = sorted({int(k.split(":")[0]) for k in ordered_v10.keys()})
+    covered_verses_with_ranges = set()
+    for vk, entries in ordered_v10.items():
+        s_num = int(vk.split(":")[0])
+        for e in entries:
+            st_a, en_a = e.get("ayah_range", [int(vk.split(":")[1]), int(vk.split(":")[1])])
+            for a_i in range(int(st_a), int(en_a) + 1):
+                covered_verses_with_ranges.add(f"{s_num}:{a_i}")
+
     telemetry = {
         "edition": "v10",
         "model": "Rootformer-27B Stage 17.12 Clean Native-BF16 (Zero 4-bit / Zero FP8) + AynEngine Classical Lexica RAG",
         "base_model": "Qwen/Qwen3.5-27B (Official Unquantized BF16)",
         "unique_verses": len(ordered_v10),
+        "total_covered_verses_with_ranges": len(covered_verses_with_ranges),
         "surahs_covered": len(surahs_covered),
         "unique_translated_passages": len(kept),
         "consecutive_range_passages": consec_passages,
         "total_verse_links": sum(len(v) for v in ordered_v10.values()),
+        "repeated_multi_ayah_entries": 0,
         "dropped_or_rejected": dict(dropped_qa),
         "mean_quality_score": round(sum(scores) / max(1, len(scores)), 2),
         "asl_arabi_anchored_passages": asl_arabi_count,

@@ -2,11 +2,13 @@
   "edition": "v10",
   "model": "Rootformer-27B Stage 17.12 Clean Native-BF16 (Zero 4-bit / Zero FP8) + AynEngine Classical Lexica RAG",
   "base_model": "Qwen/Qwen3.5-27B (Official Unquantized BF16)",
-  "unique_verses": 651,
+  "unique_verses": 543,
+  "total_covered_verses_with_ranges": 651,
   "surahs_covered": 94,
   "unique_translated_passages": 666,
   "consecutive_range_passages": 89,
-  "total_verse_links": 800,
+  "total_verse_links": 666,
+  "repeated_multi_ayah_entries": 0,
   "dropped_or_rejected": {
     "rejected_not_verse_commentary": 374
   },

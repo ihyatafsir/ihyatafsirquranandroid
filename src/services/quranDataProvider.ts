@@ -283,6 +283,37 @@ export class QuranDataProvider {
     return (surahPayload.tafsir && surahPayload.tafsir[String(ayahNumber)]) || null;
   }
 
+  public static async getCoveringRanges(
+    surahNumber: number,
+    ayahNumber: number
+  ): Promise<Array<{ startAyah: number; endAyah: number; bookTitle?: string }>> {
+    const surahPayload = await this.loadSurah(surahNumber);
+    const tafsirMap = surahPayload.tafsir || {};
+    const seen = new Set<string>();
+    const results: Array<{ startAyah: number; endAyah: number; bookTitle?: string }> = [];
+
+    for (const [keyAyah, entries] of Object.entries(tafsirMap)) {
+      const startNum = parseInt(keyAyah, 10);
+      if (isNaN(startNum) || startNum >= ayahNumber || !Array.isArray(entries)) continue;
+      for (const e of entries) {
+        const range = e?.ayah_range;
+        if (Array.isArray(range) && range.length === 2) {
+          const st = Number(range[0]);
+          const en = Number(range[1]);
+          if (st < ayahNumber && ayahNumber <= en) {
+            const sig = `${st}-${en}`;
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              results.push({ startAyah: st, endAyah: en, bookTitle: e?.book_title });
+            }
+          }
+        }
+      }
+    }
+
+    return results.sort((a, b) => a.startAyah - b.startAyah || a.endAyah - b.endAyah);
+  }
+
   public static preloadSurah(surahNumber: number): void {
     if (surahNumber >= 1 && surahNumber <= 114 && !surahCache.has(surahNumber)) {
       this.loadSurah(surahNumber).catch(() => {});

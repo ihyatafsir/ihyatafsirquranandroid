@@ -39,11 +39,18 @@ function resolveVerseTranslation(verse: Verse, activeTranslation: TranslationId)
   }
 }
 
+interface CoveringRangeRef {
+  startAyah: number;
+  endAyah: number;
+  bookTitle?: string;
+}
+
 interface TafsirModalProps {
   visible: boolean;
   verse: Verse | null;
   totalAyahs?: number;
   tafsirEntries: TafsirEntry[];
+  coveredByRanges?: CoveringRangeRef[];
   commentedAyahs?: number[];
   activeTranslation?: TranslationId;
   isBookmarked?: boolean;
@@ -59,6 +66,7 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
   verse,
   totalAyahs = 7,
   tafsirEntries,
+  coveredByRanges = [],
   commentedAyahs = [],
   activeTranslation = 'sahih',
   isBookmarked = false,
@@ -301,85 +309,161 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
 
           {/* Commentary Items */}
           {tafsirEntries && tafsirEntries.length > 0 ? (
-            tafsirEntries.map((t, idx) => (
-              <View key={idx} style={styles.tafsirCard}>
-                {/* Consecutive Multi-Ayah Range Banner */}
-                {t.is_consecutive_range && t.range_label_ar ? (
-                  <View style={styles.rangeBanner}>
-                    <Text style={styles.rangeBannerText}>
-                      ✦ {t.range_label_ar}
-                      {t.range_label_en ? `  •  ${t.range_label_en}` : ''}
-                    </Text>
-                  </View>
-                ) : null}
-
-                {/* Meta Badges */}
-                <View style={styles.badgesRow}>
-                  {t.badge && (
-                    <View style={styles.topicBadge}>
-                      <Text style={styles.topicBadgeText}>{t.badge}</Text>
-                    </View>
-                  )}
-                  <View style={styles.bookBadge}>
-                    <Text style={styles.bookBadgeText}>
-                      {(t.book_title && t.book_title.startsWith('كتاب')) ? t.book_title : `كتاب ${t.book_title || "إحياء علوم الدين"}`}
-                    </Text>
-                  </View>
-                  {t.section_index && (
-                    <View style={styles.sectionBadge}>
-                      <Text style={styles.sectionBadgeText}>
-                        باب #{t.section_index}
+            <>
+              {tafsirEntries.map((t, idx) => (
+                <View key={idx} style={styles.tafsirCard}>
+                  {/* Consecutive Multi-Ayah Range Banner */}
+                  {t.is_consecutive_range && t.range_label_ar ? (
+                    <View style={styles.rangeBanner}>
+                      <Text style={styles.rangeBannerText}>
+                        ✦ {t.range_label_ar}
+                        {t.range_label_en ? `  •  ${t.range_label_en}` : ''}
                       </Text>
                     </View>
+                  ) : null}
+
+                  {/* Meta Badges */}
+                  <View style={styles.badgesRow}>
+                    {t.badge && (
+                      <View style={styles.topicBadge}>
+                        <Text style={styles.topicBadgeText}>{t.badge}</Text>
+                      </View>
+                    )}
+                    <View style={styles.bookBadge}>
+                      <Text style={styles.bookBadgeText}>
+                        {(t.book_title && t.book_title.startsWith('كتاب')) ? t.book_title : `كتاب ${t.book_title || "إحياء علوم الدين"}`}
+                      </Text>
+                    </View>
+                    {t.section_index && (
+                      <View style={styles.sectionBadge}>
+                        <Text style={styles.sectionBadgeText}>
+                          باب #{t.section_index}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+
+                  {t.section_title_en ? (
+                    <Text style={styles.sectionNameText}>{t.section_title_en}</Text>
+                  ) : null}
+
+                  {t.topic && (
+                    <Text style={styles.topicText}>{t.topic}</Text>
                   )}
+
+                  {/* Arabic Commentary */}
+                  {t.arabic && (
+                    <>
+                      <Text style={styles.tafsirArabic}>{t.arabic}</Text>
+                      <View style={styles.dividerRow}>
+                        <Text style={styles.dividerDots}>◆ ❖ ◆</Text>
+                      </View>
+                    </>
+                  )}
+
+                  {/* English Commentary */}
+                  {t.english && (
+                    <Text style={styles.tafsirEnglish}>{t.english}</Text>
+                  )}
+
+                  {/* Epistemic Anchors (Kitab al-Ayn & Lisan al-Arab) */}
+                  {t.anchors ? (
+                    <View style={styles.anchorsContainer}>
+                      <TouchableOpacity
+                        onPress={() => toggleAnchor(idx)}
+                        style={styles.anchorsToggleBtn}
+                      >
+                        <Text style={styles.anchorsToggleTitle}>
+                          معجم الجذور والدلائل اللغوية (العين ولسان العرب)
+                        </Text>
+                        <Text style={styles.anchorsToggleIcon}>
+                          {expandedAnchors[idx] ? '▲ طي' : '▼ تفصيل'}
+                        </Text>
+                      </TouchableOpacity>
+                      {expandedAnchors[idx] ? (
+                        <View style={styles.anchorsContent}>
+                          <Text style={styles.anchorsText}>{t.anchors}</Text>
+                        </View>
+                      ) : null}
+                    </View>
+                  ) : null}
                 </View>
+              ))}
 
-                {t.section_title_en ? (
-                  <Text style={styles.sectionNameText}>{t.section_title_en}</Text>
-                ) : null}
-
-                {t.topic && (
-                  <Text style={styles.topicText}>{t.topic}</Text>
-                )}
-
-                {/* Arabic Commentary */}
-                {t.arabic && (
-                  <>
-                    <Text style={styles.tafsirArabic}>{t.arabic}</Text>
-                    <View style={styles.dividerRow}>
-                      <Text style={styles.dividerDots}>◆ ❖ ◆</Text>
-                    </View>
-                  </>
-                )}
-
-                {/* English Commentary */}
-                {t.english && (
-                  <Text style={styles.tafsirEnglish}>{t.english}</Text>
-                )}
-
-                {/* Epistemic Anchors (Kitab al-Ayn & Lisan al-Arab) */}
-                {t.anchors ? (
-                  <View style={styles.anchorsContainer}>
+              {/* Compact non-repeating pointer if also covered inside a prior multi-ayah passage */}
+              {coveredByRanges && coveredByRanges.length > 0 && onNavigateAyah ? (
+                <View style={styles.coveredRefBox}>
+                  <Text style={styles.coveredRefLabel}>
+                    ↪ هذه الآية مشمولة أيضاً في التفسير المتصل السابق:
+                  </Text>
+                  <View style={styles.coveredRefBtnsRow}>
+                    {coveredByRanges.map((cr, cIdx) => (
+                      <TouchableOpacity
+                        key={`${cr.startAyah}-${cr.endAyah}-${cIdx}`}
+                        style={styles.coveredRefBtn}
+                        onPress={() => onNavigateAyah(cr.startAyah)}
+                        activeOpacity={0.75}
+                      >
+                        <Text style={styles.coveredRefBtnText}>
+                          ✦ الآيات {cr.startAyah} – {cr.endAyah} (آية {cr.startAyah})
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+              ) : null}
+            </>
+          ) : coveredByRanges && coveredByRanges.length > 0 ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.coveredTitleText}>
+                ✦ هذه الآية مشمولة ضمن التفسير المتصل في الآية السابقة دون تكرار
+              </Text>
+              <Text style={styles.coveredSubText}>
+                Covered in the continuous multi-ayah commentary above (not repeated here).
+              </Text>
+              {onNavigateAyah ? (
+                <View style={styles.coveredRefBtnsRow}>
+                  {coveredByRanges.map((cr, cIdx) => (
                     <TouchableOpacity
-                      onPress={() => toggleAnchor(idx)}
-                      style={styles.anchorsToggleBtn}
+                      key={`${cr.startAyah}-${cr.endAyah}-${cIdx}`}
+                      style={styles.coveredPrimaryBtn}
+                      onPress={() => onNavigateAyah(cr.startAyah)}
+                      activeOpacity={0.75}
                     >
-                      <Text style={styles.anchorsToggleTitle}>
-                        معجم الجذور والدلائل اللغوية (العين ولسان العرب)
-                      </Text>
-                      <Text style={styles.anchorsToggleIcon}>
-                        {expandedAnchors[idx] ? '▲ طي' : '▼ تفصيل'}
+                      <Text style={styles.coveredPrimaryBtnText}>
+                        عرض تفسير الآيات {cr.startAyah} – {cr.endAyah} (آية {cr.startAyah})
                       </Text>
                     </TouchableOpacity>
-                    {expandedAnchors[idx] ? (
-                      <View style={styles.anchorsContent}>
-                        <Text style={styles.anchorsText}>{t.anchors}</Text>
-                      </View>
-                    ) : null}
-                  </View>
-                ) : null}
-              </View>
-            ))
+                  ))}
+                </View>
+              ) : null}
+              {onNavigateAyah && (prevCommentedAyah || nextCommentedAyah) ? (
+                <View style={styles.jumpCommentedRow}>
+                  {prevCommentedAyah ? (
+                    <TouchableOpacity
+                      style={styles.jumpCommentedBtn}
+                      onPress={() => onNavigateAyah(prevCommentedAyah)}
+                      activeOpacity={0.75}
+                    >
+                      <Text style={styles.jumpCommentedText}>
+                        ⏮ السابقة بتفسير (آية {prevCommentedAyah})
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                  {nextCommentedAyah ? (
+                    <TouchableOpacity
+                      style={styles.jumpCommentedBtn}
+                      onPress={() => onNavigateAyah(nextCommentedAyah)}
+                      activeOpacity={0.75}
+                    >
+                      <Text style={styles.jumpCommentedText}>
+                        التالية بتفسير الإحياء (آية {nextCommentedAyah}) ⏭
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
+              ) : null}
+            </View>
           ) : (
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyText}>
@@ -728,6 +812,67 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontStyle: 'italic',
     textAlign: 'center',
+  },
+  coveredTitleText: {
+    color: '#34d399',
+    fontSize: 14,
+    fontWeight: '700',
+    textAlign: 'center',
+    lineHeight: 22,
+  },
+  coveredSubText: {
+    color: '#94a3b8',
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 6,
+    marginBottom: 14,
+  },
+  coveredRefBox: {
+    backgroundColor: 'rgba(15, 23, 42, 0.72)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.22)',
+    padding: 12,
+    marginTop: 4,
+    marginBottom: 14,
+  },
+  coveredRefLabel: {
+    color: '#94a3b8',
+    fontSize: 12,
+    textAlign: 'right',
+    marginBottom: 8,
+  },
+  coveredRefBtnsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  coveredRefBtn: {
+    backgroundColor: 'rgba(0, 255, 170, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.35)',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  coveredRefBtnText: {
+    color: '#34d399',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  coveredPrimaryBtn: {
+    backgroundColor: 'rgba(0, 255, 170, 0.16)',
+    borderWidth: 1,
+    borderColor: '#00ffaa',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  coveredPrimaryBtnText: {
+    color: '#00ffaa',
+    fontSize: 13,
+    fontWeight: '700',
   },
   rangeBanner: {
     backgroundColor: 'rgba(0, 255, 170, 0.12)',
