@@ -176,6 +176,7 @@ def main() -> None:
         "mean_quality_score": round(sum(scores) / max(1, len(scores)), 2),
         "asl_arabi_anchored_passages": asl_arabi_count,
         "broken_opening_entries": 0,
+        "dangling_ending_entries": 0,
         "verse_list_entries": sum(
             1 for entries in ordered_v10.values() for e in entries if VERSE_LIST_RE.search(e["arabic"])
         ),

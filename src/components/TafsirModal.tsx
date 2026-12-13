@@ -303,8 +303,8 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
 
           {/* Commentary Heading */}
           <View style={styles.commentaryHeadingRow}>
-            <Text style={styles.sectionTitle}>✦ درر وحِكَم الإمام أبي حامد الغزالي</Text>
-            <Text style={styles.editionTag}>v10 BF16 • Lexica RAG</Text>
+            <Text style={styles.sectionTitle} numberOfLines={1} ellipsizeMode="tail">✦ درر وحِكَم الإمام أبي حامد الغزالي</Text>
+            <Text style={styles.editionTag}>v10 • Lexica RAG</Text>
           </View>
 
           {/* Commentary Items */}
@@ -662,20 +662,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     marginVertical: 10,
   },
   sectionTitle: {
+    flex: 1,
+    flexShrink: 1,
     color: '#fbbf24',
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: 'bold',
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   editionTag: {
+    flexShrink: 0,
     color: '#38bdf8',
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: 'bold',
     backgroundColor: 'rgba(56, 189, 248, 0.1)',
-    paddingHorizontal: 8,
+    paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
     borderWidth: 1,
@@ -779,16 +783,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
     backgroundColor: 'rgba(0, 255, 170, 0.08)',
   },
   anchorsToggleTitle: {
+    flex: 1,
+    flexShrink: 1,
+    textAlign: 'right',
     color: '#00ffaa',
     fontSize: 12,
     fontWeight: 'bold',
   },
   anchorsToggleIcon: {
+    flexShrink: 0,
     color: '#00ffaa',
     fontSize: 11,
     fontWeight: 'bold',

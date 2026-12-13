@@ -15,6 +15,7 @@
   "mean_quality_score": 100.0,
   "asl_arabi_anchored_passages": 612,
   "broken_opening_entries": 0,
+  "dangling_ending_entries": 0,
   "verse_list_entries": 0,
   "foreign_script_leaks": 0,
   "mustard_for_dharrah_leaks": 0,

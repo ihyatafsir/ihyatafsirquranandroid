@@ -10,6 +10,7 @@ test_translation_transliteration_and_offline.py - Verification of:
 import unittest
 import json
 import os
+import re
 import sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -214,6 +215,31 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         self.assertTrue(riyadah_36_9, "Expected exact Kitab Riyadat al-Nafs attribution for 36:9")
         self.assertNotIn("mustard", riyadah_36_9[0]["english"].lower())
         self.assertNotIn("For this reason he said, may God, exalted be He, be pleased with him", riyadah_36_9[0]["english"])
+
+        # Verify ZERO cut-off / dangling trailing stubs across ALL 666 v10 passages (v9.3.2)
+        dangling_re = re.compile(
+            r"(\.\.\.|…|:|;|—|-|\[[^\]]*(?:continue|follow|presence of the heart|omitted|etc|was previously|and so on|in the manner|until )[^\]]*\]\.?|continues\.?|\.\.\.\"|…\"|:\")$",
+            re.I,
+        )
+        dangling_hits = []
+        for vk, entries in v9.items():
+            for e in entries:
+                ar_s = (e.get("arabic") or "").strip()
+                en_s = (e.get("english") or "").strip()
+                if dangling_re.search(en_s) or re.search(r"(\.\.\.|…)", en_s[-120:]) or re.search(r"(\.\.\.|…|:)$", ar_s):
+                    dangling_hits.append(vk)
+        self.assertEqual(
+            len(dangling_hits), 0,
+            f"Found {len(dangling_hits)} cut-off/dangling commentary tails: {dangling_hits[:10]}"
+        )
+        # Spot-check Q. 2:44 (Mizan al-Amal Sec 58 -> 59) restored opening couplet + complete Imam Ali quote
+        self.assertIn("2:44", v9)
+        en_2_44 = v9["2:44"][0]["english"]
+        ar_2_44 = v9["2:44"][0]["arabic"]
+        self.assertNotIn("said:...", en_2_44)
+        self.assertIn("Do not forbid a moral trait", en_2_44)
+        self.assertIn("Two men have broken my back", en_2_44)
+        self.assertIn("قصم ظهري رجلان", ar_2_44)
 
         # Verify TafsirModal direct touch swipe (right -> next ayah / next surah) and non-repeating range pointer UI
         modal_path = os.path.join(BASE_DIR, "src", "components", "TafsirModal.tsx")
