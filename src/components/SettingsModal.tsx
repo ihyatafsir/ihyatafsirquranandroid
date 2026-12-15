@@ -294,6 +294,31 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <Text style={styles.stepButtonText}>+</Text>
               </TouchableOpacity>
             </View>
+
+            <Text style={[styles.sectionHeader, { marginTop: 12 }]}>✦ حجم نص التفسير (Tafsir Text Size):</Text>
+            <View style={styles.fontSizeRow}>
+              <TouchableOpacity
+                onPress={() => {
+                  const cur = settings.tafsirFontScale ?? 1.0;
+                  const next = Math.max(0.8, Math.round((cur - 0.1) * 10) / 10);
+                  onUpdateSettings({ ...settings, tafsirFontScale: next });
+                }}
+                style={styles.stepButton}
+              >
+                <Text style={styles.stepButtonText}>−</Text>
+              </TouchableOpacity>
+              <Text style={styles.fontSizeValue}>{Math.round((settings.tafsirFontScale ?? 1.0) * 100)}%</Text>
+              <TouchableOpacity
+                onPress={() => {
+                  const cur = settings.tafsirFontScale ?? 1.0;
+                  const next = Math.min(1.8, Math.round((cur + 0.1) * 10) / 10);
+                  onUpdateSettings({ ...settings, tafsirFontScale: next });
+                }}
+                style={styles.stepButton}
+              >
+                <Text style={styles.stepButtonText}>+</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
           <View style={{ height: 40 }} />

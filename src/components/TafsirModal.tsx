@@ -53,6 +53,8 @@ interface TafsirModalProps {
   coveredByRanges?: CoveringRangeRef[];
   commentedAyahs?: number[];
   activeTranslation?: TranslationId;
+  tafsirFontScale?: number;
+  onChangeTafsirFontScale?: (scale: number) => void;
   isBookmarked?: boolean;
   onToggleBookmark?: () => void;
   onNavigateAyah?: (ayahNumber: number) => void;
@@ -69,6 +71,8 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
   coveredByRanges = [],
   commentedAyahs = [],
   activeTranslation = 'sahih',
+  tafsirFontScale = 1.0,
+  onChangeTafsirFontScale,
   isBookmarked = false,
   onToggleBookmark,
   onNavigateAyah,
@@ -79,7 +83,26 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
   const [expandedAnchors, setExpandedAnchors] = useState<{ [key: number]: boolean }>({});
   const [swipeDirHint, setSwipeDirHint] = useState<'next' | 'prev' | null>(null);
   const [scrollLocked, setScrollLocked] = useState(false);
+  const [localFontScale, setLocalFontScale] = useState<number>(tafsirFontScale);
   const scrollViewRef = useRef<ScrollView>(null);
+
+  useEffect(() => {
+    if (typeof tafsirFontScale === 'number' && !Number.isNaN(tafsirFontScale)) {
+      setLocalFontScale(tafsirFontScale);
+    }
+  }, [tafsirFontScale]);
+
+  const MIN_TAFSIR_SCALE = 0.8;
+  const MAX_TAFSIR_SCALE = 1.8;
+  const fontScale = Math.min(MAX_TAFSIR_SCALE, Math.max(MIN_TAFSIR_SCALE, localFontScale || 1.0));
+
+  const updateFontScale = (next: number) => {
+    const clamped = Math.min(MAX_TAFSIR_SCALE, Math.max(MIN_TAFSIR_SCALE, Math.round(next * 10) / 10));
+    setLocalFontScale(clamped);
+    if (onChangeTafsirFontScale) {
+      onChangeTafsirFontScale(clamped);
+    }
+  };
   const touchRef = useRef({
     active: false,
     startX: 0,
@@ -218,10 +241,40 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
             <Text style={styles.closeButtonText}>إغلاق ✕</Text>
           </TouchableOpacity>
           <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>تفسير إحياء علوم الدين وجواهر القرآن</Text>
-            <Text style={styles.headerSubtitle}>طبعة روت فورمر 17.12 النقية — معجم العين ولسان العرب</Text>
+            <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">تفسير إحياء علوم الدين وجواهر القرآن</Text>
+            <Text style={styles.headerSubtitle} numberOfLines={1} ellipsizeMode="tail">طبعة روت فورمر 17.12 — معجم العين ولسان العرب</Text>
           </View>
-          <View style={{ width: 4 }} />
+          <View style={{ width: 2 }} />
+        </View>
+
+        {/* Compact Pinned Tafsir Text Size Bar */}
+        <View style={styles.fontToolbar}>
+          <Text style={styles.fontToolbarLabel}>حجم النص • Text Size</Text>
+          <View style={styles.fontToolbarControls}>
+            <TouchableOpacity
+              onPress={() => updateFontScale(fontScale - 0.1)}
+              disabled={fontScale <= MIN_TAFSIR_SCALE}
+              style={[styles.fontStepBtn, fontScale <= MIN_TAFSIR_SCALE && styles.fontStepBtnDisabled]}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.fontStepBtnText}>A−</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => updateFontScale(1.0)}
+              style={styles.fontResetPill}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.fontResetPillText}>{Math.round(fontScale * 100)}%</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => updateFontScale(fontScale + 0.1)}
+              disabled={fontScale >= MAX_TAFSIR_SCALE}
+              style={[styles.fontStepBtn, fontScale >= MAX_TAFSIR_SCALE && styles.fontStepBtnDisabled]}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.fontStepBtnText}>A+</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={{ flex: 1 }}>
@@ -283,7 +336,14 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
             {onNavigateAyah ? (
               <Text style={styles.swipeHintText}>اسحب يميناً للآية التالية • يساراً للآية السابقة</Text>
             ) : null}
-            <Text style={styles.arabicVerseText}>{verse.text.replace(/\u065E/g, '\u064C').replace(/\u06D2/g, '\u0649')}</Text>
+            <Text
+              style={[
+                styles.arabicVerseText,
+                { fontSize: Math.round(22 * fontScale), lineHeight: Math.round(38 * fontScale) },
+              ]}
+            >
+              {verse.text.replace(/\u065E/g, '\u064C').replace(/\u06D2/g, '\u0649')}
+            </Text>
             {activeTranslationText ? (
               <View style={styles.translationBlock}>
                 <TouchableOpacity
@@ -296,7 +356,14 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                     {activeTranslationLabel}{onOpenTranslationModal ? ' ▾' : ''}
                   </Text>
                 </TouchableOpacity>
-                <Text style={styles.englishVerseText}>{activeTranslationText}</Text>
+                <Text
+                  style={[
+                    styles.englishVerseText,
+                    { fontSize: Math.round(14 * fontScale), lineHeight: Math.round(22 * fontScale) },
+                  ]}
+                >
+                  {activeTranslationText}
+                </Text>
               </View>
             ) : null}
           </View>
@@ -344,17 +411,38 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                   </View>
 
                   {t.section_title_en ? (
-                    <Text style={styles.sectionNameText}>{t.section_title_en}</Text>
+                    <Text
+                      style={[
+                        styles.sectionNameText,
+                        { fontSize: Math.round(13 * fontScale), lineHeight: Math.round(20 * fontScale) },
+                      ]}
+                    >
+                      {t.section_title_en}
+                    </Text>
                   ) : null}
 
                   {t.topic && (
-                    <Text style={styles.topicText}>{t.topic}</Text>
+                    <Text
+                      style={[
+                        styles.topicText,
+                        { fontSize: Math.round(12 * fontScale), lineHeight: Math.round(18 * fontScale) },
+                      ]}
+                    >
+                      {t.topic}
+                    </Text>
                   )}
 
                   {/* Arabic Commentary */}
                   {t.arabic && (
                     <>
-                      <Text style={styles.tafsirArabic}>{t.arabic}</Text>
+                      <Text
+                        style={[
+                          styles.tafsirArabic,
+                          { fontSize: Math.round(20 * fontScale), lineHeight: Math.round(36 * fontScale) },
+                        ]}
+                      >
+                        {t.arabic}
+                      </Text>
                       <View style={styles.dividerRow}>
                         <Text style={styles.dividerDots}>◆ ❖ ◆</Text>
                       </View>
@@ -363,7 +451,14 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
 
                   {/* English Commentary */}
                   {t.english && (
-                    <Text style={styles.tafsirEnglish}>{t.english}</Text>
+                    <Text
+                      style={[
+                        styles.tafsirEnglish,
+                        { fontSize: Math.round(15 * fontScale), lineHeight: Math.round(26 * fontScale) },
+                      ]}
+                    >
+                      {t.english}
+                    </Text>
                   )}
 
                   {/* Epistemic Anchors (Kitab al-Ayn & Lisan al-Arab) */}
@@ -382,7 +477,14 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                       </TouchableOpacity>
                       {expandedAnchors[idx] ? (
                         <View style={styles.anchorsContent}>
-                          <Text style={styles.anchorsText}>{t.anchors}</Text>
+                          <Text
+                            style={[
+                              styles.anchorsText,
+                              { fontSize: Math.round(12 * fontScale), lineHeight: Math.round(20 * fontScale) },
+                            ]}
+                          >
+                            {t.anchors}
+                          </Text>
                         </View>
                       ) : null}
                     </View>
@@ -516,10 +618,63 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  fontToolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    backgroundColor: 'rgba(15, 23, 42, 0.88)',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(0, 255, 170, 0.16)',
+  },
+  fontToolbarLabel: {
+    color: '#94a3b8',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  fontToolbarControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  fontStepBtn: {
+    backgroundColor: 'rgba(0, 255, 170, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.45)',
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    minWidth: 38,
+    alignItems: 'center',
+  },
+  fontStepBtnDisabled: {
+    opacity: 0.35,
+  },
+  fontStepBtnText: {
+    color: '#00ffaa',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  fontResetPill: {
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.18)',
+    borderRadius: 7,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    minWidth: 48,
+    alignItems: 'center',
+  },
+  fontResetPillText: {
+    color: '#f8fafc',
+    fontSize: 11,
+    fontWeight: '700',
   },
   headerTitleContainer: {
     flex: 1,
@@ -551,16 +706,17 @@ const styles = StyleSheet.create({
   },
   contentScroll: {
     flex: 1,
-    paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingHorizontal: 5,
+    paddingTop: 8,
   },
   verseCard: {
     backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
     borderWidth: 1,
     borderColor: 'rgba(0, 255, 170, 0.2)',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   verseNavRow: {
     flexDirection: 'row',
@@ -663,7 +819,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    marginVertical: 10,
+    paddingHorizontal: 4,
+    marginVertical: 8,
   },
   sectionTitle: {
     flex: 1,
@@ -687,11 +844,12 @@ const styles = StyleSheet.create({
   },
   tafsirCard: {
     backgroundColor: 'rgba(15, 23, 42, 0.95)',
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
     borderWidth: 1,
     borderColor: 'rgba(251, 191, 36, 0.3)',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   badgesRow: {
     flexDirection: 'row',
@@ -803,7 +961,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   anchorsContent: {
-    padding: 12,
+    padding: 10,
     backgroundColor: 'rgba(3, 7, 18, 0.6)',
   },
   anchorsText: {

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Ihya Tafsir",
     "slug": "ihyatafsir",
-    "version": "9.3.2",
+    "version": "9.3.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",

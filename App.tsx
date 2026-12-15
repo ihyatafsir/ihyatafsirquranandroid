@@ -63,6 +63,7 @@ export default function App() {
     reciter: 'abdulbasit',
     fontSize: 24,
     translitFontSize: 13,
+    tafsirFontScale: 1.0,
     showTajweed: true,
     showTransliteration: true,
     transliterationMode: 'specialRTL',
@@ -889,6 +890,10 @@ export default function App() {
         coveredByRanges={tafsirCoveredByRanges}
         commentedAyahs={verses.filter(v => v.hasIhya).map(v => v.ayah)}
         activeTranslation={settings.activeTranslation}
+        tafsirFontScale={settings.tafsirFontScale ?? 1.0}
+        onChangeTafsirFontScale={(nextScale: number) => {
+          setSettings(prev => ({ ...prev, tafsirFontScale: nextScale }));
+        }}
         isBookmarked={tafsirVerse ? isAyahBookmarked(tafsirVerse.surah, tafsirVerse.ayah) : false}
         onToggleBookmark={
           tafsirVerse

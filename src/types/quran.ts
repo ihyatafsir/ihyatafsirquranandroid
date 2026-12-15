@@ -95,6 +95,7 @@ export interface AppSettings {
   reciter: string;
   fontSize: number;
   translitFontSize: number;
+  tafsirFontScale?: number;
   showTajweed: boolean;
   showTransliteration: boolean;
   transliterationMode: TransliterationMode;
