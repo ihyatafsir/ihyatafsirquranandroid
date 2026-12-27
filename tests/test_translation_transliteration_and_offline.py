@@ -255,6 +255,12 @@ class TestTranslationTransliterationOffline(unittest.TestCase):
         self.assertIn("onChangeTafsirFontScale", modal_src)
         self.assertIn("fontToolbar", modal_src)
         self.assertIn("paddingHorizontal: 5", modal_src)
+        self.assertNotIn("سورة {verse.surah} : آية {verse.ayah}", modal_src)
+        app_path = os.path.join(BASE_DIR, "App.tsx")
+        with open(app_path, "r", encoding="utf-8") as f:
+            app_src = f.read()
+        self.assertNotIn("surahSubInfo", app_src)
+        self.assertIn("viewModeSegmentWrap", app_src)
         print(
             f"[PASSED] v10 Rootformer Stage 17.12 Clean BF16 Tafsir ({len(v9)} primary verses / {len(covered_vks)} covered, "
             f"{total_entries} non-repeating entries, {consec_links} multi-ayah ranges, 0 repeats, q={telem.get('mean_quality_score')}) verified."

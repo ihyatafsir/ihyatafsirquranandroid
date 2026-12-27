@@ -235,22 +235,15 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} onRequestClose={onClose}>
       <SafeAreaView style={styles.safeArea}>
-        {/* Header Bar */}
+        {/* Slim Single-Row Pro Top Bar: Close + Title + Pinned Text Size Controls */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-            <Text style={styles.closeButtonText}>إغلاق ✕</Text>
+          <TouchableOpacity onPress={onClose} style={styles.closeButton} activeOpacity={0.75}>
+            <Text style={styles.closeButtonText}>✕</Text>
           </TouchableOpacity>
-          <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">تفسير إحياء علوم الدين وجواهر القرآن</Text>
-            <Text style={styles.headerSubtitle} numberOfLines={1} ellipsizeMode="tail">طبعة روت فورمر 17.12 — معجم العين ولسان العرب</Text>
-          </View>
-          <View style={{ width: 2 }} />
-        </View>
-
-        {/* Compact Pinned Tafsir Text Size Bar */}
-        <View style={styles.fontToolbar}>
-          <Text style={styles.fontToolbarLabel}>حجم النص • Text Size</Text>
-          <View style={styles.fontToolbarControls}>
+          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
+            تفسير الإحياء
+          </Text>
+          <View style={styles.fontToolbar}>
             <TouchableOpacity
               onPress={() => updateFontScale(fontScale - 0.1)}
               disabled={fontScale <= MIN_TAFSIR_SCALE}
@@ -303,15 +296,10 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                 disabled={!onNavigateAyah || verse.ayah <= 1}
                 onPress={() => onNavigateAyah && verse.ayah > 1 && onNavigateAyah(verse.ayah - 1)}
                 style={[styles.navAyahBtn, (!onNavigateAyah || verse.ayah <= 1) && styles.navAyahBtnDisabled]}
+                activeOpacity={0.75}
               >
-                <Text style={styles.navAyahBtnText}>◀ الآية السابقة</Text>
+                <Text style={styles.navAyahBtnText}>◀ السابقة</Text>
               </TouchableOpacity>
-
-              <View style={styles.refBadge}>
-                <Text style={styles.refBadgeText}>
-                  سورة {verse.surah} : آية {verse.ayah}
-                </Text>
-              </View>
 
               {onToggleBookmark ? (
                 <TouchableOpacity
@@ -323,19 +311,17 @@ export const TafsirModal: React.FC<TafsirModalProps> = ({
                     {isBookmarked ? '★' : '☆'}
                   </Text>
                 </TouchableOpacity>
-              ) : null}
+              ) : <View />}
 
               <TouchableOpacity
                 disabled={!onNavigateAyah || verse.ayah >= totalAyahs}
                 onPress={() => onNavigateAyah && verse.ayah < totalAyahs && onNavigateAyah(verse.ayah + 1)}
                 style={[styles.navAyahBtn, (!onNavigateAyah || verse.ayah >= totalAyahs) && styles.navAyahBtnDisabled]}
+                activeOpacity={0.75}
               >
-                <Text style={styles.navAyahBtnText}>الآية التالية ▶</Text>
+                <Text style={styles.navAyahBtnText}>التالية ▶</Text>
               </TouchableOpacity>
             </View>
-            {onNavigateAyah ? (
-              <Text style={styles.swipeHintText}>اسحب يميناً للآية التالية • يساراً للآية السابقة</Text>
-            ) : null}
             <Text
               style={[
                 styles.arabicVerseText,
@@ -618,39 +604,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    gap: 8,
+    backgroundColor: '#070d1a',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.1)',
+    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
   },
   fontToolbar: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.88)',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 255, 170, 0.16)',
-  },
-  fontToolbarLabel: {
-    color: '#94a3b8',
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  fontToolbarControls: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    gap: 4,
+    flexShrink: 0,
   },
   fontStepBtn: {
-    backgroundColor: 'rgba(0, 255, 170, 0.14)',
+    height: 30,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: 1,
-    borderColor: 'rgba(0, 255, 170, 0.45)',
-    borderRadius: 7,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    minWidth: 38,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   fontStepBtnDisabled: {
@@ -658,108 +632,94 @@ const styles = StyleSheet.create({
   },
   fontStepBtnText: {
     color: '#00ffaa',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  fontResetPill: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 7,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    minWidth: 48,
-    alignItems: 'center',
-  },
-  fontResetPillText: {
-    color: '#f8fafc',
     fontSize: 11,
     fontWeight: '700',
   },
-  headerTitleContainer: {
-    flex: 1,
+  fontResetPill: {
+    height: 30,
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.09)',
+    borderRadius: 8,
+    paddingHorizontal: 6,
+    minWidth: 42,
+    justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 8,
+  },
+  fontResetPillText: {
+    color: '#cbd5e1',
+    fontSize: 10,
+    fontWeight: '700',
   },
   closeButton: {
-    padding: 8,
+    width: 30,
+    height: 30,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexShrink: 0,
   },
   closeButtonText: {
-    color: '#00ffaa',
+    color: '#e2e8f0',
     fontWeight: 'bold',
     fontSize: 13,
   },
   headerTitle: {
+    flex: 1,
     color: '#f8fafc',
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: 'bold',
     textAlign: 'center',
-  },
-  headerSubtitle: {
-    color: '#00ffaa',
-    fontSize: 10,
-    fontWeight: '600',
-    marginTop: 2,
-    letterSpacing: 0.5,
+    fontFamily: 'Amiri',
   },
   contentScroll: {
     flex: 1,
     paddingHorizontal: 5,
-    paddingTop: 8,
+    paddingTop: 6,
   },
   verseCard: {
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+    backgroundColor: 'rgba(15, 23, 42, 0.85)',
     borderRadius: 12,
     paddingHorizontal: 10,
-    paddingVertical: 12,
+    paddingVertical: 10,
     borderWidth: 1,
-    borderColor: 'rgba(0, 255, 170, 0.2)',
-    marginBottom: 12,
+    borderColor: 'rgba(255, 255, 255, 0.09)',
+    marginBottom: 10,
   },
   verseNavRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: 8,
   },
   navAyahBtn: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
     paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    borderColor: 'rgba(255, 255, 255, 0.1)',
   },
   navAyahBtnDisabled: {
-    opacity: 0.35,
+    opacity: 0.3,
   },
   navAyahBtnText: {
-    color: '#cbd5e1',
+    color: '#94a3b8',
     fontSize: 11,
-    fontWeight: 'bold',
-  },
-  refBadge: {
-    backgroundColor: 'rgba(0, 255, 170, 0.15)',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#00ffaa',
-  },
-  refBadgeText: {
-    color: '#00ffaa',
-    fontSize: 11,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   bookmarkBtn: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    paddingHorizontal: 9,
-    paddingVertical: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    width: 30,
+    height: 28,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   bookmarkBtnActive: {
     backgroundColor: 'rgba(251, 191, 36, 0.2)',
@@ -779,12 +739,6 @@ const styles = StyleSheet.create({
     lineHeight: 38,
     textAlign: 'right',
     fontFamily: 'Amiri',
-    marginBottom: 8,
-  },
-  swipeHintText: {
-    color: '#64748b',
-    fontSize: 10,
-    textAlign: 'center',
     marginBottom: 8,
   },
   translationBlock: {

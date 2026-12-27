@@ -553,46 +553,46 @@ export default function App() {
       {/* TOP LUXURY APP BAR */}
       <View style={styles.safeHeader}>
         <View style={styles.headerBar}>
-          {/* Settings Trigger */}
-          <TouchableOpacity
-            style={styles.iconCircle}
-            onPress={() => setSettingsVisible(true)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.iconCircleText}>⚙</Text>
-          </TouchableOpacity>
+          {/* Left Utility Icons: Settings, Search, Translation */}
+          <View style={styles.headerSideGroup}>
+            <TouchableOpacity
+              style={styles.iconCircle}
+              onPress={() => setSettingsVisible(true)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.iconCircleText}>⚙</Text>
+            </TouchableOpacity>
 
-          {/* Search Trigger */}
-          <TouchableOpacity
-            style={styles.iconCircle}
-            onPress={() => setSearchVisible(true)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.iconCircleText}>🔍</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.iconCircle}
+              onPress={() => setSearchVisible(true)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.iconCircleText}>🔍</Text>
+            </TouchableOpacity>
 
-          {/* Translation Selector Trigger */}
-          <TouchableOpacity
-            style={styles.translationBadgeBtn}
-            onPress={() => setTranslationModalVisible(true)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.translationBadgeText}>
-              {settings.activeTranslation === 'haleem'
-                ? 'Haleem'
-                : settings.activeTranslation === 'cleary'
-                ? 'Cleary'
-                : settings.activeTranslation === 'rida'
-                ? 'Rida DE'
-                : settings.activeTranslation === 'kathir'
-                ? 'Ibn Kathir'
-                : settings.activeTranslation === 'jalalayn'
-                ? 'Jalalayn'
-                : 'Sahih'}
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.translationBadgeBtn}
+              onPress={() => setTranslationModalVisible(true)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.translationBadgeText} numberOfLines={1}>
+                {settings.activeTranslation === 'haleem'
+                  ? 'Haleem'
+                  : settings.activeTranslation === 'cleary'
+                  ? 'Cleary'
+                  : settings.activeTranslation === 'rida'
+                  ? 'Rida'
+                  : settings.activeTranslation === 'kathir'
+                  ? 'Kathir'
+                  : settings.activeTranslation === 'jalalayn'
+                  ? 'Jalalayn'
+                  : 'Sahih'}
+              </Text>
+            </TouchableOpacity>
+          </View>
 
-          {/* Center Surah Name / Title Picker */}
+          {/* Center Surah Picker (Clean single-line Arabic Surah name, no Surah/Ayah numbers) */}
           <TouchableOpacity
             style={styles.surahTitleBtn}
             onPress={() => {
@@ -601,92 +601,113 @@ export default function App() {
             }}
             activeOpacity={0.8}
           >
-            <View style={styles.surahTitleRow}>
-              <Text style={styles.surahArabicTitle}>{surahMeta.name}</Text>
-              <Text style={styles.surahChevron}>▾</Text>
-            </View>
-            <Text style={styles.surahSubInfo}>
-              {surahMeta.number}. {surahMeta.englishName} ({surahMeta.numberOfAyahs} آيات)
-            </Text>
-          </TouchableOpacity>
-
-          {/* Bookmark Toggle (tap toggles current ayah, long-press opens Bookmarks tab) */}
-          <TouchableOpacity
-            style={[
-              styles.iconCircle,
-              isAyahBookmarked(selectedSurah, activeAyahForBookmark) && styles.bookmarkCircleActive,
-            ]}
-            onPress={() => toggleBookmark(selectedSurah, activeAyahForBookmark)}
-            onLongPress={() => {
-              setSurahPickerInitialTab('bookmarks');
-              setSurahPickerVisible(true);
-            }}
-            activeOpacity={0.7}
-          >
             <Text
-              style={[
-                styles.iconCircleText,
-                isAyahBookmarked(selectedSurah, activeAyahForBookmark) && styles.bookmarkStarActive,
-              ]}
+              style={styles.surahArabicTitle}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.72}
             >
-              {isAyahBookmarked(selectedSurah, activeAyahForBookmark) ? '★' : '☆'}
+              {surahMeta.name}
             </Text>
+            <Text style={styles.surahChevron}>▾</Text>
           </TouchableOpacity>
 
-          {/* Offline Download Trigger */}
-          <TouchableOpacity
-            style={styles.downloadIconBtn}
-            onPress={() => setDownloadModalVisible(true)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.downloadIconText}>⬇</Text>
-          </TouchableOpacity>
+          {/* Right Action Icons: Bookmark, Offline Download, Ihya Tafsir */}
+          <View style={styles.headerSideGroup}>
+            <TouchableOpacity
+              style={[
+                styles.iconCircle,
+                isAyahBookmarked(selectedSurah, activeAyahForBookmark) && styles.bookmarkCircleActive,
+              ]}
+              onPress={() => toggleBookmark(selectedSurah, activeAyahForBookmark)}
+              onLongPress={() => {
+                setSurahPickerInitialTab('bookmarks');
+                setSurahPickerVisible(true);
+              }}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.iconCircleText,
+                  isAyahBookmarked(selectedSurah, activeAyahForBookmark) && styles.bookmarkStarActive,
+                ]}
+              >
+                {isAyahBookmarked(selectedSurah, activeAyahForBookmark) ? '★' : '☆'}
+              </Text>
+            </TouchableOpacity>
 
-          {/* Tafsir Trigger */}
-          <TouchableOpacity
-            style={styles.tafsirTriggerBtn}
-            onPress={() => handleOpenTafsir()}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.tafsirTriggerText}>إحياء</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.iconCircle}
+              onPress={() => setDownloadModalVisible(true)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.downloadIconText}>⬇</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.tafsirTriggerBtn}
+              onPress={() => handleOpenTafsir()}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.tafsirTriggerText}>إحياء</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
-        {/* View Mode Switcher + Neural Finger-Follow Toggle */}
-        <View style={styles.viewModeSegment}>
-          <TouchableOpacity
-            style={[styles.segmentBtn, viewMode === 'mushaf' && !fingerFollowMode && styles.segmentBtnActive]}
-            onPress={() => {
-              if (fingerFollowMode) setFingerFollowMode(false);
-              setViewMode('mushaf');
-            }}
-          >
-            <Text style={[styles.segmentText, viewMode === 'mushaf' && !fingerFollowMode && styles.segmentTextActive]}>
-              مصحف المدينة
-            </Text>
-          </TouchableOpacity>
+        {/* Sleek Single-Line Segmented Mode Switcher */}
+        <View style={styles.viewModeSegmentWrap}>
+          <View style={styles.viewModeSegment}>
+            <TouchableOpacity
+              style={[styles.segmentBtn, viewMode === 'mushaf' && !fingerFollowMode && styles.segmentBtnActive]}
+              onPress={() => {
+                if (fingerFollowMode) setFingerFollowMode(false);
+                setViewMode('mushaf');
+              }}
+              activeOpacity={0.75}
+            >
+              <Text
+                style={[styles.segmentText, viewMode === 'mushaf' && !fingerFollowMode && styles.segmentTextActive]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                مصحف المدينة
+              </Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.segmentBtn, fingerFollowMode && styles.fingerSegmentBtnActive]}
-            onPress={handleToggleFingerFollow}
-            activeOpacity={0.75}
-          >
-            <Text style={[styles.segmentText, fingerFollowMode && styles.fingerSegmentTextActive]}>
-              👆 التلقين بالإصبع
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.segmentBtn, fingerFollowMode && styles.fingerSegmentBtnActive]}
+              onPress={handleToggleFingerFollow}
+              activeOpacity={0.75}
+            >
+              <Text
+                style={[styles.segmentText, fingerFollowMode && styles.fingerSegmentTextActive]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                التلقين بالإصبع
+              </Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.segmentBtn, viewMode === 'study' && styles.segmentBtnActive]}
-            onPress={() => {
-              if (fingerFollowMode) setFingerFollowMode(false);
-              setViewMode('study');
-            }}
-          >
-            <Text style={[styles.segmentText, viewMode === 'study' && styles.segmentTextActive]}>
-              دراسة الكلمات
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.segmentBtn, viewMode === 'study' && styles.segmentBtnActive]}
+              onPress={() => {
+                if (fingerFollowMode) setFingerFollowMode(false);
+                setViewMode('study');
+              }}
+              activeOpacity={0.75}
+            >
+              <Text
+                style={[styles.segmentText, viewMode === 'study' && styles.segmentTextActive]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                دراسة الكلمات
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {fingerFollowMode ? (
@@ -955,66 +976,67 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: 6,
+    paddingHorizontal: 8,
+    paddingTop: 5,
+    paddingBottom: 5,
+    gap: 5,
+  },
+  headerSideGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    flexShrink: 0,
   },
   iconCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: 'rgba(255, 255, 255, 0.09)',
   },
   iconCircleText: {
     color: '#cbd5e1',
-    fontSize: 16,
+    fontSize: 14,
   },
   bookmarkCircleActive: {
-    backgroundColor: 'rgba(251, 191, 36, 0.16)',
-    borderColor: '#fbbf24',
+    backgroundColor: 'rgba(251, 191, 36, 0.14)',
+    borderColor: 'rgba(251, 191, 36, 0.55)',
   },
   bookmarkStarActive: {
     color: '#fbbf24',
   },
   translationBadgeBtn: {
-    backgroundColor: 'rgba(56, 189, 248, 0.15)',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 10,
+    height: 30,
+    backgroundColor: 'rgba(56, 189, 248, 0.10)',
+    paddingHorizontal: 7,
+    borderRadius: 9,
     borderWidth: 1,
-    borderColor: '#38bdf8',
-  },
-  translationBadgeText: {
-    color: '#38bdf8',
-    fontSize: 11,
-    fontWeight: 'bold',
-  },
-  downloadIconBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(0, 255, 170, 0.12)',
+    borderColor: 'rgba(56, 189, 248, 0.35)',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#00ffaa',
+  },
+  translationBadgeText: {
+    color: '#7dd3fc',
+    fontSize: 10,
+    fontWeight: '700',
   },
   downloadIconText: {
-    color: '#00ffaa',
-    fontSize: 15,
+    color: '#34d399',
+    fontSize: 13,
     fontWeight: 'bold',
   },
   tafsirTriggerBtn: {
-    backgroundColor: 'rgba(251, 191, 36, 0.15)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 12,
+    height: 30,
+    backgroundColor: 'rgba(251, 191, 36, 0.13)',
+    paddingHorizontal: 9,
+    borderRadius: 9,
     borderWidth: 1,
-    borderColor: '#fbbf24',
+    borderColor: 'rgba(251, 191, 36, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   tafsirTriggerText: {
     color: '#fbbf24',
@@ -1022,69 +1044,72 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   surahTitleBtn: {
-    alignItems: 'center',
     flex: 1,
-  },
-  surahTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    justifyContent: 'center',
+    height: 30,
+    paddingHorizontal: 6,
+    borderRadius: 9,
+    backgroundColor: 'rgba(0, 255, 170, 0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 255, 170, 0.18)',
+    gap: 3,
   },
   surahArabicTitle: {
-    color: '#00ffaa',
-    fontSize: 19,
+    color: '#f8fafc',
+    fontSize: 17,
     fontWeight: 'bold',
     fontFamily: 'Amiri',
+    flexShrink: 1,
   },
   surahChevron: {
     color: '#00ffaa',
-    fontSize: 14,
-  },
-  surahSubInfo: {
-    color: '#94a3b8',
     fontSize: 11,
+  },
+  viewModeSegmentWrap: {
+    paddingHorizontal: 8,
+    paddingBottom: 6,
   },
   viewModeSegment: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(15, 23, 42, 0.95)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
-    gap: 10,
-    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    padding: 3,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    gap: 3,
   },
   segmentBtn: {
     flex: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    paddingVertical: 5,
+    paddingHorizontal: 4,
+    borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
+    borderColor: 'transparent',
   },
   segmentBtnActive: {
-    backgroundColor: 'rgba(0, 255, 170, 0.15)',
-    borderColor: '#00ffaa',
+    backgroundColor: 'rgba(0, 255, 170, 0.14)',
+    borderColor: 'rgba(0, 255, 170, 0.42)',
   },
   segmentText: {
     color: '#94a3b8',
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
   },
   segmentTextActive: {
     color: '#00ffaa',
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
   fingerSegmentBtnActive: {
-    backgroundColor: 'rgba(251, 191, 36, 0.18)',
-    borderColor: '#fbbf24',
+    backgroundColor: 'rgba(251, 191, 36, 0.15)',
+    borderColor: 'rgba(251, 191, 36, 0.5)',
   },
   fingerSegmentTextActive: {
     color: '#fde047',
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
   fingerBanner: {
     flexDirection: 'row',
